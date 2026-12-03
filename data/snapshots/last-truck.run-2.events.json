@@ -1,0 +1,2339 @@
+[
+ {
+  "id": "last-truck/e000064",
+  "seq": 64,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "INITIALIZE SCENARIO",
+  "payload": {
+   "node": "initialize_scenario",
+   "round": 0
+  },
+  "ts": 1795978226.052759
+ },
+ {
+  "id": "last-truck/e000065",
+  "seq": 65,
+  "run": "last-truck/run-2",
+  "type": "RUN_STARTED",
+  "agent": "",
+  "summary": "Negotiation run-2 started (disruption: Reefer-01 breaks down)",
+  "payload": {
+   "mode": "policy",
+   "trigger": "disruption: Reefer-01 breaks down",
+   "parent": "last-truck/run-1",
+   "max_rounds": 6,
+   "mode_label": "Policy-driven autonomous negotiation"
+  },
+  "ts": 1795978226.059276
+ },
+ {
+  "id": "last-truck/e000066",
+  "seq": 66,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "LOAD GRAPH CONTEXT",
+  "payload": {
+   "node": "load_graph_context",
+   "round": 0
+  },
+  "ts": 1795978226.065872
+ },
+ {
+  "id": "last-truck/e000067",
+  "seq": 67,
+  "run": "last-truck/run-2",
+  "type": "CONTEXT_LOADED",
+  "agent": "",
+  "summary": "Loaded scenario v2 from Relate: 162 nodes, 376 relationships",
+  "payload": {
+   "version": 2,
+   "graph": {
+    "nodes": 162,
+    "relationships": 376,
+    "labels": [
+     {
+      "label": "Event",
+      "n": 66
+     },
+     {
+      "label": "Commitment",
+      "n": 23
+     },
+     {
+      "label": "Constraint",
+      "n": 20
+     },
+     {
+      "label": "Resource",
+      "n": 11
+     },
+     {
+      "label": "CounterOffer",
+      "n": 11
+     },
+     {
+      "label": "Agent",
+      "n": 5
+     },
+     {
+      "label": "Route",
+      "n": 5
+     },
+     {
+      "label": "Proposal",
+      "n": 5
+     },
+     {
+      "label": "Truck",
+      "n": 3
+     },
+     {
+      "label": "CustomerOrder",
+      "n": 3
+     },
+     {
+      "label": "DeliveryWindow",
+      "n": 3
+     },
+     {
+      "label": "NegotiationRound",
+      "n": 3
+     },
+     {
+      "label": "Conflict",
+      "n": 3
+     },
+     {
+      "label": "Product",
+      "n": 2
+     },
+     {
+      "label": "InventoryLot",
+      "n": 2
+     },
+     {
+      "label": "Supplier",
+      "n": 2
+     },
+     {
+      "label": "NegotiationRun",
+      "n": 2
+     },
+     {
+      "label": "Scenario",
+      "n": 1
+     },
+     {
+      "label": "Warehouse",
+      "n": 1
+     },
+     {
+      "label": "Budget",
+      "n": 1
+     },
+     {
+      "label": "Decision",
+      "n": 1
+     }
+    ],
+    "types": [
+     {
+      "type": "IN_RUN",
+      "n": 63
+     },
+     {
+      "type": "COMMITMENT_DEPENDS_ON",
+      "n": 30
+     },
+     {
+      "type": "COMMITMENT_ALLOCATES_RESOURCE",
+      "n": 23
+     },
+     {
+      "type": "FOR_ORDER",
+      "n": 21
+     },
+     {
+      "type": "CONSTRAINT_APPLIES_TO",
+      "n": 20
+     },
+     {
+      "type": "IN_ROUND",
+      "n": 16
+     },
+     {
+      "type": "PROPOSAL_INCLUDES",
+      "n": 16
+     },
+     {
+      "type": "EVENT_REFERS_TO",
+      "n": 16
+     },
+     {
+      "type": "OFFER_REVISES_COMMITMENT",
+      "n": 16
+     },
+     {
+      "type": "DECISION_SELECTS",
+      "n": 16
+     },
+     {
+      "type": "COMMITMENT_CONFLICTS_WITH",
+      "n": 14
+     },
+     {
+      "type": "MANAGES",
+      "n": 11
+     },
+     {
+      "type": "AGENT_MADE_OFFER",
+      "n": 11
+     },
+     {
+      "type": "PROPOSAL_REQUIRES_RESOURCE",
+      "n": 10
+     },
+     {
+      "type": "CONFLICT_INVOLVES",
+      "n": 10
+     },
+     {
+      "type": "OFFER_USES_RESOURCE",
+      "n": 10
+     },
+     {
+      "type": "DECISION_ACCEPTS_OFFER",
+      "n": 8
+     },
+     {
+      "type": "HAS_AGENT",
+      "n": 5
+     },
+     {
+      "type": "AGENT_MADE_PROPOSAL",
+      "n": 5
+     },
+     {
+      "type": "RESOURCE_LOCATED_AT",
+      "n": 5
+     },
+     {
+      "type": "ROUTE_FROM",
+      "n": 5
+     },
+     {
+      "type": "ROUTE_SERVES",
+      "n": 5
+     },
+     {
+      "type": "USES_ROUTE",
+      "n": 5
+     },
+     {
+      "type": "COMMITMENT_SUPERSEDES",
+      "n": 5
+     },
+     {
+      "type": "ORDER_REQUIRES",
+      "n": 3
+     },
+     {
+      "type": "HAS_WINDOW",
+      "n": 3
+     },
+     {
+      "type": "HAS_ROUND",
+      "n": 3
+     },
+     {
+      "type": "DETECTED_IN",
+      "n": 3
+     },
+     {
+      "type": "CONFLICT_ON_RESOURCE",
+      "n": 3
+     },
+     {
+      "type": "VIOLATES",
+      "n": 3
+     },
+     {
+      "type": "HAS_RUN",
+      "n": 2
+     },
+     {
+      "type": "STOCKS",
+      "n": 2
+     },
+     {
+      "type": "SUPPLIES",
+      "n": 2
+     },
+     {
+      "type": "DELIVERS_TO",
+      "n": 2
+     },
+     {
+      "type": "RESULTED_IN",
+      "n": 1
+     },
+     {
+      "type": "PICKS_UP_FROM",
+      "n": 1
+     },
+     {
+      "type": "EVENT_AFFECTS",
+      "n": 1
+     },
+     {
+      "type": "RUN_FOLLOWS",
+      "n": 1
+     }
+    ]
+   },
+   "agent_views": {
+    "ATLAS": {
+     "items": 11
+    },
+    "NOVA": {
+     "items": 3
+    },
+    "VAULT": {
+     "items": 5
+    },
+    "LEDGER": {
+     "items": 1
+    },
+    "PULSE": {
+     "items": 3
+    }
+   },
+   "carried_over_from": "last-truck/run-1",
+   "impacted": [
+    "PICKUP:S-POLAR",
+    "PROCURE:O2:S-POLAR",
+    "PROMISE:O2",
+    "PROMISE:O3",
+    "RESERVE:O2:L-FRZ-1",
+    "RESERVE:O3:L-FRZ-1",
+    "TRANSPORT:O2",
+    "TRANSPORT:O3"
+   ]
+  },
+  "ts": 1795978226.078316
+ },
+ {
+  "id": "last-truck/e000068",
+  "seq": 68,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE INDEPENDENT PROPOSALS",
+  "payload": {
+   "node": "generate_independent_proposals",
+   "round": 0
+  },
+  "ts": 1795978226.085452
+ },
+ {
+  "id": "last-truck/e000069",
+  "seq": 69,
+  "run": "last-truck/run-2",
+  "type": "PROPOSAL",
+  "agent": "PULSE",
+  "summary": "PULSE proposes 3 commitment(s) (1 carried over)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "PROMISE:O1",
+     "kind": "PROMISE",
+     "qty": 40,
+     "cost": 0,
+     "description": "Promise St. Mary's Hospital 40 x O1 by 10:00",
+     "evidence": "carried over: unaffected by the disruption"
+    },
+    {
+     "key": "PROMISE:O2",
+     "kind": "PROMISE",
+     "qty": 60,
+     "cost": 0,
+     "description": "Promise FreshMart Downtown 60 x O2 by 11:00",
+     "evidence": "high customer, contractual window 11:00"
+    },
+    {
+     "key": "PROMISE:O3",
+     "kind": "PROMISE",
+     "qty": 30,
+     "cost": 0,
+     "description": "Promise Harbor Cafe Group 30 x O3 by 10:30",
+     "evidence": "normal customer, contractual window 10:30"
+    }
+   ]
+  },
+  "ts": 1795978226.094343
+ },
+ {
+  "id": "last-truck/e000070",
+  "seq": 70,
+  "run": "last-truck/run-2",
+  "type": "PROPOSAL",
+  "agent": "VAULT",
+  "summary": "VAULT proposes 3 commitment(s) (1 carried over)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "RESERVE:O1:L-VAX-1",
+     "kind": "RESERVE",
+     "qty": 40,
+     "cost": 0,
+     "description": "Reserve 40 units of lot L-VAX-1 for O1",
+     "evidence": "carried over: unaffected by the disruption"
+    },
+    {
+     "key": "RESERVE:O2:L-FRZ-1",
+     "kind": "RESERVE",
+     "qty": 60,
+     "cost": 0,
+     "description": "Reserve 60 units of lot L-FRZ-1 for O2",
+     "evidence": "priority allocation; lot L-FRZ-1 left with 10"
+    },
+    {
+     "key": "RESERVE:O3:L-FRZ-1",
+     "kind": "RESERVE",
+     "qty": 10,
+     "cost": 0,
+     "description": "Reserve 10 units of lot L-FRZ-1 for O3",
+     "evidence": "priority allocation; lot L-FRZ-1 left with 0; SHORT 20 units"
+    }
+   ]
+  },
+  "ts": 1795978226.1017559
+ },
+ {
+  "id": "last-truck/e000071",
+  "seq": 71,
+  "run": "last-truck/run-2",
+  "type": "PROPOSAL",
+  "agent": "NOVA",
+  "summary": "NOVA proposes 2 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "PICKUP:S-POLAR",
+     "kind": "PICKUP",
+     "qty": 20,
+     "cost": 250,
+     "description": "Reefer-02 collects 20 units at PolarFoods 08:00-10:00",
+     "evidence": "largest compatible truck for consolidated pickup (45 units)"
+    },
+    {
+     "key": "PROCURE:O3:S-POLAR",
+     "kind": "PROCURE",
+     "qty": 20,
+     "cost": 500,
+     "description": "Buy 20 units from PolarFoods for O3 ($500), ready 10:00",
+     "evidence": "forecast shortfall 20 = demand 90 - stock 70; cheapest supplier"
+    }
+   ]
+  },
+  "ts": 1795978226.107498
+ },
+ {
+  "id": "last-truck/e000072",
+  "seq": 72,
+  "run": "last-truck/run-2",
+  "type": "PROPOSAL",
+  "agent": "ATLAS",
+  "summary": "ATLAS proposes 3 commitment(s) (1 carried over)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "TRANSPORT:O1",
+     "kind": "TRANSPORT",
+     "qty": 40,
+     "cost": 290,
+     "description": "Reefer-02 carries 40 x O1 via Riverside, departs 08:00, arrives 09:35",
+     "evidence": "carried over: unaffected by the disruption"
+    },
+    {
+     "key": "TRANSPORT:O2",
+     "kind": "TRANSPORT",
+     "qty": 60,
+     "cost": 310,
+     "description": "Reefer-02 carries 60 x O2 via Downtown Loop, departs 11:10, arrives 12:10",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    },
+    {
+     "key": "TRANSPORT:O3",
+     "kind": "TRANSPORT",
+     "qty": 30,
+     "cost": 340,
+     "description": "Reefer-02 carries 30 x O3 via Harbor Expressway, departs 13:10, arrives 14:00",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    }
+   ]
+  },
+  "ts": 1795978226.115061
+ },
+ {
+  "id": "last-truck/e000073",
+  "seq": 73,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "PERSIST PROPOSALS",
+  "payload": {
+   "node": "persist_proposals",
+   "round": 0
+  },
+  "ts": 1795978226.123188
+ },
+ {
+  "id": "last-truck/e000074",
+  "seq": 74,
+  "run": "last-truck/run-2",
+  "type": "PROPOSAL",
+  "agent": "LEDGER",
+  "summary": "LEDGER reviewed 5 costed request(s) from the graph and funded each (total $1,690 vs ceiling $1,700)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "FUND:PICKUP:S-POLAR",
+     "kind": "FUND",
+     "cost": 250,
+     "description": "Fund $250 for pickup S-POLAR",
+     "evidence": "within per-request approval limit $600"
+    },
+    {
+     "key": "FUND:PROCURE:O3:S-POLAR",
+     "kind": "FUND",
+     "cost": 500,
+     "description": "Fund $500 for procure O3",
+     "evidence": "within per-request approval limit $600"
+    },
+    {
+     "key": "FUND:TRANSPORT:O1",
+     "kind": "FUND",
+     "cost": 290,
+     "description": "Fund $290 for transport O1",
+     "evidence": "within per-request approval limit $600"
+    },
+    {
+     "key": "FUND:TRANSPORT:O2",
+     "kind": "FUND",
+     "cost": 310,
+     "description": "Fund $310 for transport O2",
+     "evidence": "within per-request approval limit $600"
+    },
+    {
+     "key": "FUND:TRANSPORT:O3",
+     "kind": "FUND",
+     "cost": 340,
+     "description": "Fund $340 for transport O3",
+     "evidence": "within per-request approval limit $600"
+    }
+   ]
+  },
+  "ts": 1795978226.170399
+ },
+ {
+  "id": "last-truck/e000075",
+  "seq": 75,
+  "run": "last-truck/run-2",
+  "type": "PERSISTED",
+  "agent": "",
+  "summary": "16 commitments and 13 dependency edges written to Relate",
+  "payload": {
+   "commitments": 16,
+   "dependencies": 13,
+   "action_space": 18,
+   "holds": 8
+  },
+  "ts": 1795978226.1785028
+ },
+ {
+  "id": "last-truck/e000076",
+  "seq": 76,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "DETECT CONFLICTS",
+  "payload": {
+   "node": "detect_conflicts",
+   "round": 0
+  },
+  "ts": 1795978226.186295
+ },
+ {
+  "id": "last-truck/e000077",
+  "seq": 77,
+  "run": "last-truck/run-2",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "Reefer-02 is claimed twice: NOVA PICKUP 120-240 overlaps ATLAS TRANSPORT 120-310 (minutes)",
+  "payload": {
+   "conflict": "last-truck/run-2/x001",
+   "kind": "TRUCK_DOUBLE_BOOKED",
+   "constraint": "exclusivity:T2",
+   "resource": "last-truck/T2",
+   "commitments": [
+    "last-truck/run-2/c007",
+    "last-truck/run-2/c009"
+   ],
+   "claimed": null,
+   "available": null
+  },
+  "ts": 1795978226.209532
+ },
+ {
+  "id": "last-truck/e000078",
+  "seq": 78,
+  "run": "last-truck/run-2",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "60 units exceed Reefer-02 capacity 45",
+  "payload": {
+   "conflict": "last-truck/run-2/x002",
+   "kind": "TRUCK_CAPACITY",
+   "constraint": "capacity:T2",
+   "resource": "last-truck/T2",
+   "commitments": [
+    "last-truck/run-2/c010"
+   ],
+   "claimed": 60,
+   "available": 45
+  },
+  "ts": 1795978226.219769
+ },
+ {
+  "id": "last-truck/e000079",
+  "seq": 79,
+  "run": "last-truck/run-2",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "FreshMart Downtown expects O2 by 300 but transport arrives 370",
+  "payload": {
+   "conflict": "last-truck/run-2/x003",
+   "kind": "DEADLINE_MISSED",
+   "constraint": "deadline:O2",
+   "resource": "last-truck/DW-O2",
+   "commitments": [
+    "last-truck/run-2/c002",
+    "last-truck/run-2/c010"
+   ],
+   "claimed": 370,
+   "available": 300
+  },
+  "ts": 1795978226.227218
+ },
+ {
+  "id": "last-truck/e000080",
+  "seq": 80,
+  "run": "last-truck/run-2",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "Harbor Cafe Group expects O3 by 270 but transport arrives 480",
+  "payload": {
+   "conflict": "last-truck/run-2/x004",
+   "kind": "DEADLINE_MISSED",
+   "constraint": "deadline:O3",
+   "resource": "last-truck/DW-O3",
+   "commitments": [
+    "last-truck/run-2/c003",
+    "last-truck/run-2/c011"
+   ],
+   "claimed": 480,
+   "available": 270
+  },
+  "ts": 1795978226.236566
+ },
+ {
+  "id": "last-truck/e000081",
+  "seq": 81,
+  "run": "last-truck/run-2",
+  "type": "AGREEMENT_BLOCKED",
+  "agent": "",
+  "summary": "Accepting every proposal as-is is invalid: the deterministic validator found 4 hard-constraint violation(s)",
+  "payload": {
+   "violations": [
+    {
+     "kind": "TRUCK_CAPACITY",
+     "constraint": "capacity:T2",
+     "resource": "T2",
+     "orders": [
+      "O2"
+     ],
+     "detail": "60 units exceed Reefer-02 capacity 45",
+     "claimed": 60,
+     "available": 45
+    },
+    {
+     "kind": "DEADLINE_MISSED",
+     "constraint": "deadline:O2",
+     "resource": null,
+     "orders": [
+      "O2"
+     ],
+     "detail": "O2 arrives 12:10, latest authorized 11:00",
+     "claimed": 370,
+     "available": 300
+    },
+    {
+     "kind": "DEADLINE_MISSED",
+     "constraint": "deadline:O3",
+     "resource": null,
+     "orders": [
+      "O3"
+     ],
+     "detail": "O3 arrives 14:00, latest authorized 10:30",
+     "claimed": 480,
+     "available": 270
+    },
+    {
+     "kind": "TRUCK_DOUBLE_BOOKED",
+     "constraint": "exclusivity:T2",
+     "resource": "T2",
+     "orders": [
+      "O1"
+     ],
+     "detail": "Reefer-02: pickup S-POLAR 08:00-10:00 overlaps delivery O1 08:00-11:10",
+     "claimed": null,
+     "available": null
+    }
+   ],
+   "graph_conflicts": 4,
+   "graph_query_ms": 5.52,
+   "cross_check": "match",
+   "costs": {
+    "transport": 1190,
+    "procurement": 500,
+    "spend": 1690,
+    "lateness_penalty": 1692,
+    "unmet_value": 0,
+    "objective": 3382,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 130,
+    "demanded_units": 130
+   }
+  },
+  "ts": 1795978226.24543
+ },
+ {
+  "id": "last-truck/e000082",
+  "seq": 82,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 0
+  },
+  "ts": 1795978226.252519
+ },
+ {
+  "id": "last-truck/e000083",
+  "seq": 83,
+  "run": "last-truck/run-2",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 18 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 1.8,
+   "model": {
+    "variables": 65,
+    "constraints": 103,
+    "assumptions": 31,
+    "deterministic_time": 0.0
+   },
+   "enabled": 8,
+   "holds": 8,
+   "round": 0,
+   "blocking": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "fix:O1",
+    "fix:O2",
+    "fix:O3",
+    "fixpick:S-POLAR",
+    "fixres:O1:L-VAX-1",
+    "fixres:O2:L-FRZ-1",
+    "fixres:O3:L-FRZ-1",
+    "fixsup:O3:S-POLAR",
+    "off:cont",
+    "off:defer:O3",
+    "off:ext:O2",
+    "off:ext:O3",
+    "off:partial:O3",
+    "off:sup:O2:S-ARCTIC",
+    "off:sup:O2:S-POLAR",
+    "off:sup:O3:S-ARCTIC",
+    "off:tr:O1:T2:R-O1-A",
+    "off:tr:O3:T2:R-O3-B"
+   ]
+  },
+  "ts": 1795978226.260281
+ },
+ {
+  "id": "last-truck/e000084",
+  "seq": 84,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 0
+  },
+  "ts": 1795978226.266784
+ },
+ {
+  "id": "last-truck/e000085",
+  "seq": 85,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 0
+  },
+  "ts": 1795978226.272892
+ },
+ {
+  "id": "last-truck/e000086",
+  "seq": 86,
+  "run": "last-truck/run-2",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 4 open conflict(s) reach 8 commitments, 3 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "last-truck/run-2/x001",
+     "kind": "TRUCK_DOUBLE_BOOKED",
+     "commitments": [
+      "last-truck/run-2/c009",
+      "last-truck/run-2/c007",
+      "last-truck/run-2/c001",
+      "last-truck/run-2/c003",
+      "last-truck/run-2/c008",
+      "last-truck/run-2/c011"
+     ],
+     "orders": [
+      "O1",
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O1",
+      "DW-O3",
+      "S-POLAR"
+     ],
+     "agents": [
+      "ATLAS",
+      "NOVA",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x002",
+     "kind": "TRUCK_CAPACITY",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x003",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x004",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c011",
+      "last-truck/run-2/c003"
+     ],
+     "orders": [
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O3"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "DW-O3",
+    "S-POLAR",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 2.61,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978226.284666
+ },
+ {
+  "id": "last-truck/e000087",
+  "seq": 87,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 0
+  },
+  "ts": 1795978226.293704
+ },
+ {
+  "id": "last-truck/e000088",
+  "seq": 88,
+  "run": "last-truck/run-2",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS, NOVA, PULSE, VAULT must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS",
+    "NOVA",
+    "PULSE",
+    "VAULT"
+   ],
+   "candidates": {
+    "ATLAS": 5,
+    "NOVA": 5,
+    "VAULT": 4,
+    "PULSE": 3
+   },
+   "blocking_options": 18,
+   "in_scope": 17,
+   "widened": false
+  },
+  "ts": 1795978226.3026402
+ },
+ {
+  "id": "last-truck/e000089",
+  "seq": 89,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 0
+  },
+  "ts": 1795978226.3099468
+ },
+ {
+  "id": "last-truck/e000090",
+  "seq": 90,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O3 (proposed: Reefer-02 at 13:10)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-001",
+   "option": "fix:O3",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.331899
+ },
+ {
+  "id": "last-truck/e000091",
+  "seq": 91,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O2 (proposed: Reefer-02 at 11:10)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-002",
+   "option": "fix:O2",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.355238
+ },
+ {
+  "id": "last-truck/e000092",
+  "seq": 92,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA concedes: Allow re-planning the PolarFoods pickup (proposed: Reefer-02 08:00-10:00)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-003",
+   "option": "fixpick:S-POLAR",
+   "kind": "fixpick",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.3896372
+ },
+ {
+  "id": "last-truck/e000093",
+  "seq": 93,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA concedes: Allow revising O3's purchase (20 units from PolarFoods)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-004",
+   "option": "fixsup:O3:S-POLAR",
+   "kind": "fixsup",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.411212
+ },
+ {
+  "id": "last-truck/e000094",
+  "seq": 94,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "PULSE",
+  "summary": "PULSE offers: Renegotiate O3 window +180 min (latest 13:30)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-005",
+   "option": "ext:O3",
+   "kind": "ext",
+   "hold": false,
+   "screen": "customer authorized +180 min",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.43376
+ },
+ {
+  "id": "last-truck/e000095",
+  "seq": 95,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "PULSE",
+  "summary": "PULSE offers: Renegotiate O2 window +120 min (latest 13:00)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-006",
+   "option": "ext:O2",
+   "kind": "ext",
+   "hold": false,
+   "screen": "customer authorized +120 min",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.452325
+ },
+ {
+  "id": "last-truck/e000096",
+  "seq": 96,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT concedes: Allow re-allocating O3's reservation (10 units of L-FRZ-1)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-007",
+   "option": "fixres:O3:L-FRZ-1",
+   "kind": "fixres",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.47874
+ },
+ {
+  "id": "last-truck/e000097",
+  "seq": 97,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT concedes: Allow re-allocating O2's reservation (60 units of L-FRZ-1)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-008",
+   "option": "fixres:O2:L-FRZ-1",
+   "kind": "fixres",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978226.497754
+ },
+ {
+  "id": "last-truck/e000098",
+  "seq": 98,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 1
+  },
+  "ts": 1795978226.516673
+ },
+ {
+  "id": "last-truck/e000099",
+  "seq": 99,
+  "run": "last-truck/run-2",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 10 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 2.7,
+   "model": {
+    "variables": 57,
+    "constraints": 92,
+    "assumptions": 23,
+    "deterministic_time": 0.0
+   },
+   "enabled": 10,
+   "holds": 2,
+   "round": 1,
+   "blocking": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "fix:O1",
+    "fixres:O1:L-VAX-1",
+    "off:cont",
+    "off:defer:O3",
+    "off:partial:O3",
+    "off:sup:O2:S-ARCTIC",
+    "off:sup:O2:S-POLAR",
+    "off:sup:O3:S-ARCTIC",
+    "off:tr:O1:T2:R-O1-A",
+    "off:tr:O3:T2:R-O3-B"
+   ]
+  },
+  "ts": 1795978226.530041
+ },
+ {
+  "id": "last-truck/e000100",
+  "seq": 100,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 1
+  },
+  "ts": 1795978226.540902
+ },
+ {
+  "id": "last-truck/e000101",
+  "seq": 101,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 1
+  },
+  "ts": 1795978226.551788
+ },
+ {
+  "id": "last-truck/e000102",
+  "seq": 102,
+  "run": "last-truck/run-2",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 4 open conflict(s) reach 8 commitments, 3 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "last-truck/run-2/x001",
+     "kind": "TRUCK_DOUBLE_BOOKED",
+     "commitments": [
+      "last-truck/run-2/c009",
+      "last-truck/run-2/c007",
+      "last-truck/run-2/c001",
+      "last-truck/run-2/c003",
+      "last-truck/run-2/c008",
+      "last-truck/run-2/c011"
+     ],
+     "orders": [
+      "O1",
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O1",
+      "DW-O3",
+      "S-POLAR"
+     ],
+     "agents": [
+      "ATLAS",
+      "NOVA",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x002",
+     "kind": "TRUCK_CAPACITY",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x003",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x004",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c011",
+      "last-truck/run-2/c003"
+     ],
+     "orders": [
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O3"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "DW-O3",
+    "S-POLAR",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 4.98,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978226.5673852
+ },
+ {
+  "id": "last-truck/e000103",
+  "seq": 103,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 1
+  },
+  "ts": 1795978226.5783198
+ },
+ {
+  "id": "last-truck/e000104",
+  "seq": 104,
+  "run": "last-truck/run-2",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS, NOVA, PULSE, VAULT must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS",
+    "NOVA",
+    "PULSE",
+    "VAULT"
+   ],
+   "candidates": {
+    "ATLAS": 3,
+    "VAULT": 2,
+    "PULSE": 1,
+    "NOVA": 3
+   },
+   "blocking_options": 10,
+   "in_scope": 9,
+   "widened": false
+  },
+  "ts": 1795978226.58785
+ },
+ {
+  "id": "last-truck/e000105",
+  "seq": 105,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 1
+  },
+  "ts": 1795978226.599661
+ },
+ {
+  "id": "last-truck/e000106",
+  "seq": 106,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O1 (proposed: Reefer-02 at 08:00)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-009",
+   "option": "fix:O1",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.624416
+ },
+ {
+  "id": "last-truck/e000107",
+  "seq": 107,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS offers: Ship O3 on Reefer-02 via Coastal Road (80 min, $280)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-010",
+   "option": "tr:O3:T2:R-O3-B",
+   "kind": "tr",
+   "hold": false,
+   "screen": "capacity, cold-chain, base and window screens passed",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.647878
+ },
+ {
+  "id": "last-truck/e000108",
+  "seq": 108,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O2 from PolarFoods ($25/u, ready 09:00)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-011",
+   "option": "sup:O2:S-POLAR",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.676926
+ },
+ {
+  "id": "last-truck/e000109",
+  "seq": 109,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O2 from ArcticExpress ($60/u, ready 08:30)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-012",
+   "option": "sup:O2:S-ARCTIC",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.699994
+ },
+ {
+  "id": "last-truck/e000110",
+  "seq": 110,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "PULSE",
+  "summary": "PULSE offers: Defer O3 (Harbor Cafe Group) to the next shift",
+  "payload": {
+   "offer": "last-truck/run-2/offer-013",
+   "option": "defer:O3",
+   "kind": "defer",
+   "hold": false,
+   "screen": "order is contractually deferrable",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.720929
+ },
+ {
+  "id": "last-truck/e000111",
+  "seq": 111,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT concedes: Allow re-allocating O1's reservation (40 units of L-VAX-1)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-014",
+   "option": "fixres:O1:L-VAX-1",
+   "kind": "fixres",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.751981
+ },
+ {
+  "id": "last-truck/e000112",
+  "seq": 112,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT offers: Ship partial O3: at least 15 of 30 units (customer-authorized)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-015",
+   "option": "partial:O3",
+   "kind": "partial",
+   "hold": false,
+   "screen": "customer authorized >= 15 units",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978226.7732952
+ },
+ {
+  "id": "last-truck/e000113",
+  "seq": 113,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 2
+  },
+  "ts": 1795978226.7944121
+ },
+ {
+  "id": "last-truck/e000114",
+  "seq": 114,
+  "run": "last-truck/run-2",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 3 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 4.2,
+   "model": {
+    "variables": 50,
+    "constraints": 84,
+    "assumptions": 16,
+    "deterministic_time": 0.0
+   },
+   "enabled": 15,
+   "holds": 0,
+   "round": 2,
+   "blocking": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "off:cont",
+    "off:sup:O3:S-ARCTIC",
+    "off:tr:O1:T2:R-O1-A"
+   ]
+  },
+  "ts": 1795978226.810372
+ },
+ {
+  "id": "last-truck/e000115",
+  "seq": 115,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 2
+  },
+  "ts": 1795978226.819665
+ },
+ {
+  "id": "last-truck/e000116",
+  "seq": 116,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 2
+  },
+  "ts": 1795978226.8282418
+ },
+ {
+  "id": "last-truck/e000117",
+  "seq": 117,
+  "run": "last-truck/run-2",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 4 open conflict(s) reach 8 commitments, 3 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "last-truck/run-2/x001",
+     "kind": "TRUCK_DOUBLE_BOOKED",
+     "commitments": [
+      "last-truck/run-2/c009",
+      "last-truck/run-2/c007",
+      "last-truck/run-2/c001",
+      "last-truck/run-2/c003",
+      "last-truck/run-2/c008",
+      "last-truck/run-2/c011"
+     ],
+     "orders": [
+      "O1",
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O1",
+      "DW-O3",
+      "S-POLAR"
+     ],
+     "agents": [
+      "ATLAS",
+      "NOVA",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x002",
+     "kind": "TRUCK_CAPACITY",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x003",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x004",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c011",
+      "last-truck/run-2/c003"
+     ],
+     "orders": [
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O3"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "DW-O3",
+    "S-POLAR",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 5.84,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978226.8434849
+ },
+ {
+  "id": "last-truck/e000118",
+  "seq": 118,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 2
+  },
+  "ts": 1795978226.8541162
+ },
+ {
+  "id": "last-truck/e000119",
+  "seq": 119,
+  "run": "last-truck/run-2",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS, NOVA must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS",
+    "NOVA"
+   ],
+   "candidates": {
+    "NOVA": 1,
+    "ATLAS": 1
+   },
+   "blocking_options": 3,
+   "in_scope": 2,
+   "widened": false
+  },
+  "ts": 1795978226.8666291
+ },
+ {
+  "id": "last-truck/e000120",
+  "seq": 120,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 2
+  },
+  "ts": 1795978226.877435
+ },
+ {
+  "id": "last-truck/e000121",
+  "seq": 121,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS offers: Ship O1 on Reefer-02 via I-90 Direct (75 min, $330)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-016",
+   "option": "tr:O1:T2:R-O1-A",
+   "kind": "tr",
+   "hold": false,
+   "screen": "capacity, cold-chain, base and window screens passed",
+   "rationale": "",
+   "source": "policy",
+   "round": 3
+  },
+  "ts": 1795978226.908624
+ },
+ {
+  "id": "last-truck/e000122",
+  "seq": 122,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O3 from ArcticExpress ($60/u, ready 08:30)",
+  "payload": {
+   "offer": "last-truck/run-2/offer-017",
+   "option": "sup:O3:S-ARCTIC",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 3
+  },
+  "ts": 1795978226.936052
+ },
+ {
+  "id": "last-truck/e000123",
+  "seq": 123,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 3
+  },
+  "ts": 1795978226.9552388
+ },
+ {
+  "id": "last-truck/e000124",
+  "seq": 124,
+  "run": "last-truck/run-2",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 1 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 6.0,
+   "model": {
+    "variables": 48,
+    "constraints": 82,
+    "assumptions": 14,
+    "deterministic_time": 0.0
+   },
+   "enabled": 17,
+   "holds": 0,
+   "round": 3,
+   "blocking": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "off:cont"
+   ]
+  },
+  "ts": 1795978226.974308
+ },
+ {
+  "id": "last-truck/e000125",
+  "seq": 125,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 3
+  },
+  "ts": 1795978226.986413
+ },
+ {
+  "id": "last-truck/e000126",
+  "seq": 126,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 3
+  },
+  "ts": 1795978226.998954
+ },
+ {
+  "id": "last-truck/e000127",
+  "seq": 127,
+  "run": "last-truck/run-2",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 4 open conflict(s) reach 8 commitments, 3 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "last-truck/run-2/x001",
+     "kind": "TRUCK_DOUBLE_BOOKED",
+     "commitments": [
+      "last-truck/run-2/c009",
+      "last-truck/run-2/c007",
+      "last-truck/run-2/c001",
+      "last-truck/run-2/c003",
+      "last-truck/run-2/c008",
+      "last-truck/run-2/c011"
+     ],
+     "orders": [
+      "O1",
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O1",
+      "DW-O3",
+      "S-POLAR"
+     ],
+     "agents": [
+      "ATLAS",
+      "NOVA",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x002",
+     "kind": "TRUCK_CAPACITY",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x003",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c010",
+      "last-truck/run-2/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "last-truck/run-2/x004",
+     "kind": "DEADLINE_MISSED",
+     "commitments": [
+      "last-truck/run-2/c011",
+      "last-truck/run-2/c003"
+     ],
+     "orders": [
+      "O3"
+     ],
+     "resources": [
+      "T2",
+      "DW-O3"
+     ],
+     "agents": [
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "DW-O3",
+    "S-POLAR",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 5.14,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978227.016057
+ },
+ {
+  "id": "last-truck/e000128",
+  "seq": 128,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 3
+  },
+  "ts": 1795978227.031638
+ },
+ {
+  "id": "last-truck/e000129",
+  "seq": 129,
+  "run": "last-truck/run-2",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "LEDGER must negotiate (blocking set extends beyond the original conflict radius)",
+  "payload": {
+   "participants": [
+    "LEDGER"
+   ],
+   "candidates": {
+    "LEDGER": 1
+   },
+   "blocking_options": 1,
+   "in_scope": 1,
+   "widened": true
+  },
+  "ts": 1795978227.043894
+ },
+ {
+  "id": "last-truck/e000130",
+  "seq": 130,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 3
+  },
+  "ts": 1795978227.0556118
+ },
+ {
+  "id": "last-truck/e000131",
+  "seq": 131,
+  "run": "last-truck/run-2",
+  "type": "COUNTEROFFER",
+  "agent": "LEDGER",
+  "summary": "LEDGER offers: Release $400 contingency reserve",
+  "payload": {
+   "offer": "last-truck/run-2/offer-018",
+   "option": "cont",
+   "kind": "cont",
+   "hold": false,
+   "screen": "$400 reserve is pre-authorized",
+   "rationale": "",
+   "source": "policy",
+   "round": 4
+  },
+  "ts": 1795978227.078659
+ },
+ {
+  "id": "last-truck/e000132",
+  "seq": 132,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 4
+  },
+  "ts": 1795978227.0936792
+ },
+ {
+  "id": "last-truck/e000133",
+  "seq": 133,
+  "run": "last-truck/run-2",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 0 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 3.4,
+   "model": {
+    "variables": 47,
+    "constraints": 81,
+    "assumptions": 13,
+    "deterministic_time": 0.0
+   },
+   "enabled": 18,
+   "holds": 0,
+   "round": 4,
+   "blocking": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ],
+   "withheld": []
+  },
+  "ts": 1795978227.110189
+ },
+ {
+  "id": "last-truck/e000134",
+  "seq": 134,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 4
+  },
+  "ts": 1795978227.121543
+ },
+ {
+  "id": "last-truck/e000135",
+  "seq": 135,
+  "run": "last-truck/run-2",
+  "type": "DEADLOCK",
+  "agent": "",
+  "summary": "The blocking set contains only hard constraints: no remaining concession can help",
+  "payload": {
+   "blocking": [
+    "budget",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "inventory:L-FRZ-1",
+    "inventory:L-VAX-1",
+    "lead_time:S-ARCTIC",
+    "lead_time:S-POLAR",
+    "supplier_capacity:S-ARCTIC",
+    "supplier_capacity:S-POLAR",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978227.1330812
+ },
+ {
+  "id": "last-truck/e000136",
+  "seq": 136,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "COMMIT FINAL STATE",
+  "payload": {
+   "node": "commit_final_state",
+   "round": 4
+  },
+  "ts": 1795978227.1441228
+ },
+ {
+  "id": "last-truck/e000137",
+  "seq": 137,
+  "run": "last-truck/run-2",
+  "type": "INFEASIBLE",
+  "agent": "",
+  "summary": "No agreement exists under current assumptions. Blocking constraints: Reefer-02 capacity 45 units",
+  "payload": {
+   "outcome": "INFEASIBLE",
+   "blocking": [
+    "capacity:T2"
+   ],
+   "descriptions": {
+    "capacity:T2": "Reefer-02 capacity 45 units"
+   },
+   "irreducible": true,
+   "repairs": [
+    {
+     "group": "capacity:T2",
+     "feasible": true,
+     "summary": "Feasible if 'Reefer-02 capacity 45 units' were relaxed",
+     "required": null,
+     "current": null
+    },
+    {
+     "group": "restore:T1",
+     "feasible": true,
+     "summary": "Feasible if Reefer-01 is restored to service",
+     "required": null,
+     "current": null
+    }
+   ],
+   "analysis_solves": 17,
+   "rounds": 4,
+   "scenario_version": 2
+  },
+  "ts": 1795978227.222922
+ },
+ {
+  "id": "last-truck/e000138",
+  "seq": 138,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE EXPLANATION",
+  "payload": {
+   "node": "generate_explanation",
+   "round": 4
+  },
+  "ts": 1795978227.234933
+ },
+ {
+  "id": "last-truck/e000139",
+  "seq": 139,
+  "run": "last-truck/run-2",
+  "type": "EXPLANATION",
+  "agent": "",
+  "summary": "Proven infeasible: Reefer-02 capacity 45 units",
+  "payload": {
+   "available": true
+  },
+  "ts": 1795978227.2530189
+ },
+ {
+  "id": "last-truck/e000140",
+  "seq": 140,
+  "run": "last-truck/run-2",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "COMPLETE",
+  "payload": {
+   "node": "complete",
+   "round": 4
+  },
+  "ts": 1795978227.263079
+ },
+ {
+  "id": "last-truck/e000141",
+  "seq": 141,
+  "run": "last-truck/run-2",
+  "type": "RUN_COMPLETED",
+  "agent": "",
+  "summary": "Run finished: INFEASIBLE after 4 negotiation round(s)",
+  "payload": {
+   "outcome": "INFEASIBLE",
+   "rounds": 4,
+   "duration_ms": 1223,
+   "timings_ms": {
+    "initialize_scenario": 11.9,
+    "load_graph_context": 19.4,
+    "generate_independent_proposals": 37.2,
+    "persist_proposals": 62.7,
+    "detect_conflicts": 65.7,
+    "validate_candidates": 120.6,
+    "evaluate_global_feasibility": 56.5,
+    "analyze_dependencies": 101.8,
+    "select_negotiation_participants": 82.8,
+    "generate_counteroffers": 510.5,
+    "commit_final_state": 90.5,
+    "generate_explanation": 27.5
+   }
+  },
+  "ts": 1795978227.275108
+ }
+]

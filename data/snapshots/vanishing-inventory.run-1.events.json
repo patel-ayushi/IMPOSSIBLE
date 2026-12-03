@@ -1,0 +1,1765 @@
+[
+ {
+  "id": "vanishing-inventory/e000002",
+  "seq": 2,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "INITIALIZE SCENARIO",
+  "payload": {
+   "node": "initialize_scenario",
+   "round": 0
+  },
+  "ts": 1795978227.3530948
+ },
+ {
+  "id": "vanishing-inventory/e000003",
+  "seq": 3,
+  "run": "vanishing-inventory/run-1",
+  "type": "RUN_STARTED",
+  "agent": "",
+  "summary": "Negotiation run-1 started (manual)",
+  "payload": {
+   "mode": "policy",
+   "trigger": "manual",
+   "parent": null,
+   "max_rounds": 6,
+   "mode_label": "Policy-driven autonomous negotiation"
+  },
+  "ts": 1795978227.3615518
+ },
+ {
+  "id": "vanishing-inventory/e000004",
+  "seq": 4,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "LOAD GRAPH CONTEXT",
+  "payload": {
+   "node": "load_graph_context",
+   "round": 0
+  },
+  "ts": 1795978227.370946
+ },
+ {
+  "id": "vanishing-inventory/e000005",
+  "seq": 5,
+  "run": "vanishing-inventory/run-1",
+  "type": "CONTEXT_LOADED",
+  "agent": "",
+  "summary": "Loaded scenario v1 from Relate: 61 nodes, 79 relationships",
+  "payload": {
+   "version": 1,
+   "graph": {
+    "nodes": 61,
+    "relationships": 79,
+    "labels": [
+     {
+      "label": "Constraint",
+      "n": 22
+     },
+     {
+      "label": "Resource",
+      "n": 13
+     },
+     {
+      "label": "Route",
+      "n": 7
+     },
+     {
+      "label": "Agent",
+      "n": 5
+     },
+     {
+      "label": "CustomerOrder",
+      "n": 4
+     },
+     {
+      "label": "DeliveryWindow",
+      "n": 4
+     },
+     {
+      "label": "Event",
+      "n": 4
+     },
+     {
+      "label": "InventoryLot",
+      "n": 3
+     },
+     {
+      "label": "Truck",
+      "n": 3
+     },
+     {
+      "label": "Product",
+      "n": 2
+     },
+     {
+      "label": "Warehouse",
+      "n": 2
+     },
+     {
+      "label": "Supplier",
+      "n": 2
+     },
+     {
+      "label": "Scenario",
+      "n": 1
+     },
+     {
+      "label": "Budget",
+      "n": 1
+     },
+     {
+      "label": "NegotiationRun",
+      "n": 1
+     }
+    ],
+    "types": [
+     {
+      "type": "CONSTRAINT_APPLIES_TO",
+      "n": 22
+     },
+     {
+      "type": "MANAGES",
+      "n": 13
+     },
+     {
+      "type": "ROUTE_FROM",
+      "n": 7
+     },
+     {
+      "type": "ROUTE_SERVES",
+      "n": 7
+     },
+     {
+      "type": "RESOURCE_LOCATED_AT",
+      "n": 6
+     },
+     {
+      "type": "HAS_AGENT",
+      "n": 5
+     },
+     {
+      "type": "ORDER_REQUIRES",
+      "n": 4
+     },
+     {
+      "type": "HAS_WINDOW",
+      "n": 4
+     },
+     {
+      "type": "STOCKS",
+      "n": 3
+     },
+     {
+      "type": "IN_RUN",
+      "n": 3
+     },
+     {
+      "type": "SUPPLIES",
+      "n": 2
+     },
+     {
+      "type": "DELIVERS_TO",
+      "n": 2
+     },
+     {
+      "type": "HAS_RUN",
+      "n": 1
+     }
+    ]
+   },
+   "agent_views": {
+    "ATLAS": {
+     "items": 14
+    },
+    "NOVA": {
+     "items": 3
+    },
+    "VAULT": {
+     "items": 7
+    },
+    "LEDGER": {
+     "items": 1
+    },
+    "PULSE": {
+     "items": 4
+    }
+   },
+   "carried_over_from": null,
+   "impacted": []
+  },
+  "ts": 1795978227.385695
+ },
+ {
+  "id": "vanishing-inventory/e000006",
+  "seq": 6,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE INDEPENDENT PROPOSALS",
+  "payload": {
+   "node": "generate_independent_proposals",
+   "round": 0
+  },
+  "ts": 1795978227.395635
+ },
+ {
+  "id": "vanishing-inventory/e000007",
+  "seq": 7,
+  "run": "vanishing-inventory/run-1",
+  "type": "PROPOSAL",
+  "agent": "PULSE",
+  "summary": "PULSE proposes 4 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "PROMISE:O1",
+     "kind": "PROMISE",
+     "qty": 50,
+     "cost": 0,
+     "description": "Promise City General Hospital 50 x O1 by 11:00",
+     "evidence": "critical customer, contractual window 11:00"
+    },
+    {
+     "key": "PROMISE:O2",
+     "kind": "PROMISE",
+     "qty": 30,
+     "cost": 0,
+     "description": "Promise Lakeside Clinic 30 x O2 by 12:00",
+     "evidence": "high customer, contractual window 12:00"
+    },
+    {
+     "key": "PROMISE:O4",
+     "kind": "PROMISE",
+     "qty": 80,
+     "cost": 0,
+     "description": "Promise Metro Clinic Network 80 x O4 by 13:00",
+     "evidence": "high customer, contractual window 13:00"
+    },
+    {
+     "key": "PROMISE:O3",
+     "kind": "PROMISE",
+     "qty": 25,
+     "cost": 0,
+     "description": "Promise Westside Pharmacy 25 x O3 by 11:30",
+     "evidence": "normal customer, contractual window 11:30"
+    }
+   ]
+  },
+  "ts": 1795978227.404479
+ },
+ {
+  "id": "vanishing-inventory/e000008",
+  "seq": 8,
+  "run": "vanishing-inventory/run-1",
+  "type": "PROPOSAL",
+  "agent": "VAULT",
+  "summary": "VAULT proposes 4 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "RESERVE:O1:L-INS-N",
+     "kind": "RESERVE",
+     "qty": 50,
+     "cost": 0,
+     "description": "Reserve 50 units of lot L-INS-N for O1",
+     "evidence": "priority allocation; lot L-INS-N left with 20"
+    },
+    {
+     "key": "RESERVE:O2:L-INS-S",
+     "kind": "RESERVE",
+     "qty": 30,
+     "cost": 0,
+     "description": "Reserve 30 units of lot L-INS-S for O2",
+     "evidence": "priority allocation; lot L-INS-S left with 10"
+    },
+    {
+     "key": "RESERVE:O4:L-MED-N",
+     "kind": "RESERVE",
+     "qty": 80,
+     "cost": 0,
+     "description": "Reserve 80 units of lot L-MED-N for O4",
+     "evidence": "priority allocation; lot L-MED-N left with 40"
+    },
+    {
+     "key": "RESERVE:O3:L-INS-N",
+     "kind": "RESERVE",
+     "qty": 20,
+     "cost": 0,
+     "description": "Reserve 20 units of lot L-INS-N for O3",
+     "evidence": "priority allocation; lot L-INS-N left with 0; SHORT 5 units"
+    }
+   ]
+  },
+  "ts": 1795978227.4133692
+ },
+ {
+  "id": "vanishing-inventory/e000009",
+  "seq": 9,
+  "run": "vanishing-inventory/run-1",
+  "type": "PROPOSAL",
+  "agent": "NOVA",
+  "summary": "NOVA proposes 0 commitment(s)",
+  "payload": {
+   "commitments": []
+  },
+  "ts": 1795978227.4227688
+ },
+ {
+  "id": "vanishing-inventory/e000010",
+  "seq": 10,
+  "run": "vanishing-inventory/run-1",
+  "type": "PROPOSAL",
+  "agent": "ATLAS",
+  "summary": "ATLAS proposes 4 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "TRANSPORT:O1",
+     "kind": "TRANSPORT",
+     "qty": 50,
+     "cost": 350,
+     "description": "Reefer North carries 50 x O1 via North -> City General, departs 06:00, arrives 07:00",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    },
+    {
+     "key": "TRANSPORT:O2",
+     "kind": "TRANSPORT",
+     "qty": 30,
+     "cost": 310,
+     "description": "Reefer South carries 30 x O2 via South -> Lakeside, departs 06:00, arrives 06:50",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    },
+    {
+     "key": "TRANSPORT:O4",
+     "kind": "TRANSPORT",
+     "qty": 80,
+     "cost": 190,
+     "description": "DryVan North carries 80 x O4 via North -> Metro Clinics, departs 06:00, arrives 07:00",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    },
+    {
+     "key": "TRANSPORT:O3",
+     "kind": "TRANSPORT",
+     "qty": 25,
+     "cost": 320,
+     "description": "Reefer South carries 25 x O3 via South -> Westside, departs 07:40, arrives 09:00",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    }
+   ]
+  },
+  "ts": 1795978227.431963
+ },
+ {
+  "id": "vanishing-inventory/e000011",
+  "seq": 11,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "PERSIST PROPOSALS",
+  "payload": {
+   "node": "persist_proposals",
+   "round": 0
+  },
+  "ts": 1795978227.441121
+ },
+ {
+  "id": "vanishing-inventory/e000012",
+  "seq": 12,
+  "run": "vanishing-inventory/run-1",
+  "type": "PROPOSAL",
+  "agent": "LEDGER",
+  "summary": "LEDGER reviewed 4 costed request(s) from the graph and funded each (total $1,170 vs ceiling $2,200)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "FUND:TRANSPORT:O1",
+     "kind": "FUND",
+     "cost": 350,
+     "description": "Fund $350 for transport O1",
+     "evidence": "within per-request approval limit $1,500"
+    },
+    {
+     "key": "FUND:TRANSPORT:O2",
+     "kind": "FUND",
+     "cost": 310,
+     "description": "Fund $310 for transport O2",
+     "evidence": "within per-request approval limit $1,500"
+    },
+    {
+     "key": "FUND:TRANSPORT:O4",
+     "kind": "FUND",
+     "cost": 190,
+     "description": "Fund $190 for transport O4",
+     "evidence": "within per-request approval limit $1,500"
+    },
+    {
+     "key": "FUND:TRANSPORT:O3",
+     "kind": "FUND",
+     "cost": 320,
+     "description": "Fund $320 for transport O3",
+     "evidence": "within per-request approval limit $1,500"
+    }
+   ]
+  },
+  "ts": 1795978227.4977112
+ },
+ {
+  "id": "vanishing-inventory/e000013",
+  "seq": 13,
+  "run": "vanishing-inventory/run-1",
+  "type": "PERSISTED",
+  "agent": "",
+  "summary": "16 commitments and 12 dependency edges written to Relate",
+  "payload": {
+   "commitments": 16,
+   "dependencies": 12,
+   "action_space": 29,
+   "holds": 8
+  },
+  "ts": 1795978227.507212
+ },
+ {
+  "id": "vanishing-inventory/e000014",
+  "seq": 14,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "DETECT CONFLICTS",
+  "payload": {
+   "node": "detect_conflicts",
+   "round": 0
+  },
+  "ts": 1795978227.517591
+ },
+ {
+  "id": "vanishing-inventory/e000015",
+  "seq": 15,
+  "run": "vanishing-inventory/run-1",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "O3 promises 25 units but only 20 are sourced",
+  "payload": {
+   "conflict": "vanishing-inventory/run-1/x001",
+   "kind": "UNCOVERED_DEMAND",
+   "constraint": "coverage:O3",
+   "resource": "vanishing-inventory/DW-O3",
+   "commitments": [
+    "vanishing-inventory/run-1/c004",
+    "vanishing-inventory/run-1/c008"
+   ],
+   "claimed": 25,
+   "available": 20
+  },
+  "ts": 1795978227.5433228
+ },
+ {
+  "id": "vanishing-inventory/e000016",
+  "seq": 16,
+  "run": "vanishing-inventory/run-1",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "Stock for O3 sits in W1 but the truck leaves from W2",
+  "payload": {
+   "conflict": "vanishing-inventory/run-1/x002",
+   "kind": "ROUTING_INVALID",
+   "constraint": "origin:O3",
+   "resource": "vanishing-inventory/L-INS-N",
+   "commitments": [
+    "vanishing-inventory/run-1/c012",
+    "vanishing-inventory/run-1/c008"
+   ],
+   "claimed": null,
+   "available": null
+  },
+  "ts": 1795978227.555705
+ },
+ {
+  "id": "vanishing-inventory/e000017",
+  "seq": 17,
+  "run": "vanishing-inventory/run-1",
+  "type": "AGREEMENT_BLOCKED",
+  "agent": "",
+  "summary": "Accepting every proposal as-is is invalid: the deterministic validator found 2 hard-constraint violation(s)",
+  "payload": {
+   "violations": [
+    {
+     "kind": "UNCOVERED_DEMAND",
+     "constraint": "coverage:O3",
+     "resource": null,
+     "orders": [
+      "O3"
+     ],
+     "detail": "Order O3 ships 25 units but only 20 are sourced",
+     "claimed": 25,
+     "available": 20
+    },
+    {
+     "kind": "ROUTING_INVALID",
+     "constraint": "origin:O3",
+     "resource": "L-INS-N",
+     "orders": [
+      "O3"
+     ],
+     "detail": "Lot L-INS-N is at W1; route departs W2",
+     "claimed": null,
+     "available": null
+    }
+   ],
+   "graph_conflicts": 2,
+   "graph_query_ms": 6.52,
+   "cross_check": "match",
+   "costs": {
+    "transport": 1170,
+    "procurement": 0,
+    "spend": 1170,
+    "lateness_penalty": 0,
+    "unmet_value": 0,
+    "objective": 1170,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 185,
+    "demanded_units": 185
+   }
+  },
+  "ts": 1795978227.569046
+ },
+ {
+  "id": "vanishing-inventory/e000018",
+  "seq": 18,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 0
+  },
+  "ts": 1795978227.580182
+ },
+ {
+  "id": "vanishing-inventory/e000019",
+  "seq": 19,
+  "run": "vanishing-inventory/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 29 withheld option(s) and 19 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 3.5,
+   "model": {
+    "variables": 98,
+    "constraints": 150,
+    "assumptions": 48,
+    "deterministic_time": 0.0
+   },
+   "enabled": 8,
+   "holds": 8,
+   "round": 0,
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "capacity:T3",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "deadline:O4",
+    "inventory:L-INS-N",
+    "inventory:L-INS-S",
+    "inventory:L-MED-N",
+    "lead_time:S-BIOCOLD",
+    "lead_time:S-PHARMA",
+    "supplier_capacity:S-BIOCOLD",
+    "supplier_capacity:S-PHARMA",
+    "truck_window:T1",
+    "truck_window:T2",
+    "truck_window:T3"
+   ],
+   "withheld": [
+    "fix:O1",
+    "fix:O2",
+    "fix:O3",
+    "fix:O4",
+    "fixres:O1:L-INS-N",
+    "fixres:O2:L-INS-S",
+    "fixres:O3:L-INS-N",
+    "fixres:O4:L-MED-N",
+    "off:cont",
+    "off:defer:O3",
+    "off:ext:O2",
+    "off:ext:O3",
+    "off:ext:O4",
+    "off:lot:O1:L-INS-S",
+    "off:lot:O2:L-INS-N",
+    "off:lot:O3:L-INS-S",
+    "off:partial:O2",
+    "off:partial:O3",
+    "off:pick:S-PHARMA:T2",
+    "off:sup:O1:S-BIOCOLD",
+    "off:sup:O1:S-PHARMA",
+    "off:sup:O2:S-BIOCOLD",
+    "off:sup:O2:S-PHARMA",
+    "off:sup:O3:S-BIOCOLD",
+    "off:sup:O3:S-PHARMA",
+    "off:tr:O1:T2:R-O1-S",
+    "off:tr:O2:T1:R-O2-N",
+    "off:tr:O3:T1:R-O3-N",
+    "off:tr:O4:T1:R-O4-N"
+   ]
+  },
+  "ts": 1795978227.593398
+ },
+ {
+  "id": "vanishing-inventory/e000020",
+  "seq": 20,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 0
+  },
+  "ts": 1795978227.603492
+ },
+ {
+  "id": "vanishing-inventory/e000021",
+  "seq": 21,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 0
+  },
+  "ts": 1795978227.614388
+ },
+ {
+  "id": "vanishing-inventory/e000022",
+  "seq": 22,
+  "run": "vanishing-inventory/run-1",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 2 open conflict(s) reach 3 commitments, 1 order(s), 3 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "vanishing-inventory/run-1/x001",
+     "kind": "UNCOVERED_DEMAND",
+     "commitments": [
+      "vanishing-inventory/run-1/c008",
+      "vanishing-inventory/run-1/c004",
+      "vanishing-inventory/run-1/c012"
+     ],
+     "orders": [
+      "O3"
+     ],
+     "resources": [
+      "L-INS-N",
+      "DW-O3",
+      "T2"
+     ],
+     "agents": [
+      "VAULT",
+      "PULSE",
+      "ATLAS"
+     ]
+    },
+    {
+     "conflict": "vanishing-inventory/run-1/x002",
+     "kind": "ROUTING_INVALID",
+     "commitments": [
+      "vanishing-inventory/run-1/c008",
+      "vanishing-inventory/run-1/c012",
+      "vanishing-inventory/run-1/c004"
+     ],
+     "orders": [
+      "O3"
+     ],
+     "resources": [
+      "L-INS-N",
+      "T2",
+      "DW-O3"
+     ],
+     "agents": [
+      "VAULT",
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O3"
+   ],
+   "resources": [
+    "DW-O3",
+    "L-INS-N",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "PULSE",
+    "VAULT"
+   ],
+   "query_ms": 2.04,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "capacity:T3",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "deadline:O3",
+    "deadline:O4",
+    "inventory:L-INS-N",
+    "inventory:L-INS-S",
+    "inventory:L-MED-N",
+    "lead_time:S-BIOCOLD",
+    "lead_time:S-PHARMA",
+    "supplier_capacity:S-BIOCOLD",
+    "supplier_capacity:S-PHARMA",
+    "truck_window:T1",
+    "truck_window:T2",
+    "truck_window:T3"
+   ]
+  },
+  "ts": 1795978227.624287
+ },
+ {
+  "id": "vanishing-inventory/e000023",
+  "seq": 23,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 0
+  },
+  "ts": 1795978227.631265
+ },
+ {
+  "id": "vanishing-inventory/e000024",
+  "seq": 24,
+  "run": "vanishing-inventory/run-1",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS, NOVA, PULSE, VAULT must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS",
+    "NOVA",
+    "PULSE",
+    "VAULT"
+   ],
+   "candidates": {
+    "ATLAS": 4,
+    "VAULT": 5,
+    "PULSE": 2,
+    "NOVA": 3
+   },
+   "blocking_options": 29,
+   "in_scope": 14,
+   "widened": false
+  },
+  "ts": 1795978227.638287
+ },
+ {
+  "id": "vanishing-inventory/e000025",
+  "seq": 25,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 0
+  },
+  "ts": 1795978227.644864
+ },
+ {
+  "id": "vanishing-inventory/e000026",
+  "seq": 26,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O3 (proposed: Reefer South at 07:40)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-001",
+   "option": "fix:O3",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.664303
+ },
+ {
+  "id": "vanishing-inventory/e000027",
+  "seq": 27,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O2 (proposed: Reefer South at 06:00)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-002",
+   "option": "fix:O2",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.681548
+ },
+ {
+  "id": "vanishing-inventory/e000028",
+  "seq": 28,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Collect from PharmaLink with Reefer South (90 min round trip)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-003",
+   "option": "pick:S-PHARMA:T2",
+   "kind": "pick",
+   "hold": false,
+   "screen": "pickup slot exists inside the truck window",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.704094
+ },
+ {
+  "id": "vanishing-inventory/e000029",
+  "seq": 29,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O3 from PharmaLink ($30/u, ready 10:00)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-004",
+   "option": "sup:O3:S-PHARMA",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.721262
+ },
+ {
+  "id": "vanishing-inventory/e000030",
+  "seq": 30,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "PULSE",
+  "summary": "PULSE offers: Renegotiate O3 window +240 min (latest 15:30)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-005",
+   "option": "ext:O3",
+   "kind": "ext",
+   "hold": false,
+   "screen": "customer authorized +240 min",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.7387571
+ },
+ {
+  "id": "vanishing-inventory/e000031",
+  "seq": 31,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "PULSE",
+  "summary": "PULSE offers: Defer O3 (Westside Pharmacy) to the next shift",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-006",
+   "option": "defer:O3",
+   "kind": "defer",
+   "hold": false,
+   "screen": "order is contractually deferrable",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.7563798
+ },
+ {
+  "id": "vanishing-inventory/e000032",
+  "seq": 32,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT concedes: Allow re-allocating O3's reservation (20 units of L-INS-N)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-007",
+   "option": "fixres:O3:L-INS-N",
+   "kind": "fixres",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.778532
+ },
+ {
+  "id": "vanishing-inventory/e000033",
+  "seq": 33,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT concedes: Allow re-allocating O1's reservation (50 units of L-INS-N)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-008",
+   "option": "fixres:O1:L-INS-N",
+   "kind": "fixres",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978227.7987578
+ },
+ {
+  "id": "vanishing-inventory/e000034",
+  "seq": 34,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 1
+  },
+  "ts": 1795978227.8169322
+ },
+ {
+  "id": "vanishing-inventory/e000035",
+  "seq": 35,
+  "run": "vanishing-inventory/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "CP-SAT found a verified candidate: spend $2,180, objective 2,297",
+  "payload": {
+   "status": "OPTIMAL",
+   "solver_ms": 7.2,
+   "model": {
+    "variables": 90,
+    "constraints": 140,
+    "assumptions": 40,
+    "deterministic_time": 0.0
+   },
+   "enabled": 12,
+   "holds": 4,
+   "round": 1,
+   "costs": {
+    "transport": 1430,
+    "procurement": 750,
+    "spend": 2180,
+    "lateness_penalty": 117,
+    "unmet_value": 0,
+    "objective": 2297,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 185,
+    "demanded_units": 185
+   },
+   "plan": {
+    "deliveries": [
+     {
+      "order": "O1",
+      "customer": "City General Hospital",
+      "priority": "critical",
+      "fulfilled": true,
+      "qty": 50,
+      "of": 50,
+      "truck": "T1",
+      "truck_name": "Reefer North",
+      "route": "R-O1-N",
+      "route_label": "North -> City General",
+      "depart": 0,
+      "arrive": 60,
+      "due": 300,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "07:00",
+      "due_clock": "11:00"
+     },
+     {
+      "order": "O2",
+      "customer": "Lakeside Clinic",
+      "priority": "high",
+      "fulfilled": true,
+      "qty": 30,
+      "of": 30,
+      "truck": "T2",
+      "truck_name": "Reefer South",
+      "route": "R-O2-S",
+      "route_label": "South -> Lakeside",
+      "depart": 0,
+      "arrive": 50,
+      "due": 360,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "06:50",
+      "due_clock": "12:00"
+     },
+     {
+      "order": "O3",
+      "customer": "Westside Pharmacy",
+      "priority": "normal",
+      "fulfilled": true,
+      "qty": 25,
+      "of": 25,
+      "truck": "T2",
+      "truck_name": "Reefer South",
+      "route": "R-O3-S",
+      "route_label": "South -> Westside",
+      "depart": 285,
+      "arrive": 365,
+      "due": 330,
+      "late": 35,
+      "depart_clock": "10:45",
+      "arrive_clock": "12:05",
+      "due_clock": "11:30"
+     },
+     {
+      "order": "O4",
+      "customer": "Metro Clinic Network",
+      "priority": "high",
+      "fulfilled": true,
+      "qty": 80,
+      "of": 80,
+      "truck": "T3",
+      "truck_name": "DryVan North",
+      "route": "R-O4-N",
+      "route_label": "North -> Metro Clinics",
+      "depart": 0,
+      "arrive": 60,
+      "due": 420,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "07:00",
+      "due_clock": "13:00"
+     }
+    ],
+    "allocations": [
+     {
+      "order": "O1",
+      "lot": "L-INS-N",
+      "qty": 50
+     },
+     {
+      "order": "O2",
+      "lot": "L-INS-S",
+      "qty": 30
+     },
+     {
+      "order": "O4",
+      "lot": "L-MED-N",
+      "qty": 80
+     }
+    ],
+    "purchases": [
+     {
+      "order": "O3",
+      "supplier": "S-PHARMA",
+      "qty": 25,
+      "ready_at": 285
+     }
+    ],
+    "pickups": [
+     {
+      "supplier": "S-PHARMA",
+      "truck": "T2",
+      "start": 195,
+      "end": 285
+     }
+    ],
+    "authorizations": {
+     "extension": {
+      "O3": true
+     },
+     "partial": {},
+     "defer": {},
+     "contingency": false
+    }
+   }
+  },
+  "ts": 1795978227.8337889
+ },
+ {
+  "id": "vanishing-inventory/e000036",
+  "seq": 36,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 1
+  },
+  "ts": 1795978227.845865
+ },
+ {
+  "id": "vanishing-inventory/e000037",
+  "seq": 37,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "ATLAS",
+  "summary": "ATLAS: accept with reservations - 5 truck trips, no double booking, transport $1,430, total lateness 35 min.",
+  "payload": {
+   "agent": "ATLAS",
+   "verdict": "ACCEPT_WITH_RESERVATIONS",
+   "reason": "5 truck trips, no double booking, transport $1,430, total lateness 35 min."
+  },
+  "ts": 1795978227.856776
+ },
+ {
+  "id": "vanishing-inventory/e000038",
+  "seq": 38,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "NOVA",
+  "summary": "NOVA: accept - Procurement $750 across 1 purchase line(s); supplier capacities respected.",
+  "payload": {
+   "agent": "NOVA",
+   "verdict": "ACCEPT",
+   "reason": "Procurement $750 across 1 purchase line(s); supplier capacities respected."
+  },
+  "ts": 1795978227.865503
+ },
+ {
+  "id": "vanishing-inventory/e000039",
+  "seq": 39,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "VAULT",
+  "summary": "VAULT: accept - No lot overcommitted (L-INS-N 50/70, L-INS-S 30/40, L-MED-N 80/120).",
+  "payload": {
+   "agent": "VAULT",
+   "verdict": "ACCEPT",
+   "reason": "No lot overcommitted (L-INS-N 50/70, L-INS-S 30/40, L-MED-N 80/120)."
+  },
+  "ts": 1795978227.8730822
+ },
+ {
+  "id": "vanishing-inventory/e000040",
+  "seq": 40,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "LEDGER",
+  "summary": "LEDGER: accept - Spend $2,180 vs ceiling $2,200 - within budget.",
+  "payload": {
+   "agent": "LEDGER",
+   "verdict": "ACCEPT",
+   "reason": "Spend $2,180 vs ceiling $2,200 - within budget."
+  },
+  "ts": 1795978227.880526
+ },
+ {
+  "id": "vanishing-inventory/e000041",
+  "seq": 41,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "PULSE",
+  "summary": "PULSE: accept with reservations - Every critical commitment is on time. late within authorized windows: O3 +35m",
+  "payload": {
+   "agent": "PULSE",
+   "verdict": "ACCEPT_WITH_RESERVATIONS",
+   "reason": "Every critical commitment is on time. late within authorized windows: O3 +35m"
+  },
+  "ts": 1795978227.8882592
+ },
+ {
+  "id": "vanishing-inventory/e000042",
+  "seq": 42,
+  "run": "vanishing-inventory/run-1",
+  "type": "OBJECTION",
+  "agent": "LEDGER",
+  "summary": "LEDGER objects: this agreement scores 2,297 (spend + penalties + lost value); an arbitration over every alternative the agents could offer reaches 1,415. Requesting 3 further concession(s).",
+  "payload": {
+   "current": {
+    "transport": 1430,
+    "procurement": 750,
+    "spend": 2180,
+    "lateness_penalty": 117,
+    "unmet_value": 0,
+    "objective": 2297,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 185,
+    "demanded_units": 185
+   },
+   "reachable": {
+    "transport": 1190,
+    "procurement": 225,
+    "spend": 1415,
+    "lateness_penalty": 0,
+    "unmet_value": 0,
+    "objective": 1415,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 185,
+    "demanded_units": 185
+   },
+   "targets": [
+    "fix:O1",
+    "sup:O1:S-BIOCOLD",
+    "tr:O3:T1:R-O3-N"
+   ]
+  },
+  "ts": 1795978227.9169888
+ },
+ {
+  "id": "vanishing-inventory/e000043",
+  "seq": 43,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 1
+  },
+  "ts": 1795978227.928436
+ },
+ {
+  "id": "vanishing-inventory/e000044",
+  "seq": 44,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O1 (proposed: Reefer North at 06:00)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-009",
+   "option": "fix:O1",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978227.954875
+ },
+ {
+  "id": "vanishing-inventory/e000045",
+  "seq": 45,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS offers: Ship O3 on Reefer North via North -> Westside (70 min, $340)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-010",
+   "option": "tr:O3:T1:R-O3-N",
+   "kind": "tr",
+   "hold": false,
+   "screen": "capacity, cold-chain, base and window screens passed",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978227.981177
+ },
+ {
+  "id": "vanishing-inventory/e000046",
+  "seq": 46,
+  "run": "vanishing-inventory/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O1 from BioCold Direct ($45/u, ready 09:30)",
+  "payload": {
+   "offer": "vanishing-inventory/run-1/offer-011",
+   "option": "sup:O1:S-BIOCOLD",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978228.010992
+ },
+ {
+  "id": "vanishing-inventory/e000047",
+  "seq": 47,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 2
+  },
+  "ts": 1795978228.028757
+ },
+ {
+  "id": "vanishing-inventory/e000048",
+  "seq": 48,
+  "run": "vanishing-inventory/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "CP-SAT found a verified candidate: spend $1,415, objective 1,415",
+  "payload": {
+   "status": "OPTIMAL",
+   "solver_ms": 12.7,
+   "model": {
+    "variables": 87,
+    "constraints": 136,
+    "assumptions": 37,
+    "deterministic_time": 0.0001
+   },
+   "enabled": 14,
+   "holds": 3,
+   "round": 2,
+   "costs": {
+    "transport": 1190,
+    "procurement": 225,
+    "spend": 1415,
+    "lateness_penalty": 0,
+    "unmet_value": 0,
+    "objective": 1415,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 185,
+    "demanded_units": 185
+   },
+   "plan": {
+    "deliveries": [
+     {
+      "order": "O1",
+      "customer": "City General Hospital",
+      "priority": "critical",
+      "fulfilled": true,
+      "qty": 50,
+      "of": 50,
+      "truck": "T1",
+      "truck_name": "Reefer North",
+      "route": "R-O1-N",
+      "route_label": "North -> City General",
+      "depart": 210,
+      "arrive": 270,
+      "due": 300,
+      "late": 0,
+      "depart_clock": "09:30",
+      "arrive_clock": "10:30",
+      "due_clock": "11:00"
+     },
+     {
+      "order": "O2",
+      "customer": "Lakeside Clinic",
+      "priority": "high",
+      "fulfilled": true,
+      "qty": 30,
+      "of": 30,
+      "truck": "T2",
+      "truck_name": "Reefer South",
+      "route": "R-O2-S",
+      "route_label": "South -> Lakeside",
+      "depart": 0,
+      "arrive": 50,
+      "due": 360,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "06:50",
+      "due_clock": "12:00"
+     },
+     {
+      "order": "O3",
+      "customer": "Westside Pharmacy",
+      "priority": "normal",
+      "fulfilled": true,
+      "qty": 25,
+      "of": 25,
+      "truck": "T1",
+      "truck_name": "Reefer North",
+      "route": "R-O3-N",
+      "route_label": "North -> Westside",
+      "depart": 0,
+      "arrive": 70,
+      "due": 330,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "07:10",
+      "due_clock": "11:30"
+     },
+     {
+      "order": "O4",
+      "customer": "Metro Clinic Network",
+      "priority": "high",
+      "fulfilled": true,
+      "qty": 80,
+      "of": 80,
+      "truck": "T3",
+      "truck_name": "DryVan North",
+      "route": "R-O4-N",
+      "route_label": "North -> Metro Clinics",
+      "depart": 0,
+      "arrive": 60,
+      "due": 420,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "07:00",
+      "due_clock": "13:00"
+     }
+    ],
+    "allocations": [
+     {
+      "order": "O1",
+      "lot": "L-INS-N",
+      "qty": 45
+     },
+     {
+      "order": "O2",
+      "lot": "L-INS-S",
+      "qty": 30
+     },
+     {
+      "order": "O3",
+      "lot": "L-INS-N",
+      "qty": 25
+     },
+     {
+      "order": "O4",
+      "lot": "L-MED-N",
+      "qty": 80
+     }
+    ],
+    "purchases": [
+     {
+      "order": "O1",
+      "supplier": "S-BIOCOLD",
+      "qty": 5,
+      "ready_at": 210
+     }
+    ],
+    "pickups": [],
+    "authorizations": {
+     "extension": {},
+     "partial": {},
+     "defer": {},
+     "contingency": false
+    }
+   }
+  },
+  "ts": 1795978228.051389
+ },
+ {
+  "id": "vanishing-inventory/e000049",
+  "seq": 49,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 2
+  },
+  "ts": 1795978228.060151
+ },
+ {
+  "id": "vanishing-inventory/e000050",
+  "seq": 50,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "ATLAS",
+  "summary": "ATLAS: accept - 4 truck trips, no double booking, transport $1,190, total lateness 0 min.",
+  "payload": {
+   "agent": "ATLAS",
+   "verdict": "ACCEPT",
+   "reason": "4 truck trips, no double booking, transport $1,190, total lateness 0 min."
+  },
+  "ts": 1795978228.06756
+ },
+ {
+  "id": "vanishing-inventory/e000051",
+  "seq": 51,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "NOVA",
+  "summary": "NOVA: accept - Procurement $225 across 1 purchase line(s); supplier capacities respected.",
+  "payload": {
+   "agent": "NOVA",
+   "verdict": "ACCEPT",
+   "reason": "Procurement $225 across 1 purchase line(s); supplier capacities respected."
+  },
+  "ts": 1795978228.0758882
+ },
+ {
+  "id": "vanishing-inventory/e000052",
+  "seq": 52,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "VAULT",
+  "summary": "VAULT: accept - No lot overcommitted (L-INS-N 70/70, L-INS-S 30/40, L-MED-N 80/120).",
+  "payload": {
+   "agent": "VAULT",
+   "verdict": "ACCEPT",
+   "reason": "No lot overcommitted (L-INS-N 70/70, L-INS-S 30/40, L-MED-N 80/120)."
+  },
+  "ts": 1795978228.083443
+ },
+ {
+  "id": "vanishing-inventory/e000053",
+  "seq": 53,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "LEDGER",
+  "summary": "LEDGER: accept - Spend $1,415 vs ceiling $2,200 - within budget.",
+  "payload": {
+   "agent": "LEDGER",
+   "verdict": "ACCEPT",
+   "reason": "Spend $1,415 vs ceiling $2,200 - within budget."
+  },
+  "ts": 1795978228.090923
+ },
+ {
+  "id": "vanishing-inventory/e000054",
+  "seq": 54,
+  "run": "vanishing-inventory/run-1",
+  "type": "VOTE",
+  "agent": "PULSE",
+  "summary": "PULSE: accept - Every critical commitment is on time. All customers served in full and on time.",
+  "payload": {
+   "agent": "PULSE",
+   "verdict": "ACCEPT",
+   "reason": "Every critical commitment is on time. All customers served in full and on time."
+  },
+  "ts": 1795978228.09825
+ },
+ {
+  "id": "vanishing-inventory/e000055",
+  "seq": 55,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "COMMIT FINAL STATE",
+  "payload": {
+   "node": "commit_final_state",
+   "round": 2
+  },
+  "ts": 1795978228.106904
+ },
+ {
+  "id": "vanishing-inventory/e000056",
+  "seq": 56,
+  "run": "vanishing-inventory/run-1",
+  "type": "COMMITTED",
+  "agent": "",
+  "summary": "Verified agreement committed atomically: 18 commitments accepted (5 revised versions), 5 proposals rejected",
+  "payload": {
+   "decision": "vanishing-inventory/run-1/decision",
+   "accepted": 18,
+   "revised": 5,
+   "rejected": 5,
+   "superseded_previous": 0,
+   "costs": {
+    "transport": 1190,
+    "procurement": 225,
+    "spend": 1415,
+    "lateness_penalty": 0,
+    "unmet_value": 0,
+    "objective": 1415,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 185,
+    "demanded_units": 185
+   },
+   "plan": {
+    "deliveries": [
+     {
+      "order": "O1",
+      "customer": "City General Hospital",
+      "priority": "critical",
+      "fulfilled": true,
+      "qty": 50,
+      "of": 50,
+      "truck": "T1",
+      "truck_name": "Reefer North",
+      "route": "R-O1-N",
+      "route_label": "North -> City General",
+      "depart": 210,
+      "arrive": 270,
+      "due": 300,
+      "late": 0,
+      "depart_clock": "09:30",
+      "arrive_clock": "10:30",
+      "due_clock": "11:00"
+     },
+     {
+      "order": "O2",
+      "customer": "Lakeside Clinic",
+      "priority": "high",
+      "fulfilled": true,
+      "qty": 30,
+      "of": 30,
+      "truck": "T2",
+      "truck_name": "Reefer South",
+      "route": "R-O2-S",
+      "route_label": "South -> Lakeside",
+      "depart": 0,
+      "arrive": 50,
+      "due": 360,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "06:50",
+      "due_clock": "12:00"
+     },
+     {
+      "order": "O3",
+      "customer": "Westside Pharmacy",
+      "priority": "normal",
+      "fulfilled": true,
+      "qty": 25,
+      "of": 25,
+      "truck": "T1",
+      "truck_name": "Reefer North",
+      "route": "R-O3-N",
+      "route_label": "North -> Westside",
+      "depart": 0,
+      "arrive": 70,
+      "due": 330,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "07:10",
+      "due_clock": "11:30"
+     },
+     {
+      "order": "O4",
+      "customer": "Metro Clinic Network",
+      "priority": "high",
+      "fulfilled": true,
+      "qty": 80,
+      "of": 80,
+      "truck": "T3",
+      "truck_name": "DryVan North",
+      "route": "R-O4-N",
+      "route_label": "North -> Metro Clinics",
+      "depart": 0,
+      "arrive": 60,
+      "due": 420,
+      "late": 0,
+      "depart_clock": "06:00",
+      "arrive_clock": "07:00",
+      "due_clock": "13:00"
+     }
+    ],
+    "allocations": [
+     {
+      "order": "O1",
+      "lot": "L-INS-N",
+      "qty": 45
+     },
+     {
+      "order": "O2",
+      "lot": "L-INS-S",
+      "qty": 30
+     },
+     {
+      "order": "O3",
+      "lot": "L-INS-N",
+      "qty": 25
+     },
+     {
+      "order": "O4",
+      "lot": "L-MED-N",
+      "qty": 80
+     }
+    ],
+    "purchases": [
+     {
+      "order": "O1",
+      "supplier": "S-BIOCOLD",
+      "qty": 5,
+      "ready_at": 210
+     }
+    ],
+    "pickups": [],
+    "authorizations": {
+     "extension": {},
+     "partial": {},
+     "defer": {},
+     "contingency": false
+    }
+   }
+  },
+  "ts": 1795978228.15698
+ },
+ {
+  "id": "vanishing-inventory/e000057",
+  "seq": 57,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE EXPLANATION",
+  "payload": {
+   "node": "generate_explanation",
+   "round": 2
+  },
+  "ts": 1795978228.171658
+ },
+ {
+  "id": "vanishing-inventory/e000058",
+  "seq": 58,
+  "run": "vanishing-inventory/run-1",
+  "type": "EXPLANATION",
+  "agent": "",
+  "summary": "Verified agreement: 4 of 4 orders delivered, spend $1,415, 2 negotiation round(s)",
+  "payload": {
+   "available": true
+  },
+  "ts": 1795978228.199947
+ },
+ {
+  "id": "vanishing-inventory/e000059",
+  "seq": 59,
+  "run": "vanishing-inventory/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "COMPLETE",
+  "payload": {
+   "node": "complete",
+   "round": 2
+  },
+  "ts": 1795978228.206294
+ },
+ {
+  "id": "vanishing-inventory/e000060",
+  "seq": 60,
+  "run": "vanishing-inventory/run-1",
+  "type": "RUN_COMPLETED",
+  "agent": "",
+  "summary": "Run finished: FEASIBLE after 2 negotiation round(s)",
+  "payload": {
+   "outcome": "FEASIBLE",
+   "rounds": 2,
+   "duration_ms": 865,
+   "timings_ms": {
+    "initialize_scenario": 17.3,
+    "load_graph_context": 24.6,
+    "generate_independent_proposals": 45.0,
+    "persist_proposals": 75.8,
+    "detect_conflicts": 61.8,
+    "validate_candidates": 81.6,
+    "evaluate_global_feasibility": 136.8,
+    "analyze_dependencies": 17.7,
+    "select_negotiation_participants": 13.3,
+    "generate_counteroffers": 269.8,
+    "commit_final_state": 62.3,
+    "generate_explanation": 36.1
+   }
+  },
+  "ts": 1795978228.21346
+ }
+]

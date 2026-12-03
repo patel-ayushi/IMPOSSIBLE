@@ -1,0 +1,1872 @@
+[
+ {
+  "id": "impossible-deadline/e000002",
+  "seq": 2,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "INITIALIZE SCENARIO",
+  "payload": {
+   "node": "initialize_scenario",
+   "round": 0
+  },
+  "ts": 1795978229.856552
+ },
+ {
+  "id": "impossible-deadline/e000003",
+  "seq": 3,
+  "run": "impossible-deadline/run-1",
+  "type": "RUN_STARTED",
+  "agent": "",
+  "summary": "Negotiation run-1 started (manual)",
+  "payload": {
+   "mode": "policy",
+   "trigger": "manual",
+   "parent": null,
+   "max_rounds": 6,
+   "mode_label": "Policy-driven autonomous negotiation"
+  },
+  "ts": 1795978229.86566
+ },
+ {
+  "id": "impossible-deadline/e000004",
+  "seq": 4,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "LOAD GRAPH CONTEXT",
+  "payload": {
+   "node": "load_graph_context",
+   "round": 0
+  },
+  "ts": 1795978229.875137
+ },
+ {
+  "id": "impossible-deadline/e000005",
+  "seq": 5,
+  "run": "impossible-deadline/run-1",
+  "type": "CONTEXT_LOADED",
+  "agent": "",
+  "summary": "Loaded scenario v1 from Relate: 41 nodes, 50 relationships",
+  "payload": {
+   "version": 1,
+   "graph": {
+    "nodes": 41,
+    "relationships": 50,
+    "labels": [
+     {
+      "label": "Constraint",
+      "n": 15
+     },
+     {
+      "label": "Resource",
+      "n": 8
+     },
+     {
+      "label": "Agent",
+      "n": 5
+     },
+     {
+      "label": "Event",
+      "n": 4
+     },
+     {
+      "label": "Route",
+      "n": 3
+     },
+     {
+      "label": "Supplier",
+      "n": 2
+     },
+     {
+      "label": "Truck",
+      "n": 2
+     },
+     {
+      "label": "CustomerOrder",
+      "n": 2
+     },
+     {
+      "label": "DeliveryWindow",
+      "n": 2
+     },
+     {
+      "label": "Scenario",
+      "n": 1
+     },
+     {
+      "label": "Product",
+      "n": 1
+     },
+     {
+      "label": "Warehouse",
+      "n": 1
+     },
+     {
+      "label": "InventoryLot",
+      "n": 1
+     },
+     {
+      "label": "Budget",
+      "n": 1
+     },
+     {
+      "label": "NegotiationRun",
+      "n": 1
+     }
+    ],
+    "types": [
+     {
+      "type": "CONSTRAINT_APPLIES_TO",
+      "n": 15
+     },
+     {
+      "type": "MANAGES",
+      "n": 8
+     },
+     {
+      "type": "HAS_AGENT",
+      "n": 5
+     },
+     {
+      "type": "RESOURCE_LOCATED_AT",
+      "n": 3
+     },
+     {
+      "type": "ROUTE_FROM",
+      "n": 3
+     },
+     {
+      "type": "ROUTE_SERVES",
+      "n": 3
+     },
+     {
+      "type": "IN_RUN",
+      "n": 3
+     },
+     {
+      "type": "SUPPLIES",
+      "n": 2
+     },
+     {
+      "type": "DELIVERS_TO",
+      "n": 2
+     },
+     {
+      "type": "ORDER_REQUIRES",
+      "n": 2
+     },
+     {
+      "type": "HAS_WINDOW",
+      "n": 2
+     },
+     {
+      "type": "HAS_RUN",
+      "n": 1
+     },
+     {
+      "type": "STOCKS",
+      "n": 1
+     }
+    ]
+   },
+   "agent_views": {
+    "ATLAS": {
+     "items": 7
+    },
+    "NOVA": {
+     "items": 3
+    },
+    "VAULT": {
+     "items": 3
+    },
+    "LEDGER": {
+     "items": 1
+    },
+    "PULSE": {
+     "items": 2
+    }
+   },
+   "carried_over_from": null,
+   "impacted": []
+  },
+  "ts": 1795978229.894583
+ },
+ {
+  "id": "impossible-deadline/e000006",
+  "seq": 6,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE INDEPENDENT PROPOSALS",
+  "payload": {
+   "node": "generate_independent_proposals",
+   "round": 0
+  },
+  "ts": 1795978229.9008331
+ },
+ {
+  "id": "impossible-deadline/e000007",
+  "seq": 7,
+  "run": "impossible-deadline/run-1",
+  "type": "PROPOSAL",
+  "agent": "PULSE",
+  "summary": "PULSE proposes 2 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "PROMISE:O1",
+     "kind": "PROMISE",
+     "qty": 75,
+     "cost": 0,
+     "description": "Promise Regional Trauma Center 75 x O1 by 10:00",
+     "evidence": "critical customer, contractual window 10:00"
+    },
+    {
+     "key": "PROMISE:O2",
+     "kind": "PROMISE",
+     "qty": 30,
+     "cost": 0,
+     "description": "Promise Northside Clinic 30 x O2 by 11:00",
+     "evidence": "high customer, contractual window 11:00"
+    }
+   ]
+  },
+  "ts": 1795978229.909714
+ },
+ {
+  "id": "impossible-deadline/e000008",
+  "seq": 8,
+  "run": "impossible-deadline/run-1",
+  "type": "PROPOSAL",
+  "agent": "VAULT",
+  "summary": "VAULT proposes 1 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "RESERVE:O1:L-PLS-1",
+     "kind": "RESERVE",
+     "qty": 60,
+     "cost": 0,
+     "description": "Reserve 60 units of lot L-PLS-1 for O1",
+     "evidence": "priority allocation; lot L-PLS-1 left with 0; SHORT 15 units"
+    }
+   ]
+  },
+  "ts": 1795978229.916671
+ },
+ {
+  "id": "impossible-deadline/e000009",
+  "seq": 9,
+  "run": "impossible-deadline/run-1",
+  "type": "PROPOSAL",
+  "agent": "NOVA",
+  "summary": "NOVA proposes 2 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "PROCURE:O2:S-PLASMANET",
+     "kind": "PROCURE",
+     "qty": 30,
+     "cost": 1050,
+     "description": "Buy 30 units from PlasmaNet for O2 ($1,050), ready 09:30",
+     "evidence": "forecast shortfall 45 = demand 105 - stock 60; cheapest supplier"
+    },
+    {
+     "key": "PROCURE:O1:S-PLASMANET",
+     "kind": "PROCURE",
+     "qty": 15,
+     "cost": 525,
+     "description": "Buy 15 units from PlasmaNet for O1 ($525), ready 09:30",
+     "evidence": "forecast shortfall 45 = demand 105 - stock 60; cheapest supplier"
+    }
+   ]
+  },
+  "ts": 1795978229.924078
+ },
+ {
+  "id": "impossible-deadline/e000010",
+  "seq": 10,
+  "run": "impossible-deadline/run-1",
+  "type": "PROPOSAL",
+  "agent": "ATLAS",
+  "summary": "ATLAS proposes 2 commitment(s)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "TRANSPORT:O1",
+     "kind": "TRANSPORT",
+     "qty": 75,
+     "cost": 460,
+     "description": "Reefer Alpha carries 75 x O1 via Ring Road, departs 06:00, arrives 08:00",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    },
+    {
+     "key": "TRANSPORT:O2",
+     "kind": "TRANSPORT",
+     "qty": 30,
+     "cost": 380,
+     "description": "Reefer Beta carries 30 x O2 via Northside Ave, departs 06:00, arrives 07:00",
+     "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock"
+    }
+   ]
+  },
+  "ts": 1795978229.9304378
+ },
+ {
+  "id": "impossible-deadline/e000011",
+  "seq": 11,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "PERSIST PROPOSALS",
+  "payload": {
+   "node": "persist_proposals",
+   "round": 0
+  },
+  "ts": 1795978229.9376042
+ },
+ {
+  "id": "impossible-deadline/e000012",
+  "seq": 12,
+  "run": "impossible-deadline/run-1",
+  "type": "PROPOSAL",
+  "agent": "LEDGER",
+  "summary": "LEDGER reviewed 4 costed request(s) from the graph and funded each (total $2,415 vs ceiling $2,600)",
+  "payload": {
+   "commitments": [
+    {
+     "key": "FUND:PROCURE:O2:S-PLASMANET",
+     "kind": "FUND",
+     "cost": 1050,
+     "description": "Fund $1,050 for procure O2",
+     "evidence": "within per-request approval limit $1,500"
+    },
+    {
+     "key": "FUND:PROCURE:O1:S-PLASMANET",
+     "kind": "FUND",
+     "cost": 525,
+     "description": "Fund $525 for procure O1",
+     "evidence": "within per-request approval limit $1,500"
+    },
+    {
+     "key": "FUND:TRANSPORT:O1",
+     "kind": "FUND",
+     "cost": 460,
+     "description": "Fund $460 for transport O1",
+     "evidence": "within per-request approval limit $1,500"
+    },
+    {
+     "key": "FUND:TRANSPORT:O2",
+     "kind": "FUND",
+     "cost": 380,
+     "description": "Fund $380 for transport O2",
+     "evidence": "within per-request approval limit $1,500"
+    }
+   ]
+  },
+  "ts": 1795978229.981618
+ },
+ {
+  "id": "impossible-deadline/e000013",
+  "seq": 13,
+  "run": "impossible-deadline/run-1",
+  "type": "PERSISTED",
+  "agent": "",
+  "summary": "11 commitments and 9 dependency edges written to Relate",
+  "payload": {
+   "commitments": 11,
+   "dependencies": 9,
+   "action_space": 14,
+   "holds": 5
+  },
+  "ts": 1795978229.990439
+ },
+ {
+  "id": "impossible-deadline/e000014",
+  "seq": 14,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "DETECT CONFLICTS",
+  "payload": {
+   "node": "detect_conflicts",
+   "round": 0
+  },
+  "ts": 1795978230.006525
+ },
+ {
+  "id": "impossible-deadline/e000015",
+  "seq": 15,
+  "run": "impossible-deadline/run-1",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "Transport of O1 departs at 0 but PlasmaNet stock is ready at 210",
+  "payload": {
+   "conflict": "impossible-deadline/run-1/x001",
+   "kind": "DEPENDENCY_TIMING",
+   "constraint": "lead_time:S-PLASMANET",
+   "resource": "impossible-deadline/S-PLASMANET",
+   "commitments": [
+    "impossible-deadline/run-1/c006",
+    "impossible-deadline/run-1/c005"
+   ],
+   "claimed": 0,
+   "available": 210
+  },
+  "ts": 1795978230.035488
+ },
+ {
+  "id": "impossible-deadline/e000016",
+  "seq": 16,
+  "run": "impossible-deadline/run-1",
+  "type": "CONFLICT_DETECTED",
+  "agent": "",
+  "summary": "Transport of O2 departs at 0 but PlasmaNet stock is ready at 210",
+  "payload": {
+   "conflict": "impossible-deadline/run-1/x002",
+   "kind": "DEPENDENCY_TIMING",
+   "constraint": "lead_time:S-PLASMANET",
+   "resource": "impossible-deadline/S-PLASMANET",
+   "commitments": [
+    "impossible-deadline/run-1/c007",
+    "impossible-deadline/run-1/c004"
+   ],
+   "claimed": 0,
+   "available": 210
+  },
+  "ts": 1795978230.045208
+ },
+ {
+  "id": "impossible-deadline/e000017",
+  "seq": 17,
+  "run": "impossible-deadline/run-1",
+  "type": "AGREEMENT_BLOCKED",
+  "agent": "",
+  "summary": "Accepting every proposal as-is is invalid: the deterministic validator found 2 hard-constraint violation(s)",
+  "payload": {
+   "violations": [
+    {
+     "kind": "DEPENDENCY_TIMING",
+     "constraint": "lead_time:S-PLASMANET",
+     "resource": "S-PLASMANET",
+     "orders": [
+      "O1"
+     ],
+     "detail": "O1 departs 06:00 but stock from PlasmaNet is ready 09:30",
+     "claimed": 0,
+     "available": 210
+    },
+    {
+     "kind": "DEPENDENCY_TIMING",
+     "constraint": "lead_time:S-PLASMANET",
+     "resource": "S-PLASMANET",
+     "orders": [
+      "O2"
+     ],
+     "detail": "O2 departs 06:00 but stock from PlasmaNet is ready 09:30",
+     "claimed": 0,
+     "available": 210
+    }
+   ],
+   "graph_conflicts": 2,
+   "graph_query_ms": 6.63,
+   "cross_check": "match",
+   "costs": {
+    "transport": 840,
+    "procurement": 1575,
+    "spend": 2415,
+    "lateness_penalty": 0,
+    "unmet_value": 0,
+    "objective": 2415,
+    "unfulfilled_priority_orders": 0,
+    "delivered_units": 105,
+    "demanded_units": 105
+   }
+  },
+  "ts": 1795978230.0558982
+ },
+ {
+  "id": "impossible-deadline/e000018",
+  "seq": 18,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 0
+  },
+  "ts": 1795978230.065054
+ },
+ {
+  "id": "impossible-deadline/e000019",
+  "seq": 19,
+  "run": "impossible-deadline/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 14 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 1.4,
+   "model": {
+    "variables": 54,
+    "constraints": 84,
+    "assumptions": 27,
+    "deterministic_time": 0.0
+   },
+   "enabled": 5,
+   "holds": 5,
+   "round": 0,
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "fix:O1",
+    "fix:O2",
+    "fixres:O1:L-PLS-1",
+    "fixsup:O1:S-PLASMANET",
+    "fixsup:O2:S-PLASMANET",
+    "off:cont",
+    "off:ext:O2",
+    "off:lot:O2:L-PLS-1",
+    "off:sup:O1:S-HEMA",
+    "off:sup:O2:S-HEMA",
+    "off:tr:O1:T1:R-O1-A",
+    "off:tr:O1:T2:R-O1-A",
+    "off:tr:O1:T2:R-O1-B",
+    "off:tr:O2:T1:R-O2-A"
+   ]
+  },
+  "ts": 1795978230.073369
+ },
+ {
+  "id": "impossible-deadline/e000020",
+  "seq": 20,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 0
+  },
+  "ts": 1795978230.082041
+ },
+ {
+  "id": "impossible-deadline/e000021",
+  "seq": 21,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 0
+  },
+  "ts": 1795978230.089783
+ },
+ {
+  "id": "impossible-deadline/e000022",
+  "seq": 22,
+  "run": "impossible-deadline/run-1",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 2 open conflict(s) reach 6 commitments, 2 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "impossible-deadline/run-1/x001",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c005",
+      "impossible-deadline/run-1/c006",
+      "impossible-deadline/run-1/c001"
+     ],
+     "orders": [
+      "O1"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T1",
+      "DW-O1"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "impossible-deadline/run-1/x002",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c004",
+      "impossible-deadline/run-1/c007",
+      "impossible-deadline/run-1/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "S-PLASMANET",
+    "T1",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 1.25,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978230.100405
+ },
+ {
+  "id": "impossible-deadline/e000023",
+  "seq": 23,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 0
+  },
+  "ts": 1795978230.109438
+ },
+ {
+  "id": "impossible-deadline/e000024",
+  "seq": 24,
+  "run": "impossible-deadline/run-1",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS, NOVA, PULSE, VAULT must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS",
+    "NOVA",
+    "PULSE",
+    "VAULT"
+   ],
+   "candidates": {
+    "ATLAS": 6,
+    "VAULT": 2,
+    "NOVA": 4,
+    "PULSE": 1
+   },
+   "blocking_options": 14,
+   "in_scope": 13,
+   "widened": false
+  },
+  "ts": 1795978230.119563
+ },
+ {
+  "id": "impossible-deadline/e000025",
+  "seq": 25,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 0
+  },
+  "ts": 1795978230.1266098
+ },
+ {
+  "id": "impossible-deadline/e000026",
+  "seq": 26,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O2 (proposed: Reefer Beta at 06:00)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-001",
+   "option": "fix:O2",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.14497
+ },
+ {
+  "id": "impossible-deadline/e000027",
+  "seq": 27,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS concedes: Allow rescheduling O1 (proposed: Reefer Alpha at 06:00)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-002",
+   "option": "fix:O1",
+   "kind": "fix",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.164238
+ },
+ {
+  "id": "impossible-deadline/e000028",
+  "seq": 28,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA concedes: Allow revising O1's purchase (15 units from PlasmaNet)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-003",
+   "option": "fixsup:O1:S-PLASMANET",
+   "kind": "fixsup",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.1914399
+ },
+ {
+  "id": "impossible-deadline/e000029",
+  "seq": 29,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA concedes: Allow revising O2's purchase (30 units from PlasmaNet)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-004",
+   "option": "fixsup:O2:S-PLASMANET",
+   "kind": "fixsup",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.218197
+ },
+ {
+  "id": "impossible-deadline/e000030",
+  "seq": 30,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "PULSE",
+  "summary": "PULSE offers: Renegotiate O2 window +60 min (latest 12:00)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-005",
+   "option": "ext:O2",
+   "kind": "ext",
+   "hold": false,
+   "screen": "customer authorized +60 min",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.243118
+ },
+ {
+  "id": "impossible-deadline/e000031",
+  "seq": 31,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT concedes: Allow re-allocating O1's reservation (60 units of L-PLS-1)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-006",
+   "option": "fixres:O1:L-PLS-1",
+   "kind": "fixres",
+   "hold": true,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.26965
+ },
+ {
+  "id": "impossible-deadline/e000032",
+  "seq": 32,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "VAULT",
+  "summary": "VAULT offers: Allocate O2 from lot L-PLS-1 at Central Blood Bank",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-007",
+   "option": "lot:O2:L-PLS-1",
+   "kind": "lot",
+   "hold": false,
+   "screen": "hold released",
+   "rationale": "",
+   "source": "policy",
+   "round": 1
+  },
+  "ts": 1795978230.290287
+ },
+ {
+  "id": "impossible-deadline/e000033",
+  "seq": 33,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 1
+  },
+  "ts": 1795978230.3078442
+ },
+ {
+  "id": "impossible-deadline/e000034",
+  "seq": 34,
+  "run": "impossible-deadline/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 7 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 1.6,
+   "model": {
+    "variables": 47,
+    "constraints": 75,
+    "assumptions": 20,
+    "deterministic_time": 0.0
+   },
+   "enabled": 7,
+   "holds": 0,
+   "round": 1,
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "off:cont",
+    "off:sup:O1:S-HEMA",
+    "off:sup:O2:S-HEMA",
+    "off:tr:O1:T1:R-O1-A",
+    "off:tr:O1:T2:R-O1-A",
+    "off:tr:O1:T2:R-O1-B",
+    "off:tr:O2:T1:R-O2-A"
+   ]
+  },
+  "ts": 1795978230.3169742
+ },
+ {
+  "id": "impossible-deadline/e000035",
+  "seq": 35,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 1
+  },
+  "ts": 1795978230.32494
+ },
+ {
+  "id": "impossible-deadline/e000036",
+  "seq": 36,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 1
+  },
+  "ts": 1795978230.334764
+ },
+ {
+  "id": "impossible-deadline/e000037",
+  "seq": 37,
+  "run": "impossible-deadline/run-1",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 2 open conflict(s) reach 6 commitments, 2 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "impossible-deadline/run-1/x001",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c005",
+      "impossible-deadline/run-1/c006",
+      "impossible-deadline/run-1/c001"
+     ],
+     "orders": [
+      "O1"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T1",
+      "DW-O1"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "impossible-deadline/run-1/x002",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c004",
+      "impossible-deadline/run-1/c007",
+      "impossible-deadline/run-1/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "S-PLASMANET",
+    "T1",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 0.97,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978230.342487
+ },
+ {
+  "id": "impossible-deadline/e000038",
+  "seq": 38,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 1
+  },
+  "ts": 1795978230.355555
+ },
+ {
+  "id": "impossible-deadline/e000039",
+  "seq": 39,
+  "run": "impossible-deadline/run-1",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS, NOVA must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS",
+    "NOVA"
+   ],
+   "candidates": {
+    "NOVA": 2,
+    "ATLAS": 4
+   },
+   "blocking_options": 7,
+   "in_scope": 6,
+   "widened": false
+  },
+  "ts": 1795978230.36242
+ },
+ {
+  "id": "impossible-deadline/e000040",
+  "seq": 40,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 1
+  },
+  "ts": 1795978230.370326
+ },
+ {
+  "id": "impossible-deadline/e000041",
+  "seq": 41,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER_REJECTED",
+  "agent": "ATLAS",
+  "summary": "Validator rejects ATLAS's offer (Ship O1 on Reefer Beta via Ring Road (120 min, $360)): Reefer Beta holds 40 units; O1 needs at least 75",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-008",
+   "option": "tr:O1:T2:R-O1-B",
+   "reason": "Reefer Beta holds 40 units; O1 needs at least 75",
+   "round": 2
+  },
+  "ts": 1795978230.388463
+ },
+ {
+  "id": "impossible-deadline/e000042",
+  "seq": 42,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER_REJECTED",
+  "agent": "ATLAS",
+  "summary": "Validator rejects ATLAS's offer (Ship O1 on Reefer Beta via Trauma Corridor (90 min, $450)): Reefer Beta holds 40 units; O1 needs at least 75",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-009",
+   "option": "tr:O1:T2:R-O1-A",
+   "reason": "Reefer Beta holds 40 units; O1 needs at least 75",
+   "round": 2
+  },
+  "ts": 1795978230.41081
+ },
+ {
+  "id": "impossible-deadline/e000043",
+  "seq": 43,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O1 from HemaSource Express ($95/u, ready 08:00)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-010",
+   "option": "sup:O1:S-HEMA",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978230.437906
+ },
+ {
+  "id": "impossible-deadline/e000044",
+  "seq": 44,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "NOVA",
+  "summary": "NOVA offers: Buy units for O2 from HemaSource Express ($95/u, ready 08:00)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-011",
+   "option": "sup:O2:S-HEMA",
+   "kind": "sup",
+   "hold": false,
+   "screen": "supplier carries the product and has capacity",
+   "rationale": "",
+   "source": "policy",
+   "round": 2
+  },
+  "ts": 1795978230.4639611
+ },
+ {
+  "id": "impossible-deadline/e000045",
+  "seq": 45,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 2
+  },
+  "ts": 1795978230.4824169
+ },
+ {
+  "id": "impossible-deadline/e000046",
+  "seq": 46,
+  "run": "impossible-deadline/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 3 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 4.3,
+   "model": {
+    "variables": 43,
+    "constraints": 73,
+    "assumptions": 16,
+    "deterministic_time": 0.0
+   },
+   "enabled": 9,
+   "holds": 0,
+   "round": 2,
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "off:cont",
+    "off:tr:O1:T1:R-O1-A",
+    "off:tr:O2:T1:R-O2-A"
+   ]
+  },
+  "ts": 1795978230.497175
+ },
+ {
+  "id": "impossible-deadline/e000047",
+  "seq": 47,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 2
+  },
+  "ts": 1795978230.507523
+ },
+ {
+  "id": "impossible-deadline/e000048",
+  "seq": 48,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 2
+  },
+  "ts": 1795978230.5190442
+ },
+ {
+  "id": "impossible-deadline/e000049",
+  "seq": 49,
+  "run": "impossible-deadline/run-1",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 2 open conflict(s) reach 6 commitments, 2 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "impossible-deadline/run-1/x001",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c005",
+      "impossible-deadline/run-1/c006",
+      "impossible-deadline/run-1/c001"
+     ],
+     "orders": [
+      "O1"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T1",
+      "DW-O1"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "impossible-deadline/run-1/x002",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c004",
+      "impossible-deadline/run-1/c007",
+      "impossible-deadline/run-1/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "S-PLASMANET",
+    "T1",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 3.24,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978230.533663
+ },
+ {
+  "id": "impossible-deadline/e000050",
+  "seq": 50,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 2
+  },
+  "ts": 1795978230.543778
+ },
+ {
+  "id": "impossible-deadline/e000051",
+  "seq": 51,
+  "run": "impossible-deadline/run-1",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "ATLAS must negotiate",
+  "payload": {
+   "participants": [
+    "ATLAS"
+   ],
+   "candidates": {
+    "ATLAS": 2
+   },
+   "blocking_options": 3,
+   "in_scope": 2,
+   "widened": false
+  },
+  "ts": 1795978230.556473
+ },
+ {
+  "id": "impossible-deadline/e000052",
+  "seq": 52,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 2
+  },
+  "ts": 1795978230.566595
+ },
+ {
+  "id": "impossible-deadline/e000053",
+  "seq": 53,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS offers: Ship O2 on Reefer Alpha via Northside Ave (60 min, $480)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-012",
+   "option": "tr:O2:T1:R-O2-A",
+   "kind": "tr",
+   "hold": false,
+   "screen": "capacity, cold-chain, base and window screens passed",
+   "rationale": "",
+   "source": "policy",
+   "round": 3
+  },
+  "ts": 1795978230.590538
+ },
+ {
+  "id": "impossible-deadline/e000054",
+  "seq": 54,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "ATLAS",
+  "summary": "ATLAS offers: Ship O1 on Reefer Alpha via Trauma Corridor (90 min, $550)",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-013",
+   "option": "tr:O1:T1:R-O1-A",
+   "kind": "tr",
+   "hold": false,
+   "screen": "capacity, cold-chain, base and window screens passed",
+   "rationale": "",
+   "source": "policy",
+   "round": 3
+  },
+  "ts": 1795978230.6192799
+ },
+ {
+  "id": "impossible-deadline/e000055",
+  "seq": 55,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 3
+  },
+  "ts": 1795978230.639877
+ },
+ {
+  "id": "impossible-deadline/e000056",
+  "seq": 56,
+  "run": "impossible-deadline/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 1 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 4.3,
+   "model": {
+    "variables": 41,
+    "constraints": 71,
+    "assumptions": 14,
+    "deterministic_time": 0.0
+   },
+   "enabled": 11,
+   "holds": 0,
+   "round": 3,
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ],
+   "withheld": [
+    "off:cont"
+   ]
+  },
+  "ts": 1795978230.656505
+ },
+ {
+  "id": "impossible-deadline/e000057",
+  "seq": 57,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 3
+  },
+  "ts": 1795978230.668118
+ },
+ {
+  "id": "impossible-deadline/e000058",
+  "seq": 58,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "ANALYZE DEPENDENCIES",
+  "payload": {
+   "node": "analyze_dependencies",
+   "round": 3
+  },
+  "ts": 1795978230.680616
+ },
+ {
+  "id": "impossible-deadline/e000059",
+  "seq": 59,
+  "run": "impossible-deadline/run-1",
+  "type": "DEPENDENCY_ANALYSIS",
+  "agent": "",
+  "summary": "Graph traversal: 2 open conflict(s) reach 6 commitments, 2 order(s), 5 resource(s) and 3 agent(s)",
+  "payload": {
+   "radius": [
+    {
+     "conflict": "impossible-deadline/run-1/x001",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c005",
+      "impossible-deadline/run-1/c006",
+      "impossible-deadline/run-1/c001"
+     ],
+     "orders": [
+      "O1"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T1",
+      "DW-O1"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    },
+    {
+     "conflict": "impossible-deadline/run-1/x002",
+     "kind": "DEPENDENCY_TIMING",
+     "commitments": [
+      "impossible-deadline/run-1/c004",
+      "impossible-deadline/run-1/c007",
+      "impossible-deadline/run-1/c002"
+     ],
+     "orders": [
+      "O2"
+     ],
+     "resources": [
+      "S-PLASMANET",
+      "T2",
+      "DW-O2"
+     ],
+     "agents": [
+      "NOVA",
+      "ATLAS",
+      "PULSE"
+     ]
+    }
+   ],
+   "orders": [
+    "O1",
+    "O2"
+   ],
+   "resources": [
+    "DW-O1",
+    "DW-O2",
+    "S-PLASMANET",
+    "T1",
+    "T2"
+   ],
+   "agents": [
+    "ATLAS",
+    "NOVA",
+    "PULSE"
+   ],
+   "query_ms": 3.13,
+   "cypher": "MATCH (x:Conflict {run: $run, status: 'OPEN'})-[:CONFLICT_INVOLVES]->(c:Commitment) OPTIONAL MATCH (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) WITH x, collect(DISTINCT c) + collect(DISTINCT d) AS cs UNWIND cs AS k OPTIONAL MATCH (k)-[:FOR_ORDER]->(o:CustomerOrder) OPTIONAL MATCH (k)-[:COMMITMENT_ALLOCATES_RESOURCE]->(r:Resource) OPTIONAL MATCH (a:Agent)-[:AGENT_MADE_PROPOSAL]->(:Proposal)-[:PROPOSAL_INCLUDES]->(k) RETURN x.id AS conflict, x.kind AS kind, collect(DISTINCT k.id) AS commitments, collect(DISTINCT o.key) AS orders, collect(DISTINCT r.key) AS resources, collect(DISTINCT a.code) AS agents",
+   "solver_blocking_groups": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978230.693731
+ },
+ {
+  "id": "impossible-deadline/e000060",
+  "seq": 60,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "SELECT NEGOTIATION PARTICIPANTS",
+  "payload": {
+   "node": "select_negotiation_participants",
+   "round": 3
+  },
+  "ts": 1795978230.7067468
+ },
+ {
+  "id": "impossible-deadline/e000061",
+  "seq": 61,
+  "run": "impossible-deadline/run-1",
+  "type": "PARTICIPANTS_SELECTED",
+  "agent": "",
+  "summary": "LEDGER must negotiate (blocking set extends beyond the original conflict radius)",
+  "payload": {
+   "participants": [
+    "LEDGER"
+   ],
+   "candidates": {
+    "LEDGER": 1
+   },
+   "blocking_options": 1,
+   "in_scope": 1,
+   "widened": true
+  },
+  "ts": 1795978230.715317
+ },
+ {
+  "id": "impossible-deadline/e000062",
+  "seq": 62,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE COUNTEROFFERS",
+  "payload": {
+   "node": "generate_counteroffers",
+   "round": 3
+  },
+  "ts": 1795978230.723632
+ },
+ {
+  "id": "impossible-deadline/e000063",
+  "seq": 63,
+  "run": "impossible-deadline/run-1",
+  "type": "COUNTEROFFER",
+  "agent": "LEDGER",
+  "summary": "LEDGER offers: Release $300 contingency reserve",
+  "payload": {
+   "offer": "impossible-deadline/run-1/offer-014",
+   "option": "cont",
+   "kind": "cont",
+   "hold": false,
+   "screen": "$300 reserve is pre-authorized",
+   "rationale": "",
+   "source": "policy",
+   "round": 4
+  },
+  "ts": 1795978230.7462988
+ },
+ {
+  "id": "impossible-deadline/e000064",
+  "seq": 64,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "VALIDATE CANDIDATES",
+  "payload": {
+   "node": "validate_candidates",
+   "round": 4
+  },
+  "ts": 1795978230.764294
+ },
+ {
+  "id": "impossible-deadline/e000065",
+  "seq": 65,
+  "run": "impossible-deadline/run-1",
+  "type": "CANDIDATE_EVALUATED",
+  "agent": "",
+  "summary": "No agreement inside the offered options yet (INFEASIBLE): 0 withheld option(s) and 13 constraint group(s) form the blocking set",
+  "payload": {
+   "status": "INFEASIBLE",
+   "solver_ms": 4.2,
+   "model": {
+    "variables": 40,
+    "constraints": 70,
+    "assumptions": 13,
+    "deterministic_time": 0.0
+   },
+   "enabled": 12,
+   "holds": 0,
+   "round": 4,
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ],
+   "withheld": []
+  },
+  "ts": 1795978230.7816498
+ },
+ {
+  "id": "impossible-deadline/e000066",
+  "seq": 66,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "EVALUATE GLOBAL FEASIBILITY",
+  "payload": {
+   "node": "evaluate_global_feasibility",
+   "round": 4
+  },
+  "ts": 1795978230.7927911
+ },
+ {
+  "id": "impossible-deadline/e000067",
+  "seq": 67,
+  "run": "impossible-deadline/run-1",
+  "type": "DEADLOCK",
+  "agent": "",
+  "summary": "The blocking set contains only hard constraints: no remaining concession can help",
+  "payload": {
+   "blocking": [
+    "budget",
+    "capacity:T1",
+    "capacity:T2",
+    "critical:O1",
+    "deadline:O1",
+    "deadline:O2",
+    "inventory:L-PLS-1",
+    "lead_time:S-HEMA",
+    "lead_time:S-PLASMANET",
+    "supplier_capacity:S-HEMA",
+    "supplier_capacity:S-PLASMANET",
+    "truck_window:T1",
+    "truck_window:T2"
+   ]
+  },
+  "ts": 1795978230.80431
+ },
+ {
+  "id": "impossible-deadline/e000068",
+  "seq": 68,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "COMMIT FINAL STATE",
+  "payload": {
+   "node": "commit_final_state",
+   "round": 4
+  },
+  "ts": 1795978230.816013
+ },
+ {
+  "id": "impossible-deadline/e000069",
+  "seq": 69,
+  "run": "impossible-deadline/run-1",
+  "type": "INFEASIBLE",
+  "agent": "",
+  "summary": "No agreement exists under current assumptions. Blocking constraints: Budget ceiling $2,600 (+$300 contingency); Policy: critical order O1 must be delivered in full (75 units); Regional Trauma Center (O1) must receive goods by 10:00; Lot L-PLS-1 holds 60 units; PlasmaNet goods ready no earlier than 09:30",
+  "payload": {
+   "outcome": "INFEASIBLE",
+   "blocking": [
+    "budget",
+    "critical:O1",
+    "deadline:O1",
+    "inventory:L-PLS-1",
+    "lead_time:S-PLASMANET"
+   ],
+   "descriptions": {
+    "budget": "Budget ceiling $2,600 (+$300 contingency)",
+    "critical:O1": "Policy: critical order O1 must be delivered in full (75 units)",
+    "deadline:O1": "Regional Trauma Center (O1) must receive goods by 10:00",
+    "inventory:L-PLS-1": "Lot L-PLS-1 holds 60 units",
+    "lead_time:S-PLASMANET": "PlasmaNet goods ready no earlier than 09:30"
+   },
+   "irreducible": true,
+   "repairs": [
+    {
+     "group": "budget",
+     "feasible": true,
+     "summary": "Feasible with a budget of at least $3,315 (authorized $2,900; +$415)",
+     "required": 3315,
+     "current": 2900
+    },
+    {
+     "group": "critical:O1",
+     "feasible": true,
+     "summary": "Feasible if 'Policy: critical order O1 must be delivered in full (75 units)' were relaxed",
+     "required": null,
+     "current": null
+    },
+    {
+     "group": "deadline:O1",
+     "feasible": true,
+     "summary": "Feasible if Regional Trauma Center accepts arrival at 11:00 (currently 10:00)",
+     "required": 300,
+     "current": 240
+    },
+    {
+     "group": "inventory:L-PLS-1",
+     "feasible": true,
+     "summary": "Feasible with more stock in L-PLS-1: the relaxed optimum uses 90 (has 60)",
+     "required": 90,
+     "current": 60
+    },
+    {
+     "group": "lead_time:S-PLASMANET",
+     "feasible": true,
+     "summary": "Feasible if 'PlasmaNet goods ready no earlier than 09:30' were relaxed",
+     "required": null,
+     "current": null
+    }
+   ],
+   "analysis_solves": 20,
+   "rounds": 4,
+   "scenario_version": 1
+  },
+  "ts": 1795978230.907468
+ },
+ {
+  "id": "impossible-deadline/e000070",
+  "seq": 70,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "GENERATE EXPLANATION",
+  "payload": {
+   "node": "generate_explanation",
+   "round": 4
+  },
+  "ts": 1795978230.920102
+ },
+ {
+  "id": "impossible-deadline/e000071",
+  "seq": 71,
+  "run": "impossible-deadline/run-1",
+  "type": "EXPLANATION",
+  "agent": "",
+  "summary": "Proven infeasible: Budget ceiling $2,600 (+$300 contingency); Policy: critical order O1 must be delivered in full (75 units); Regional Trauma Center (O1) must receive goods by 10:00; Lot L-PLS-1 holds 60 units; PlasmaNet goods ready no earlier than 09:30",
+  "payload": {
+   "available": true
+  },
+  "ts": 1795978230.935358
+ },
+ {
+  "id": "impossible-deadline/e000072",
+  "seq": 72,
+  "run": "impossible-deadline/run-1",
+  "type": "PHASE",
+  "agent": "",
+  "summary": "COMPLETE",
+  "payload": {
+   "node": "complete",
+   "round": 4
+  },
+  "ts": 1795978230.944766
+ },
+ {
+  "id": "impossible-deadline/e000073",
+  "seq": 73,
+  "run": "impossible-deadline/run-1",
+  "type": "RUN_COMPLETED",
+  "agent": "",
+  "summary": "Run finished: INFEASIBLE after 4 negotiation round(s)",
+  "payload": {
+   "outcome": "INFEASIBLE",
+   "rounds": 4,
+   "duration_ms": 1107,
+   "timings_ms": {
+    "initialize_scenario": 19.8,
+    "load_graph_context": 26.2,
+    "generate_independent_proposals": 36.3,
+    "persist_proposals": 66.5,
+    "detect_conflicts": 59.1,
+    "validate_candidates": 113.4,
+    "evaluate_global_feasibility": 57.6,
+    "analyze_dependencies": 89.8,
+    "select_negotiation_participants": 71.7,
+    "generate_counteroffers": 400.7,
+    "commit_final_state": 104.2,
+    "generate_explanation": 23.4
+   }
+  },
+  "ts": 1795978230.9591758
+ }
+]

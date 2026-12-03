@@ -1,0 +1,3360 @@
+{
+ "nodes": [
+  {
+   "id": "vanishing-inventory/ATLAS",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "ATLAS",
+    "color": "#22d3ee",
+    "id": "vanishing-inventory/ATLAS",
+    "key": "ATLAS",
+    "name": "Atlas",
+    "objective": "Minimize delivery lateness and transportation cost",
+    "role": "Logistics",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/NOVA",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "NOVA",
+    "color": "#a78bfa",
+    "id": "vanishing-inventory/NOVA",
+    "key": "NOVA",
+    "name": "Nova",
+    "objective": "Maintain material availability at acceptable cost",
+    "role": "Procurement",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/VAULT",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "VAULT",
+    "color": "#34d399",
+    "id": "vanishing-inventory/VAULT",
+    "key": "VAULT",
+    "name": "Vault",
+    "objective": "Fulfil high-priority orders without exceeding physical stock",
+    "role": "Warehouse",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/LEDGER",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "LEDGER",
+    "color": "#fbbf24",
+    "id": "vanishing-inventory/LEDGER",
+    "key": "LEDGER",
+    "name": "Ledger",
+    "objective": "Maximize feasible business value within budget",
+    "role": "Finance",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/PULSE",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "PULSE",
+    "color": "#f472b6",
+    "id": "vanishing-inventory/PULSE",
+    "key": "PULSE",
+    "name": "Pulse",
+    "objective": "Preserve the most valuable service commitments",
+    "role": "Delivery",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/W1",
+   "label": "Warehouse",
+   "labels": [
+    "Warehouse"
+   ],
+   "props": {
+    "id": "vanishing-inventory/W1",
+    "key": "W1",
+    "name": "North DC",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/W2",
+   "label": "Warehouse",
+   "labels": [
+    "Warehouse"
+   ],
+   "props": {
+    "id": "vanishing-inventory/W2",
+    "key": "W2",
+    "name": "South DC",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/L-INS-N",
+   "label": "InventoryLot",
+   "labels": [
+    "Resource",
+    "InventoryLot"
+   ],
+   "props": {
+    "id": "vanishing-inventory/L-INS-N",
+    "initial_qty": 70,
+    "key": "L-INS-N",
+    "name": "Lot L-INS-N",
+    "product": "INS",
+    "qty": 25,
+    "sid": "vanishing-inventory",
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "vanishing-inventory/L-INS-S",
+   "label": "InventoryLot",
+   "labels": [
+    "Resource",
+    "InventoryLot"
+   ],
+   "props": {
+    "id": "vanishing-inventory/L-INS-S",
+    "initial_qty": 40,
+    "key": "L-INS-S",
+    "name": "Lot L-INS-S",
+    "product": "INS",
+    "qty": 40,
+    "sid": "vanishing-inventory",
+    "warehouse": "W2"
+   }
+  },
+  {
+   "id": "vanishing-inventory/L-MED-N",
+   "label": "InventoryLot",
+   "labels": [
+    "Resource",
+    "InventoryLot"
+   ],
+   "props": {
+    "id": "vanishing-inventory/L-MED-N",
+    "initial_qty": 120,
+    "key": "L-MED-N",
+    "name": "Lot L-MED-N",
+    "product": "MED",
+    "qty": 120,
+    "sid": "vanishing-inventory",
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "vanishing-inventory/S-BIOCOLD",
+   "label": "Supplier",
+   "labels": [
+    "Resource",
+    "Supplier"
+   ],
+   "props": {
+    "id": "vanishing-inventory/S-BIOCOLD",
+    "key": "S-BIOCOLD",
+    "lead": 210,
+    "max_qty": 60,
+    "name": "BioCold Direct",
+    "pickup_minutes": 0,
+    "product": "INS",
+    "sid": "vanishing-inventory",
+    "unit_cost": 45,
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "vanishing-inventory/S-PHARMA",
+   "label": "Supplier",
+   "labels": [
+    "Resource",
+    "Supplier"
+   ],
+   "props": {
+    "id": "vanishing-inventory/S-PHARMA",
+    "key": "S-PHARMA",
+    "lead": 240,
+    "max_qty": 40,
+    "name": "PharmaLink",
+    "pickup_minutes": 90,
+    "product": "INS",
+    "sid": "vanishing-inventory",
+    "unit_cost": 30,
+    "warehouse": "W2"
+   }
+  },
+  {
+   "id": "vanishing-inventory/T1",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 60,
+    "home": "W1",
+    "id": "vanishing-inventory/T1",
+    "key": "T1",
+    "name": "Reefer North",
+    "refrigerated": true,
+    "sid": "vanishing-inventory",
+    "trip_cost": 280
+   }
+  },
+  {
+   "id": "vanishing-inventory/T2",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 60,
+    "home": "W2",
+    "id": "vanishing-inventory/T2",
+    "key": "T2",
+    "name": "Reefer South",
+    "refrigerated": true,
+    "sid": "vanishing-inventory",
+    "trip_cost": 260
+   }
+  },
+  {
+   "id": "vanishing-inventory/T3",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 150,
+    "home": "W1",
+    "id": "vanishing-inventory/T3",
+    "key": "T3",
+    "name": "DryVan North",
+    "refrigerated": false,
+    "sid": "vanishing-inventory",
+    "trip_cost": 140
+   }
+  },
+  {
+   "id": "vanishing-inventory/O1",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "City General Hospital",
+    "deferrable": false,
+    "due": 300,
+    "id": "vanishing-inventory/O1",
+    "initial_due": 300,
+    "key": "O1",
+    "max_ext": 0,
+    "min_qty": -1,
+    "name": "O1 City General Hospital",
+    "penalty_per_hour": 2500,
+    "priority": "critical",
+    "product": "INS",
+    "qty": 50,
+    "sid": "vanishing-inventory",
+    "unit_value": 800
+   }
+  },
+  {
+   "id": "vanishing-inventory/O2",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "Lakeside Clinic",
+    "deferrable": false,
+    "due": 360,
+    "id": "vanishing-inventory/O2",
+    "initial_due": 360,
+    "key": "O2",
+    "max_ext": 120,
+    "min_qty": 20,
+    "name": "O2 Lakeside Clinic",
+    "penalty_per_hour": 600,
+    "priority": "high",
+    "product": "INS",
+    "qty": 30,
+    "sid": "vanishing-inventory",
+    "unit_value": 600
+   }
+  },
+  {
+   "id": "vanishing-inventory/O3",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "Westside Pharmacy",
+    "deferrable": true,
+    "due": 330,
+    "id": "vanishing-inventory/O3",
+    "initial_due": 330,
+    "key": "O3",
+    "max_ext": 240,
+    "min_qty": 10,
+    "name": "O3 Westside Pharmacy",
+    "penalty_per_hour": 200,
+    "priority": "normal",
+    "product": "INS",
+    "qty": 25,
+    "sid": "vanishing-inventory",
+    "unit_value": 300
+   }
+  },
+  {
+   "id": "vanishing-inventory/O4",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "Metro Clinic Network",
+    "deferrable": false,
+    "due": 420,
+    "id": "vanishing-inventory/O4",
+    "initial_due": 420,
+    "key": "O4",
+    "max_ext": 60,
+    "min_qty": -1,
+    "name": "O4 Metro Clinic Network",
+    "penalty_per_hour": 300,
+    "priority": "high",
+    "product": "MED",
+    "qty": 80,
+    "sid": "vanishing-inventory",
+    "unit_value": 50
+   }
+  },
+  {
+   "id": "vanishing-inventory/DW-O1",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 300,
+    "id": "vanishing-inventory/DW-O1",
+    "key": "DW-O1",
+    "latest": 300,
+    "name": "Window O1",
+    "order": "O1",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/DW-O2",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 360,
+    "id": "vanishing-inventory/DW-O2",
+    "key": "DW-O2",
+    "latest": 480,
+    "name": "Window O2",
+    "order": "O2",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/DW-O3",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 330,
+    "id": "vanishing-inventory/DW-O3",
+    "key": "DW-O3",
+    "latest": 570,
+    "name": "Window O3",
+    "order": "O3",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/DW-O4",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 420,
+    "id": "vanishing-inventory/DW-O4",
+    "key": "DW-O4",
+    "latest": 480,
+    "name": "Window O4",
+    "order": "O4",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O1-N",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 70,
+    "id": "vanishing-inventory/R-O1-N",
+    "key": "R-O1-N",
+    "label": "North -> City General",
+    "minutes": 60,
+    "name": "North -> City General",
+    "order": "O1",
+    "origin": "W1",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O1-S",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 90,
+    "id": "vanishing-inventory/R-O1-S",
+    "key": "R-O1-S",
+    "label": "South -> City General",
+    "minutes": 100,
+    "name": "South -> City General",
+    "order": "O1",
+    "origin": "W2",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O2-N",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 80,
+    "id": "vanishing-inventory/R-O2-N",
+    "key": "R-O2-N",
+    "label": "North -> Lakeside",
+    "minutes": 90,
+    "name": "North -> Lakeside",
+    "order": "O2",
+    "origin": "W1",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O2-S",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 50,
+    "id": "vanishing-inventory/R-O2-S",
+    "key": "R-O2-S",
+    "label": "South -> Lakeside",
+    "minutes": 50,
+    "name": "South -> Lakeside",
+    "order": "O2",
+    "origin": "W2",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O3-N",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 60,
+    "id": "vanishing-inventory/R-O3-N",
+    "key": "R-O3-N",
+    "label": "North -> Westside",
+    "minutes": 70,
+    "name": "North -> Westside",
+    "order": "O3",
+    "origin": "W1",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O3-S",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 60,
+    "id": "vanishing-inventory/R-O3-S",
+    "key": "R-O3-S",
+    "label": "South -> Westside",
+    "minutes": 80,
+    "name": "South -> Westside",
+    "order": "O3",
+    "origin": "W2",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/R-O4-N",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 50,
+    "id": "vanishing-inventory/R-O4-N",
+    "key": "R-O4-N",
+    "label": "North -> Metro Clinics",
+    "minutes": 60,
+    "name": "North -> Metro Clinics",
+    "order": "O4",
+    "origin": "W1",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/budget",
+   "label": "Budget",
+   "labels": [
+    "Resource",
+    "Budget"
+   ],
+   "props": {
+    "approval_limit": 1500,
+    "ceiling": 2200,
+    "contingency": 600,
+    "horizon": 1440,
+    "id": "vanishing-inventory/budget",
+    "initial_ceiling": 2200,
+    "key": "budget",
+    "name": "Budget",
+    "sid": "vanishing-inventory"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c001",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O1",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 300,
+    "description": "Promise City General Hospital 50 x O1 by 11:00",
+    "end": -1,
+    "evidence": "critical customer, contractual window 11:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c001",
+    "key": "c001",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O1",
+    "order": "O1",
+    "qty": 50,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c002",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O2",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 360,
+    "description": "Promise Lakeside Clinic 30 x O2 by 12:00",
+    "end": -1,
+    "evidence": "high customer, contractual window 12:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c002",
+    "key": "c002",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O2",
+    "order": "O2",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c003",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O4",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 420,
+    "description": "Promise Metro Clinic Network 80 x O4 by 13:00",
+    "end": -1,
+    "evidence": "high customer, contractual window 13:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c003",
+    "key": "c003",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O4",
+    "order": "O4",
+    "qty": 80,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c004",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O3",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 330,
+    "description": "Promise Westside Pharmacy 25 x O3 by 11:30",
+    "end": -1,
+    "evidence": "normal customer, contractual window 11:30",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c004",
+    "key": "c004",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O3",
+    "order": "O3",
+    "qty": 25,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c005",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O1:L-INS-N",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 50 units of lot L-INS-N for O1",
+    "end": -1,
+    "evidence": "priority allocation; lot L-INS-N left with 20",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c005",
+    "key": "c005",
+    "kind": "RESERVE",
+    "lot": "L-INS-N",
+    "name": "RESERVE O1",
+    "order": "O1",
+    "qty": 50,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "25:NEGOTIATING",
+     "56:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c006",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O2:L-INS-S",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 30 units of lot L-INS-S for O2",
+    "end": -1,
+    "evidence": "priority allocation; lot L-INS-S left with 10",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c006",
+    "key": "c006",
+    "kind": "RESERVE",
+    "lot": "L-INS-S",
+    "name": "RESERVE O2",
+    "order": "O2",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c007",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O4:L-MED-N",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 80 units of lot L-MED-N for O4",
+    "end": -1,
+    "evidence": "priority allocation; lot L-MED-N left with 40",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c007",
+    "key": "c007",
+    "kind": "RESERVE",
+    "lot": "L-MED-N",
+    "name": "RESERVE O4",
+    "order": "O4",
+    "qty": 80,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c008",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O3:L-INS-N",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 20 units of lot L-INS-N for O3",
+    "end": -1,
+    "evidence": "priority allocation; lot L-INS-N left with 0; SHORT 5 units",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c008",
+    "key": "c008",
+    "kind": "RESERVE",
+    "lot": "L-INS-N",
+    "name": "RESERVE O3",
+    "order": "O3",
+    "qty": 20,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "56:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 60,
+    "ckey": "TRANSPORT:O1",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 350,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer North carries 50 x O1 via North -> City General, departs 06:00, arrives 07:00",
+    "end": 120,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c009",
+    "key": "c009",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O1",
+    "order": "O1",
+    "qty": 50,
+    "ready_at": -1,
+    "route": "R-O1-N",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": 0,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "43:NEGOTIATING",
+     "56:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c010",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 50,
+    "ckey": "TRANSPORT:O2",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 310,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer South carries 30 x O2 via South -> Lakeside, departs 06:00, arrives 06:50",
+    "end": 100,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c010",
+    "key": "c010",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O2",
+    "order": "O2",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "R-O2-S",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": 0,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "25:NEGOTIATING",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T2",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c011",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 60,
+    "ckey": "TRANSPORT:O4",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 190,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "DryVan North carries 80 x O4 via North -> Metro Clinics, departs 06:00, arrives 07:00",
+    "end": 120,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c011",
+    "key": "c011",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O4",
+    "order": "O4",
+    "qty": 80,
+    "ready_at": -1,
+    "route": "R-O4-N",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": 0,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T3",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 180,
+    "ckey": "TRANSPORT:O3",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 320,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer South carries 25 x O3 via South -> Westside, departs 07:40, arrives 09:00",
+    "end": 260,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c012",
+    "key": "c012",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O3",
+    "order": "O3",
+    "qty": 25,
+    "ready_at": -1,
+    "route": "R-O3-S",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": 100,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "56:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "T2",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c013",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O1",
+    "conditions": "total funded <= authorized budget",
+    "cost": 350,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $350 for transport O1",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O1",
+    "id": "vanishing-inventory/run-1/c013",
+    "key": "c013",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O1",
+    "order": "O1",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c014",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O2",
+    "conditions": "total funded <= authorized budget",
+    "cost": 310,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $310 for transport O2",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O2",
+    "id": "vanishing-inventory/run-1/c014",
+    "key": "c014",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O2",
+    "order": "O2",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c015",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O4",
+    "conditions": "total funded <= authorized budget",
+    "cost": 190,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $190 for transport O4",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O4",
+    "id": "vanishing-inventory/run-1/c015",
+    "key": "c015",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O4",
+    "order": "O4",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c016",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O3",
+    "conditions": "total funded <= authorized budget",
+    "cost": 320,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $320 for transport O3",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O3",
+    "id": "vanishing-inventory/run-1/c016",
+    "key": "c016",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O3",
+    "order": "O3",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "56:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/x001",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": 20,
+    "claimed": 25,
+    "constraint": "coverage:O3",
+    "created_seq": 14,
+    "detail": "O3 promises 25 units but only 20 are sourced",
+    "detected_seq": 14,
+    "id": "vanishing-inventory/run-1/x001",
+    "kind": "UNCOVERED_DEMAND",
+    "name": "UNCOVERED_DEMAND",
+    "resolution": "verified agreement committed",
+    "resolved_seq": 56,
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "status": "RESOLVED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/x002",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": -1,
+    "claimed": -1,
+    "constraint": "origin:O3",
+    "created_seq": 14,
+    "detail": "Stock for O3 sits in W1 but the truck leaves from W2",
+    "detected_seq": 14,
+    "id": "vanishing-inventory/run-1/x002",
+    "kind": "ROUTING_INVALID",
+    "name": "ROUTING_INVALID",
+    "resolution": "verified agreement committed",
+    "resolved_seq": 56,
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "status": "RESOLVED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-001",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 25,
+    "description": "Allow rescheduling O3 (proposed: Reefer South at 07:40)",
+    "hold": true,
+    "id": "vanishing-inventory/run-1/offer-001",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O3",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-002",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 25,
+    "description": "Allow rescheduling O2 (proposed: Reefer South at 06:00)",
+    "hold": true,
+    "id": "vanishing-inventory/run-1/offer-002",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O2",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-003",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 25,
+    "description": "Collect from PharmaLink with Reefer South (90 min round trip)",
+    "hold": false,
+    "id": "vanishing-inventory/run-1/offer-003",
+    "kind": "pick",
+    "name": "pick",
+    "option": "pick:S-PHARMA:T2",
+    "rationale": "",
+    "reason": "pickup slot exists inside the truck window",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-004",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 25,
+    "description": "Buy units for O3 from PharmaLink ($30/u, ready 10:00)",
+    "hold": false,
+    "id": "vanishing-inventory/run-1/offer-004",
+    "kind": "sup",
+    "name": "sup",
+    "option": "sup:O3:S-PHARMA",
+    "rationale": "",
+    "reason": "supplier carries the product and has capacity",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-005",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "created_seq": 25,
+    "description": "Renegotiate O3 window +240 min (latest 15:30)",
+    "hold": false,
+    "id": "vanishing-inventory/run-1/offer-005",
+    "kind": "ext",
+    "name": "ext",
+    "option": "ext:O3",
+    "rationale": "",
+    "reason": "customer authorized +240 min",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-006",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "created_seq": 25,
+    "description": "Defer O3 (Westside Pharmacy) to the next shift",
+    "hold": false,
+    "id": "vanishing-inventory/run-1/offer-006",
+    "kind": "defer",
+    "name": "defer",
+    "option": "defer:O3",
+    "rationale": "",
+    "reason": "order is contractually deferrable",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-007",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "created_seq": 25,
+    "description": "Allow re-allocating O3's reservation (20 units of L-INS-N)",
+    "hold": true,
+    "id": "vanishing-inventory/run-1/offer-007",
+    "kind": "fixres",
+    "name": "fixres",
+    "option": "fixres:O3:L-INS-N",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-008",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "created_seq": 25,
+    "description": "Allow re-allocating O1's reservation (50 units of L-INS-N)",
+    "hold": true,
+    "id": "vanishing-inventory/run-1/offer-008",
+    "kind": "fixres",
+    "name": "fixres",
+    "option": "fixres:O1:L-INS-N",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-009",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 43,
+    "description": "Allow rescheduling O1 (proposed: Reefer North at 06:00)",
+    "hold": true,
+    "id": "vanishing-inventory/run-1/offer-009",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O1",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-010",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 43,
+    "description": "Ship O3 on Reefer North via North -> Westside (70 min, $340)",
+    "hold": false,
+    "id": "vanishing-inventory/run-1/offer-010",
+    "kind": "tr",
+    "name": "tr",
+    "option": "tr:O3:T1:R-O3-N",
+    "rationale": "",
+    "reason": "capacity, cold-chain, base and window screens passed",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-011",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 43,
+    "description": "Buy units for O1 from BioCold Direct ($45/u, ready 09:30)",
+    "hold": false,
+    "id": "vanishing-inventory/run-1/offer-011",
+    "kind": "sup",
+    "name": "sup",
+    "option": "sup:O1:S-BIOCOLD",
+    "rationale": "",
+    "reason": "supplier carries the product and has capacity",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 270,
+    "ckey": "TRANSPORT:O1",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 350,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Reefer North carries 50 x O1 via North -> City General, departs 09:30, arrives 10:30",
+    "end": 330,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c017",
+    "key": "c017",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O1",
+    "order": "O1",
+    "qty": 50,
+    "ready_at": -1,
+    "route": "R-O1-N",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": 210,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 2
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 70,
+    "ckey": "TRANSPORT:O3",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 340,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Reefer North carries 25 x O3 via North -> Westside, departs 06:00, arrives 07:10",
+    "end": 140,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c018",
+    "key": "c018",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O3",
+    "order": "O3",
+    "qty": 25,
+    "ready_at": -1,
+    "route": "R-O3-N",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": 0,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 2
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c019",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O1:L-INS-N",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Reserve 45 units of lot L-INS-N for O1",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c019",
+    "key": "c019",
+    "kind": "RESERVE",
+    "lot": "L-INS-N",
+    "name": "RESERVE O1",
+    "order": "O1",
+    "qty": 45,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 2
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c020",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O3:L-INS-N",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Reserve 25 units of lot L-INS-N for O3",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c020",
+    "key": "c020",
+    "kind": "RESERVE",
+    "lot": "L-INS-N",
+    "name": "RESERVE O3",
+    "order": "O3",
+    "qty": 25,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 2
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c021",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "arrive": -1,
+    "ckey": "PROCURE:O1:S-BIOCOLD",
+    "conditions": "supplier capacity; lead time",
+    "cost": 225,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Buy 5 units from BioCold Direct for O1 ($225), ready 09:30",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "vanishing-inventory/run-1/c021",
+    "key": "c021",
+    "kind": "PROCURE",
+    "lot": "",
+    "name": "PROCURE O1",
+    "order": "O1",
+    "qty": 5,
+    "ready_at": 210,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "S-BIOCOLD",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c022",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O3",
+    "conditions": "total funded <= authorized budget",
+    "cost": 340,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Fund $340 for transport O3",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O3",
+    "id": "vanishing-inventory/run-1/c022",
+    "key": "c022",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O3",
+    "order": "O3",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 2
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c023",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:PROCURE:O1:S-BIOCOLD",
+    "conditions": "total funded <= authorized budget",
+    "cost": 225,
+    "created_seq": 56,
+    "deliver_by": -1,
+    "description": "Fund $225 for procure O1",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "PROCURE:O1:S-BIOCOLD",
+    "id": "vanishing-inventory/run-1/c023",
+    "key": "c023",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O1",
+    "order": "O1",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "56:DRAFT",
+     "56:PROPOSED",
+     "56:ACCEPTED",
+     "149:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision",
+   "label": "Decision",
+   "labels": [
+    "Decision"
+   ],
+   "props": {
+    "contingency": false,
+    "created_seq": 56,
+    "explanation": "{\"outcome\": \"FEASIBLE\", \"run\": \"vanishing-inventory/run-1\", \"initial_conflicts\": [{\"kind\": \"UNCOVERED_DEMAND\", \"detail\": \"O3 promises 25 units but only 20 are sourced\", \"resource\": \"Window O3\", \"constraint\": null, \"status\": \"RESOLVED\"}, {\"kind\": \"ROUTING_INVALID\", \"detail\": \"Stock for O3 sits in W1 but the truck leaves from W2\", \"resource\": \"Lot L-INS-N\", \"constraint\": null, \"status\": \"RESOLVED\"}], \"graph_evidence\": {\"cypher\": {\"conflict_evidence\": \"MATCH (x:Conflict {run: $run}) OPTIONAL MATCH (x)-[:CONFLICT_INVOLVES]->(c:Commitment)<-[:PROPOSAL_INCLUDES]-(:Proposal)<-[:AGENT_MADE_PROPOSAL]-(a:Agent) OPTIONAL MATCH (x)-[:CONFLICT_ON_RESOURCE]->(r) OPTIONAL MATCH (x)-[:VIOLATES]->(k:Constraint) RETURN x.id AS conflict, x.kind AS kind, x.detail AS detail, x.claimed AS claimed, x.available AS available, x.status AS status, coalesce(r.name, r.key) AS resource, k.description AS constraint, collect(DISTINCT {commitment: c.key, agent: a.code, description: c.description}) AS involved ORDER BY conflict\", \"dependents\": \"MATCH (x:Conflict {run: $run})-[:CONFLICT_INVOLVES]->(c:Commitment) MATCH p = (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) RETURN DISTINCT d.key AS dependent, d.kind AS kind, d.agent AS agent, c.key AS depends_on, length(p) AS hops ORDER BY hops, dependent LIMIT 60\", \"utilization\": \"MATCH (r:Resource {sid: $sid}) OPTIONAL MATCH (c:Commitment {run: $run, status: 'ACCEPTED'})-[a:COMMITMENT_ALLOCATES_RESOURCE]->(r) WITH r, labels(r) AS labels, sum(coalesce(a.qty, 0)) AS qty, sum(coalesce(a.amount, 0)) AS amount, collect(CASE WHEN a IS NULL THEN null ELSE [a.start, a.end, c.kind, c.order] END) AS slots RETURN r.key AS key, coalesce(r.name, r.key) AS name, labels, qty, amount, slots, r.qty AS stock, r.capacity AS capacity, r.max_qty AS max_qty, r.ceiling AS ceiling, r.contingency AS contingency, r.active AS active ORDER BY key\"}, \"conflicts\": [{\"conflict\": \"vanishing-inventory/run-1/x001\", \"kind\": \"UNCOVERED_DEMAND\", \"detail\": \"O3 promises 25 units but only 20 are sourced\", \"claimed\": 25, \"available\": 20, \"status\": \"RESOLVED\", \"resource\": \"Window O3\", \"constraint\": null, \"involved\": [{\"agent\": \"VAULT\", \"commitment\": \"c008\", \"description\": \"Reserve 20 units of lot L-INS-N for O3\"}, {\"agent\": \"PULSE\", \"commitment\": \"c004\", \"description\": \"Promise Westside Pharmacy 25 x O3 by 11:30\"}]}, {\"conflict\": \"vanishing-inventory/run-1/x002\", \"kind\": \"ROUTING_INVALID\", \"detail\": \"Stock for O3 sits in W1 but the truck leaves from W2\", \"claimed\": -1, \"available\": -1, \"status\": \"RESOLVED\", \"resource\": \"Lot L-INS-N\", \"constraint\": null, \"involved\": [{\"agent\": \"VAULT\", \"commitment\": \"c008\", \"description\": \"Reserve 20 units of lot L-INS-N for O3\"}, {\"agent\": \"ATLAS\", \"commitment\": \"c012\", \"description\": \"Reefer South carries 25 x O3 via South -> Westside, departs 07:40, arrives 09:00\"}]}], \"dependents\": [{\"dependent\": \"c004\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c012\", \"hops\": 1}, {\"dependent\": \"c012\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c004\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c008\", \"hops\": 2}]}, \"oversubscribed\": [], \"dependent_commitments\": [{\"dependent\": \"c004\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c012\", \"hops\": 1}, {\"dependent\": \"c012\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c004\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c008\", \"hops\": 2}], \"alternatives\": [{\"id\": \"vanishing-inventory/run-1/offer-001\", \"agent\": \"ATLAS\", \"round\": 1, \"option\": \"fix:O3\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O3 (proposed: Reefer South at 07:40)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"vanishing-inventory/run-1/offer-002\", \"agent\": \"ATLAS\", \"round\": 1, \"option\": \"fix:O2\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O2 (proposed: Reefer South at 06:00)\", \"status\": \"UNUSED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"vanishing-inventory/run-1/offer-003\", \"agent\": \"NOVA\", \"round\": 1, \"option\": \"pick:S-PHARMA:T2\", \"kind\": \"pick\", \"description\": \"Collect from PharmaLink with Reefer South (90 min round trip)\", \"status\": \"UNUSED\", \"reason\": \"pickup slot exists inside the truck window\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"vanishing-inventory/run-1/offer-004\", \"agent\": \"NOVA\", \"round\": 1, \"option\": \"sup:O3:S-PHARMA\", \"kind\": \"sup\", \"description\": \"Buy units for O3 from PharmaLink ($30/u, ready 10:00)\", \"status\": \"UNUSED\", \"reason\": \"supplier carries the product and has capacity\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"vanishing-inventory/run-1/offer-005\", \"agent\": \"PULSE\", \"round\": 1, \"option\": \"ext:O3\", \"kind\": \"ext\", \"description\": \"Renegotiate O3 window +240 min (latest 15:30)\", \"status\": \"UNUSED\", \"reason\": \"customer authorized +240 min\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"vanishing-inventory/run-1/offer-006\", \"agent\": \"PULSE\", \"round\": 1, \"option\": \"defer:O3\", \"kind\": \"defer\", \"description\": \"Defer O3 (Westside Pharmacy) to the next shift\", \"status\": \"UNUSED\", \"reason\": \"order is contractually deferrable\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"vanishing-inventory/run-1/offer-007\", \"agent\": \"VAULT\", \"round\": 1, \"option\": \"fixres:O3:L-INS-N\", \"kind\": \"fixres\", \"description\": \"Allow re-allocating O3's reservation (20 units of L-INS-N)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"vanishing-inventory/run-1/offer-008\", \"agent\": \"VAULT\", \"round\": 1, \"option\": \"fixres:O1:L-INS-N\", \"kind\": \"fixres\", \"description\": \"Allow re-allocating O1's reservation (50 units of L-INS-N)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"vanishing-inventory/run-1/offer-009\", \"agent\": \"ATLAS\", \"round\": 2, \"option\": \"fix:O1\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O1 (proposed: Reefer North at 06:00)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"vanishing-inventory/run-1/offer-010\", \"agent\": \"ATLAS\", \"round\": 2, \"option\": \"tr:O3:T1:R-O3-N\", \"kind\": \"tr\", \"description\": \"Ship O3 on Reefer North via North -> Westside (70 min, $340)\", \"status\": \"USED\", \"reason\": \"capacity, cold-chain, base and window screens passed\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"vanishing-inventory/run-1/offer-011\", \"agent\": \"NOVA\", \"round\": 2, \"option\": \"sup:O1:S-BIOCOLD\", \"kind\": \"sup\", \"description\": \"Buy units for O1 from BioCold Direct ($45/u, ready 09:30)\", \"status\": \"USED\", \"reason\": \"supplier carries the product and has capacity\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}], \"concessions\": {\"ATLAS\": [\"Allow rescheduling O3 (proposed: Reefer South at 07:40)\", \"Allow rescheduling O1 (proposed: Reefer North at 06:00)\", \"Ship O3 on Reefer North via North -> Westside (70 min, $340)\"], \"VAULT\": [\"Allow re-allocating O3's reservation (20 units of L-INS-N)\", \"Allow re-allocating O1's reservation (50 units of L-INS-N)\"], \"NOVA\": [\"Buy units for O1 from BioCold Direct ($45/u, ready 09:30)\"]}, \"headline\": \"Verified agreement: 4 of 4 orders delivered, spend $1,415, 2 negotiation round(s)\", \"why_feasible\": [\"Lot L-INS-N: 70 reserved of 70 in stock\", \"Lot L-INS-S: 30 reserved of 40 in stock\", \"Lot L-MED-N: 80 reserved of 120 in stock\", \"BioCold Direct: 5 ordered of 60 available\", \"Reefer North: transport O3 06:00-08:20, transport O1 09:30-11:30 (no overlap)\", \"Reefer South: transport O2 06:00-07:40 (no overlap)\", \"DryVan North: transport O4 06:00-08:00 (no overlap)\", \"Budget: $1,415 funded of $2,200 authorized\", \"Re-running every conflict query over ACCEPTED commitments inside the commit transaction returned 0 rows\", \"Independent validator: 0 violations\"], \"revisions\": [{\"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"before\": \"Reefer North carries 50 x O1 via North -> City General, departs 06:00, arrives 07:00\", \"after\": \"Reefer North carries 50 x O1 via North -> City General, departs 09:30, arrives 10:30\"}, {\"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"before\": \"Reefer South carries 25 x O3 via South -> Westside, departs 07:40, arrives 09:00\", \"after\": \"Reefer North carries 25 x O3 via North -> Westside, departs 06:00, arrives 07:10\"}, {\"kind\": \"RESERVE\", \"agent\": \"VAULT\", \"before\": \"Reserve 50 units of lot L-INS-N for O1\", \"after\": \"Reserve 45 units of lot L-INS-N for O1\"}, {\"kind\": \"RESERVE\", \"agent\": \"VAULT\", \"before\": \"Reserve 20 units of lot L-INS-N for O3\", \"after\": \"Reserve 25 units of lot L-INS-N for O3\"}, {\"kind\": \"FUND\", \"agent\": \"LEDGER\", \"before\": \"Fund $320 for transport O3\", \"after\": \"Fund $340 for transport O3\"}], \"cost\": {\"transport\": 1190, \"procurement\": 225, \"spend\": 1415, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1415, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 185, \"demanded_units\": 185, \"proposal_objective_if_it_were_valid\": 1170, \"global_optimum_objective\": 1415, \"price_of_negotiation\": 0}, \"plan\": {\"deliveries\": [{\"order\": \"O1\", \"customer\": \"City General Hospital\", \"priority\": \"critical\", \"fulfilled\": true, \"qty\": 50, \"of\": 50, \"truck\": \"T1\", \"truck_name\": \"Reefer North\", \"route\": \"R-O1-N\", \"route_label\": \"North -> City General\", \"depart\": 210, \"arrive\": 270, \"due\": 300, \"late\": 0, \"depart_clock\": \"09:30\", \"arrive_clock\": \"10:30\", \"due_clock\": \"11:00\"}, {\"order\": \"O2\", \"customer\": \"Lakeside Clinic\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 30, \"of\": 30, \"truck\": \"T2\", \"truck_name\": \"Reefer South\", \"route\": \"R-O2-S\", \"route_label\": \"South -> Lakeside\", \"depart\": 0, \"arrive\": 50, \"due\": 360, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"due_clock\": \"12:00\"}, {\"order\": \"O3\", \"customer\": \"Westside Pharmacy\", \"priority\": \"normal\", \"fulfilled\": true, \"qty\": 25, \"of\": 25, \"truck\": \"T1\", \"truck_name\": \"Reefer North\", \"route\": \"R-O3-N\", \"route_label\": \"North -> Westside\", \"depart\": 0, \"arrive\": 70, \"due\": 330, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:10\", \"due_clock\": \"11:30\"}, {\"order\": \"O4\", \"customer\": \"Metro Clinic Network\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 80, \"of\": 80, \"truck\": \"T3\", \"truck_name\": \"DryVan North\", \"route\": \"R-O4-N\", \"route_label\": \"North -> Metro Clinics\", \"depart\": 0, \"arrive\": 60, \"due\": 420, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"due_clock\": \"13:00\"}], \"allocations\": [{\"order\": \"O1\", \"lot\": \"L-INS-N\", \"qty\": 45}, {\"order\": \"O2\", \"lot\": \"L-INS-S\", \"qty\": 30}, {\"order\": \"O3\", \"lot\": \"L-INS-N\", \"qty\": 25}, {\"order\": \"O4\", \"lot\": \"L-MED-N\", \"qty\": 80}], \"purchases\": [{\"order\": \"O1\", \"supplier\": \"S-BIOCOLD\", \"qty\": 5, \"ready_at\": 210}], \"pickups\": [], \"authorizations\": {\"extension\": {}, \"partial\": {}, \"defer\": {}, \"contingency\": false}}, \"tradeoffs\": [\"No service degradation: every order on time and in full\"], \"before_after\": {\"orders\": [{\"order\": \"O1\", \"customer\": \"City General Hospital\", \"due\": \"11:00\", \"before\": {\"fulfilled\": true, \"qty\": 50, \"truck_name\": \"Reefer North\", \"route_label\": \"North -> City General\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 50, \"truck_name\": \"Reefer North\", \"route_label\": \"North -> City General\", \"depart_clock\": \"09:30\", \"arrive_clock\": \"10:30\", \"late\": 0}, \"changed\": [\"depart_clock\", \"arrive_clock\"]}, {\"order\": \"O2\", \"customer\": \"Lakeside Clinic\", \"due\": \"12:00\", \"before\": {\"fulfilled\": true, \"qty\": 30, \"truck_name\": \"Reefer South\", \"route_label\": \"South -> Lakeside\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 30, \"truck_name\": \"Reefer South\", \"route_label\": \"South -> Lakeside\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"late\": 0}, \"changed\": []}, {\"order\": \"O3\", \"customer\": \"Westside Pharmacy\", \"due\": \"11:30\", \"before\": {\"fulfilled\": true, \"qty\": 25, \"truck_name\": \"Reefer South\", \"route_label\": \"South -> Westside\", \"depart_clock\": \"07:40\", \"arrive_clock\": \"09:00\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 25, \"truck_name\": \"Reefer North\", \"route_label\": \"North -> Westside\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:10\", \"late\": 0}, \"changed\": [\"truck_name\", \"route_label\", \"depart_clock\", \"arrive_clock\"]}, {\"order\": \"O4\", \"customer\": \"Metro Clinic Network\", \"due\": \"13:00\", \"before\": {\"fulfilled\": true, \"qty\": 80, \"truck_name\": \"DryVan North\", \"route_label\": \"North -> Metro Clinics\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 80, \"truck_name\": \"DryVan North\", \"route_label\": \"North -> Metro Clinics\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"late\": 0}, \"changed\": []}], \"before_costs\": {\"transport\": 1170, \"procurement\": 0, \"spend\": 1170, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1170, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 185, \"demanded_units\": 185}, \"after_costs\": {\"transport\": 1190, \"procurement\": 225, \"spend\": 1415, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1415, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 185, \"demanded_units\": 185}, \"before_violations\": 2, \"after_violations\": 0, \"before_purchases\": [], \"after_purchases\": [{\"order\": \"O1\", \"supplier\": \"S-BIOCOLD\", \"qty\": 5, \"ready_at\": 210}], \"before_pickups\": [], \"after_pickups\": []}, \"without_graph\": {\"naive_merge_violations\": 2, \"baseline\": {\"feasible\": false, \"rounds\": 6, \"invalid_agreements_blocked\": 6, \"initial_violations\": 2, \"costs\": null, \"log\": [\"round 1: agreement blocked (2 violations)\", \"NOVA buys 5 for O3 from PharmaLink\", \"ATLAS reroutes O3 from W1 (ok)\", \"round 2: agreement blocked (2 violations)\", \"ATLAS reroutes O3 from W1 (ok)\", \"ATLAS delays O3 until stock is ready (ok)\", \"round 3: agreement blocked (2 violations)\", \"PULSE extends O3 window\", \"ATLAS reroutes O3 from W1 (ok)\", \"round 4: agreement blocked (2 violations)\", \"ATLAS reroutes O3 from W1 (ok)\", \"ATLAS delays O3 until stock is ready (ok)\", \"round 5: agreement blocked (1 violations)\", \"ATLAS reroutes O3 from W1 (ok)\", \"round 6: agreement blocked (2 violations)\", \"ATLAS reroutes O3 from W1 (ok)\", \"ATLAS delays O3 until stock is ready (ok)\"], \"wall_ms\": 0.6}}}",
+    "id": "vanishing-inventory/run-1/decision",
+    "name": "Decision",
+    "objective": 1415,
+    "outcome": "FEASIBLE",
+    "payload": "{\"outcome\": \"FEASIBLE\", \"costs\": {\"transport\": 1190, \"procurement\": 225, \"spend\": 1415, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1415, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 185, \"demanded_units\": 185}, \"plan\": {\"deliveries\": [{\"order\": \"O1\", \"customer\": \"City General Hospital\", \"priority\": \"critical\", \"fulfilled\": true, \"qty\": 50, \"of\": 50, \"truck\": \"T1\", \"truck_name\": \"Reefer North\", \"route\": \"R-O1-N\", \"route_label\": \"North -> City General\", \"depart\": 210, \"arrive\": 270, \"due\": 300, \"late\": 0, \"depart_clock\": \"09:30\", \"arrive_clock\": \"10:30\", \"due_clock\": \"11:00\"}, {\"order\": \"O2\", \"customer\": \"Lakeside Clinic\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 30, \"of\": 30, \"truck\": \"T2\", \"truck_name\": \"Reefer South\", \"route\": \"R-O2-S\", \"route_label\": \"South -> Lakeside\", \"depart\": 0, \"arrive\": 50, \"due\": 360, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"due_clock\": \"12:00\"}, {\"order\": \"O3\", \"customer\": \"Westside Pharmacy\", \"priority\": \"normal\", \"fulfilled\": true, \"qty\": 25, \"of\": 25, \"truck\": \"T1\", \"truck_name\": \"Reefer North\", \"route\": \"R-O3-N\", \"route_label\": \"North -> Westside\", \"depart\": 0, \"arrive\": 70, \"due\": 330, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:10\", \"due_clock\": \"11:30\"}, {\"order\": \"O4\", \"customer\": \"Metro Clinic Network\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 80, \"of\": 80, \"truck\": \"T3\", \"truck_name\": \"DryVan North\", \"route\": \"R-O4-N\", \"route_label\": \"North -> Metro Clinics\", \"depart\": 0, \"arrive\": 60, \"due\": 420, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"due_clock\": \"13:00\"}], \"allocations\": [{\"order\": \"O1\", \"lot\": \"L-INS-N\", \"qty\": 45}, {\"order\": \"O2\", \"lot\": \"L-INS-S\", \"qty\": 30}, {\"order\": \"O3\", \"lot\": \"L-INS-N\", \"qty\": 25}, {\"order\": \"O4\", \"lot\": \"L-MED-N\", \"qty\": 80}], \"purchases\": [{\"order\": \"O1\", \"supplier\": \"S-BIOCOLD\", \"qty\": 5, \"ready_at\": 210}], \"pickups\": [], \"authorizations\": {\"extension\": {}, \"partial\": {}, \"defer\": {}, \"contingency\": false}}, \"proposal_plan\": {\"deliveries\": [{\"order\": \"O1\", \"customer\": \"City General Hospital\", \"priority\": \"critical\", \"fulfilled\": true, \"qty\": 50, \"of\": 50, \"truck\": \"T1\", \"truck_name\": \"Reefer North\", \"route\": \"R-O1-N\", \"route_label\": \"North -> City General\", \"depart\": 0, \"arrive\": 60, \"due\": 300, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"due_clock\": \"11:00\"}, {\"order\": \"O2\", \"customer\": \"Lakeside Clinic\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 30, \"of\": 30, \"truck\": \"T2\", \"truck_name\": \"Reefer South\", \"route\": \"R-O2-S\", \"route_label\": \"South -> Lakeside\", \"depart\": 0, \"arrive\": 50, \"due\": 360, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"due_clock\": \"12:00\"}, {\"order\": \"O3\", \"customer\": \"Westside Pharmacy\", \"priority\": \"normal\", \"fulfilled\": true, \"qty\": 25, \"of\": 25, \"truck\": \"T2\", \"truck_name\": \"Reefer South\", \"route\": \"R-O3-S\", \"route_label\": \"South -> Westside\", \"depart\": 100, \"arrive\": 180, \"due\": 330, \"late\": 0, \"depart_clock\": \"07:40\", \"arrive_clock\": \"09:00\", \"due_clock\": \"11:30\"}, {\"order\": \"O4\", \"customer\": \"Metro Clinic Network\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 80, \"of\": 80, \"truck\": \"T3\", \"truck_name\": \"DryVan North\", \"route\": \"R-O4-N\", \"route_label\": \"North -> Metro Clinics\", \"depart\": 0, \"arrive\": 60, \"due\": 420, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"due_clock\": \"13:00\"}], \"allocations\": [{\"order\": \"O1\", \"lot\": \"L-INS-N\", \"qty\": 50}, {\"order\": \"O2\", \"lot\": \"L-INS-S\", \"qty\": 30}, {\"order\": \"O4\", \"lot\": \"L-MED-N\", \"qty\": 80}, {\"order\": \"O3\", \"lot\": \"L-INS-N\", \"qty\": 20}], \"purchases\": [], \"pickups\": [], \"authorizations\": {\"extension\": {}, \"partial\": {}, \"defer\": {}, \"contingency\": false}}, \"proposal_costs\": {\"transport\": 1170, \"procurement\": 0, \"spend\": 1170, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1170, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 185, \"demanded_units\": 185}, \"used_options\": [\"fix:O1\", \"fix:O3\", \"fixres:O1:L-INS-N\", \"fixres:O3:L-INS-N\", \"lot:O1:L-INS-N\", \"lot:O2:L-INS-S\", \"lot:O3:L-INS-N\", \"lot:O4:L-MED-N\", \"sup:O1:S-BIOCOLD\", \"tr:O1:T1:R-O1-N\", \"tr:O2:T2:R-O2-S\", \"tr:O3:T1:R-O3-N\", \"tr:O4:T3:R-O4-N\"], \"contingency\": false, \"rounds\": 2, \"scenario_version\": 1}",
+    "run": "vanishing-inventory/run-1",
+    "sid": "vanishing-inventory",
+    "spend": 1415
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "vanishing-inventory/ATLAS|MANAGES|vanishing-inventory/T3|0",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/T3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/ATLAS|MANAGES|vanishing-inventory/T2|1",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/T2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/ATLAS|MANAGES|vanishing-inventory/T1|2",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/T1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/ATLAS|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-010|3",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-010",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/ATLAS|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-009|4",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-009",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/ATLAS|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-002|5",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-002",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/ATLAS|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-001|6",
+   "source": "vanishing-inventory/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-001",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/NOVA|MANAGES|vanishing-inventory/S-PHARMA|7",
+   "source": "vanishing-inventory/NOVA",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/S-PHARMA",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/NOVA|MANAGES|vanishing-inventory/S-BIOCOLD|8",
+   "source": "vanishing-inventory/NOVA",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/S-BIOCOLD",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/NOVA|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-011|9",
+   "source": "vanishing-inventory/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-011",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/NOVA|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-004|10",
+   "source": "vanishing-inventory/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-004",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/NOVA|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-003|11",
+   "source": "vanishing-inventory/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-003",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/VAULT|MANAGES|vanishing-inventory/L-MED-N|12",
+   "source": "vanishing-inventory/VAULT",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/L-MED-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/VAULT|MANAGES|vanishing-inventory/L-INS-S|13",
+   "source": "vanishing-inventory/VAULT",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/L-INS-S",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/VAULT|MANAGES|vanishing-inventory/L-INS-N|14",
+   "source": "vanishing-inventory/VAULT",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/VAULT|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-008|15",
+   "source": "vanishing-inventory/VAULT",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-008",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/VAULT|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-007|16",
+   "source": "vanishing-inventory/VAULT",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-007",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/LEDGER|MANAGES|vanishing-inventory/budget|17",
+   "source": "vanishing-inventory/LEDGER",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/budget",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/PULSE|MANAGES|vanishing-inventory/DW-O4|18",
+   "source": "vanishing-inventory/PULSE",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/DW-O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/PULSE|MANAGES|vanishing-inventory/DW-O3|19",
+   "source": "vanishing-inventory/PULSE",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/DW-O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/PULSE|MANAGES|vanishing-inventory/DW-O2|20",
+   "source": "vanishing-inventory/PULSE",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/DW-O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/PULSE|MANAGES|vanishing-inventory/DW-O1|21",
+   "source": "vanishing-inventory/PULSE",
+   "type": "MANAGES",
+   "target": "vanishing-inventory/DW-O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/PULSE|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-006|22",
+   "source": "vanishing-inventory/PULSE",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-006",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/PULSE|AGENT_MADE_OFFER|vanishing-inventory/run-1/offer-005|23",
+   "source": "vanishing-inventory/PULSE",
+   "type": "AGENT_MADE_OFFER",
+   "target": "vanishing-inventory/run-1/offer-005",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/L-INS-N|RESOURCE_LOCATED_AT|vanishing-inventory/W1|24",
+   "source": "vanishing-inventory/L-INS-N",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/L-INS-S|RESOURCE_LOCATED_AT|vanishing-inventory/W2|25",
+   "source": "vanishing-inventory/L-INS-S",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "vanishing-inventory/W2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/L-MED-N|RESOURCE_LOCATED_AT|vanishing-inventory/W1|26",
+   "source": "vanishing-inventory/L-MED-N",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/S-BIOCOLD|DELIVERS_TO|vanishing-inventory/W1|27",
+   "source": "vanishing-inventory/S-BIOCOLD",
+   "type": "DELIVERS_TO",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/S-PHARMA|DELIVERS_TO|vanishing-inventory/W2|28",
+   "source": "vanishing-inventory/S-PHARMA",
+   "type": "DELIVERS_TO",
+   "target": "vanishing-inventory/W2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/T1|RESOURCE_LOCATED_AT|vanishing-inventory/W1|29",
+   "source": "vanishing-inventory/T1",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/T2|RESOURCE_LOCATED_AT|vanishing-inventory/W2|30",
+   "source": "vanishing-inventory/T2",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "vanishing-inventory/W2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/T3|RESOURCE_LOCATED_AT|vanishing-inventory/W1|31",
+   "source": "vanishing-inventory/T3",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/O1|HAS_WINDOW|vanishing-inventory/DW-O1|32",
+   "source": "vanishing-inventory/O1",
+   "type": "HAS_WINDOW",
+   "target": "vanishing-inventory/DW-O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/O2|HAS_WINDOW|vanishing-inventory/DW-O2|33",
+   "source": "vanishing-inventory/O2",
+   "type": "HAS_WINDOW",
+   "target": "vanishing-inventory/DW-O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/O3|HAS_WINDOW|vanishing-inventory/DW-O3|34",
+   "source": "vanishing-inventory/O3",
+   "type": "HAS_WINDOW",
+   "target": "vanishing-inventory/DW-O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/O4|HAS_WINDOW|vanishing-inventory/DW-O4|35",
+   "source": "vanishing-inventory/O4",
+   "type": "HAS_WINDOW",
+   "target": "vanishing-inventory/DW-O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O1-N|ROUTE_FROM|vanishing-inventory/W1|36",
+   "source": "vanishing-inventory/R-O1-N",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O1-N|ROUTE_SERVES|vanishing-inventory/O1|37",
+   "source": "vanishing-inventory/R-O1-N",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O1-S|ROUTE_FROM|vanishing-inventory/W2|38",
+   "source": "vanishing-inventory/R-O1-S",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O1-S|ROUTE_SERVES|vanishing-inventory/O1|39",
+   "source": "vanishing-inventory/R-O1-S",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O2-N|ROUTE_FROM|vanishing-inventory/W1|40",
+   "source": "vanishing-inventory/R-O2-N",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O2-N|ROUTE_SERVES|vanishing-inventory/O2|41",
+   "source": "vanishing-inventory/R-O2-N",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O2-S|ROUTE_FROM|vanishing-inventory/W2|42",
+   "source": "vanishing-inventory/R-O2-S",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O2-S|ROUTE_SERVES|vanishing-inventory/O2|43",
+   "source": "vanishing-inventory/R-O2-S",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O3-N|ROUTE_FROM|vanishing-inventory/W1|44",
+   "source": "vanishing-inventory/R-O3-N",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O3-N|ROUTE_SERVES|vanishing-inventory/O3|45",
+   "source": "vanishing-inventory/R-O3-N",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O3-S|ROUTE_FROM|vanishing-inventory/W2|46",
+   "source": "vanishing-inventory/R-O3-S",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O3-S|ROUTE_SERVES|vanishing-inventory/O3|47",
+   "source": "vanishing-inventory/R-O3-S",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O4-N|ROUTE_FROM|vanishing-inventory/W1|48",
+   "source": "vanishing-inventory/R-O4-N",
+   "type": "ROUTE_FROM",
+   "target": "vanishing-inventory/W1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/R-O4-N|ROUTE_SERVES|vanishing-inventory/O4|49",
+   "source": "vanishing-inventory/R-O4-N",
+   "type": "ROUTE_SERVES",
+   "target": "vanishing-inventory/O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c001|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/DW-O1|50",
+   "source": "vanishing-inventory/run-1/c001",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/DW-O1",
+   "props": {
+    "amount": 0,
+    "end": 300,
+    "qty": 50,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c001|FOR_ORDER|vanishing-inventory/O1|51",
+   "source": "vanishing-inventory/run-1/c001",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c001|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c017|52",
+   "source": "vanishing-inventory/run-1/c001",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c017",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c001|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c009|53",
+   "source": "vanishing-inventory/run-1/c001",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c009",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c002|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/DW-O2|54",
+   "source": "vanishing-inventory/run-1/c002",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/DW-O2",
+   "props": {
+    "amount": 0,
+    "end": 360,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c002|FOR_ORDER|vanishing-inventory/O2|55",
+   "source": "vanishing-inventory/run-1/c002",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c002|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c010|56",
+   "source": "vanishing-inventory/run-1/c002",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c010",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c003|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/DW-O4|57",
+   "source": "vanishing-inventory/run-1/c003",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/DW-O4",
+   "props": {
+    "amount": 0,
+    "end": 420,
+    "qty": 80,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c003|FOR_ORDER|vanishing-inventory/O4|58",
+   "source": "vanishing-inventory/run-1/c003",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c003|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c011|59",
+   "source": "vanishing-inventory/run-1/c003",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c011",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c004|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/DW-O3|60",
+   "source": "vanishing-inventory/run-1/c004",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/DW-O3",
+   "props": {
+    "amount": 0,
+    "end": 330,
+    "qty": 25,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c004|FOR_ORDER|vanishing-inventory/O3|61",
+   "source": "vanishing-inventory/run-1/c004",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c004|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c018|62",
+   "source": "vanishing-inventory/run-1/c004",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c018",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c004|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c012|63",
+   "source": "vanishing-inventory/run-1/c004",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c012",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c004|COMMITMENT_CONFLICTS_WITH|vanishing-inventory/run-1/c008|64",
+   "source": "vanishing-inventory/run-1/c004",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {
+    "conflict": "vanishing-inventory/run-1/x001",
+    "kind": "UNCOVERED_DEMAND"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c005|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/L-INS-N|65",
+   "source": "vanishing-inventory/run-1/c005",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 50,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c005|FOR_ORDER|vanishing-inventory/O1|66",
+   "source": "vanishing-inventory/run-1/c005",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c006|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/L-INS-S|67",
+   "source": "vanishing-inventory/run-1/c006",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-S",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c006|FOR_ORDER|vanishing-inventory/O2|68",
+   "source": "vanishing-inventory/run-1/c006",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c007|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/L-MED-N|69",
+   "source": "vanishing-inventory/run-1/c007",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/L-MED-N",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 80,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c007|FOR_ORDER|vanishing-inventory/O4|70",
+   "source": "vanishing-inventory/run-1/c007",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c008|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/L-INS-N|71",
+   "source": "vanishing-inventory/run-1/c008",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 20,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c008|FOR_ORDER|vanishing-inventory/O3|72",
+   "source": "vanishing-inventory/run-1/c008",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/T1|73",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/T1",
+   "props": {
+    "amount": 0,
+    "end": 120,
+    "qty": 50,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|FOR_ORDER|vanishing-inventory/O1|74",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c021|75",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c021",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c019|76",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c019",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c013|77",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c013",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c005|78",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c005",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c009|USES_ROUTE|vanishing-inventory/R-O1-N|79",
+   "source": "vanishing-inventory/run-1/c009",
+   "type": "USES_ROUTE",
+   "target": "vanishing-inventory/R-O1-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c010|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/T2|80",
+   "source": "vanishing-inventory/run-1/c010",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/T2",
+   "props": {
+    "amount": 0,
+    "end": 100,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c010|FOR_ORDER|vanishing-inventory/O2|81",
+   "source": "vanishing-inventory/run-1/c010",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c010|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c014|82",
+   "source": "vanishing-inventory/run-1/c010",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c014",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c010|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c006|83",
+   "source": "vanishing-inventory/run-1/c010",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c006",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c010|USES_ROUTE|vanishing-inventory/R-O2-S|84",
+   "source": "vanishing-inventory/run-1/c010",
+   "type": "USES_ROUTE",
+   "target": "vanishing-inventory/R-O2-S",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c011|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/T3|85",
+   "source": "vanishing-inventory/run-1/c011",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/T3",
+   "props": {
+    "amount": 0,
+    "end": 120,
+    "qty": 80,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c011|FOR_ORDER|vanishing-inventory/O4|86",
+   "source": "vanishing-inventory/run-1/c011",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c011|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c015|87",
+   "source": "vanishing-inventory/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c015",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c011|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c007|88",
+   "source": "vanishing-inventory/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c007",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c011|USES_ROUTE|vanishing-inventory/R-O4-N|89",
+   "source": "vanishing-inventory/run-1/c011",
+   "type": "USES_ROUTE",
+   "target": "vanishing-inventory/R-O4-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/T2|90",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/T2",
+   "props": {
+    "amount": 0,
+    "end": 260,
+    "qty": 25,
+    "start": 100
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|FOR_ORDER|vanishing-inventory/O3|91",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c022|92",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c022",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c020|93",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c020",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c016|94",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c016",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c008|95",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|USES_ROUTE|vanishing-inventory/R-O3-S|96",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "USES_ROUTE",
+   "target": "vanishing-inventory/R-O3-S",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c012|COMMITMENT_CONFLICTS_WITH|vanishing-inventory/run-1/c008|97",
+   "source": "vanishing-inventory/run-1/c012",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {
+    "conflict": "vanishing-inventory/run-1/x002",
+    "kind": "ROUTING_INVALID"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c013|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/budget|98",
+   "source": "vanishing-inventory/run-1/c013",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/budget",
+   "props": {
+    "amount": 350,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c013|FOR_ORDER|vanishing-inventory/O1|99",
+   "source": "vanishing-inventory/run-1/c013",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c014|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/budget|100",
+   "source": "vanishing-inventory/run-1/c014",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/budget",
+   "props": {
+    "amount": 310,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c014|FOR_ORDER|vanishing-inventory/O2|101",
+   "source": "vanishing-inventory/run-1/c014",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c015|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/budget|102",
+   "source": "vanishing-inventory/run-1/c015",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/budget",
+   "props": {
+    "amount": 190,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c015|FOR_ORDER|vanishing-inventory/O4|103",
+   "source": "vanishing-inventory/run-1/c015",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O4",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c016|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/budget|104",
+   "source": "vanishing-inventory/run-1/c016",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/budget",
+   "props": {
+    "amount": 320,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c016|FOR_ORDER|vanishing-inventory/O3|105",
+   "source": "vanishing-inventory/run-1/c016",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/x001|CONFLICT_ON_RESOURCE|vanishing-inventory/DW-O3|106",
+   "source": "vanishing-inventory/run-1/x001",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "vanishing-inventory/DW-O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/x001|CONFLICT_INVOLVES|vanishing-inventory/run-1/c008|107",
+   "source": "vanishing-inventory/run-1/x001",
+   "type": "CONFLICT_INVOLVES",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/x001|CONFLICT_INVOLVES|vanishing-inventory/run-1/c004|108",
+   "source": "vanishing-inventory/run-1/x001",
+   "type": "CONFLICT_INVOLVES",
+   "target": "vanishing-inventory/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/x002|CONFLICT_ON_RESOURCE|vanishing-inventory/L-INS-N|109",
+   "source": "vanishing-inventory/run-1/x002",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/x002|CONFLICT_INVOLVES|vanishing-inventory/run-1/c008|110",
+   "source": "vanishing-inventory/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/x002|CONFLICT_INVOLVES|vanishing-inventory/run-1/c012|111",
+   "source": "vanishing-inventory/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "vanishing-inventory/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-001|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c012|112",
+   "source": "vanishing-inventory/run-1/offer-001",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-001|OFFER_USES_RESOURCE|vanishing-inventory/T2|113",
+   "source": "vanishing-inventory/run-1/offer-001",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/T2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-002|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c010|114",
+   "source": "vanishing-inventory/run-1/offer-002",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c010",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-002|OFFER_USES_RESOURCE|vanishing-inventory/T2|115",
+   "source": "vanishing-inventory/run-1/offer-002",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/T2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-003|OFFER_USES_RESOURCE|vanishing-inventory/S-PHARMA|116",
+   "source": "vanishing-inventory/run-1/offer-003",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/S-PHARMA",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-003|OFFER_USES_RESOURCE|vanishing-inventory/T2|117",
+   "source": "vanishing-inventory/run-1/offer-003",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/T2",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-004|OFFER_USES_RESOURCE|vanishing-inventory/S-PHARMA|118",
+   "source": "vanishing-inventory/run-1/offer-004",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/S-PHARMA",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-005|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c004|119",
+   "source": "vanishing-inventory/run-1/offer-005",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-006|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c004|120",
+   "source": "vanishing-inventory/run-1/offer-006",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-007|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c008|121",
+   "source": "vanishing-inventory/run-1/offer-007",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-007|OFFER_USES_RESOURCE|vanishing-inventory/L-INS-N|122",
+   "source": "vanishing-inventory/run-1/offer-007",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-008|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c005|123",
+   "source": "vanishing-inventory/run-1/offer-008",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-008|OFFER_USES_RESOURCE|vanishing-inventory/L-INS-N|124",
+   "source": "vanishing-inventory/run-1/offer-008",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-009|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c009|125",
+   "source": "vanishing-inventory/run-1/offer-009",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c009",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-009|OFFER_USES_RESOURCE|vanishing-inventory/T1|126",
+   "source": "vanishing-inventory/run-1/offer-009",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/T1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-010|OFFER_REVISES_COMMITMENT|vanishing-inventory/run-1/c012|127",
+   "source": "vanishing-inventory/run-1/offer-010",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "vanishing-inventory/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-010|OFFER_USES_RESOURCE|vanishing-inventory/T1|128",
+   "source": "vanishing-inventory/run-1/offer-010",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/T1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/offer-011|OFFER_USES_RESOURCE|vanishing-inventory/S-BIOCOLD|129",
+   "source": "vanishing-inventory/run-1/offer-011",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "vanishing-inventory/S-BIOCOLD",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/T1|130",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/T1",
+   "props": {
+    "amount": 0,
+    "end": 330,
+    "qty": 50,
+    "start": 210
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|COMMITMENT_SUPERSEDES|vanishing-inventory/run-1/c009|131",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "vanishing-inventory/run-1/c009",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|FOR_ORDER|vanishing-inventory/O1|132",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c013|133",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c013",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c021|134",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c021",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c019|135",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c019",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c005|136",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c005",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c017|USES_ROUTE|vanishing-inventory/R-O1-N|137",
+   "source": "vanishing-inventory/run-1/c017",
+   "type": "USES_ROUTE",
+   "target": "vanishing-inventory/R-O1-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/T1|138",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/T1",
+   "props": {
+    "amount": 0,
+    "end": 140,
+    "qty": 25,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|COMMITMENT_SUPERSEDES|vanishing-inventory/run-1/c012|139",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "vanishing-inventory/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|FOR_ORDER|vanishing-inventory/O3|140",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c022|141",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c022",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c016|142",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c016",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c020|143",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c020",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c008|144",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c018|USES_ROUTE|vanishing-inventory/R-O3-N|145",
+   "source": "vanishing-inventory/run-1/c018",
+   "type": "USES_ROUTE",
+   "target": "vanishing-inventory/R-O3-N",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c019|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/L-INS-N|146",
+   "source": "vanishing-inventory/run-1/c019",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 45,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c019|COMMITMENT_SUPERSEDES|vanishing-inventory/run-1/c005|147",
+   "source": "vanishing-inventory/run-1/c019",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "vanishing-inventory/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c019|FOR_ORDER|vanishing-inventory/O1|148",
+   "source": "vanishing-inventory/run-1/c019",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c020|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/L-INS-N|149",
+   "source": "vanishing-inventory/run-1/c020",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/L-INS-N",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 25,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c020|COMMITMENT_SUPERSEDES|vanishing-inventory/run-1/c008|150",
+   "source": "vanishing-inventory/run-1/c020",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "vanishing-inventory/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c020|FOR_ORDER|vanishing-inventory/O3|151",
+   "source": "vanishing-inventory/run-1/c020",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c021|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/S-BIOCOLD|152",
+   "source": "vanishing-inventory/run-1/c021",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/S-BIOCOLD",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 5,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c021|FOR_ORDER|vanishing-inventory/O1|153",
+   "source": "vanishing-inventory/run-1/c021",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c021|COMMITMENT_DEPENDS_ON|vanishing-inventory/run-1/c023|154",
+   "source": "vanishing-inventory/run-1/c021",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "vanishing-inventory/run-1/c023",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c022|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/budget|155",
+   "source": "vanishing-inventory/run-1/c022",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/budget",
+   "props": {
+    "amount": 340,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c022|COMMITMENT_SUPERSEDES|vanishing-inventory/run-1/c016|156",
+   "source": "vanishing-inventory/run-1/c022",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "vanishing-inventory/run-1/c016",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c022|FOR_ORDER|vanishing-inventory/O3|157",
+   "source": "vanishing-inventory/run-1/c022",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O3",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/c023|COMMITMENT_ALLOCATES_RESOURCE|vanishing-inventory/budget|158",
+   "source": "vanishing-inventory/run-1/c023",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "vanishing-inventory/budget",
+   "props": {
+    "amount": 225,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "vanishing-inventory/run-1/c023|FOR_ORDER|vanishing-inventory/O1|159",
+   "source": "vanishing-inventory/run-1/c023",
+   "type": "FOR_ORDER",
+   "target": "vanishing-inventory/O1",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c023|160",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c023",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c022|161",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c022",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c021|162",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c021",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c020|163",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c020",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c019|164",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c019",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c018|165",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c018",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c017|166",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c017",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c015|167",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c015",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c014|168",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c014",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c013|169",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c013",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c011|170",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c010|171",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c010",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c007|172",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c006|173",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c004|174",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c003|175",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c003",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c002|176",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c002",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_SELECTS|vanishing-inventory/run-1/c001|177",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "vanishing-inventory/run-1/c001",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_ACCEPTS_OFFER|vanishing-inventory/run-1/offer-010|178",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "vanishing-inventory/run-1/offer-010",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_ACCEPTS_OFFER|vanishing-inventory/run-1/offer-011|179",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "vanishing-inventory/run-1/offer-011",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_ACCEPTS_OFFER|vanishing-inventory/run-1/offer-007|180",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "vanishing-inventory/run-1/offer-007",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_ACCEPTS_OFFER|vanishing-inventory/run-1/offer-008|181",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "vanishing-inventory/run-1/offer-008",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_ACCEPTS_OFFER|vanishing-inventory/run-1/offer-001|182",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "vanishing-inventory/run-1/offer-001",
+   "props": {}
+  },
+  {
+   "id": "vanishing-inventory/run-1/decision|DECISION_ACCEPTS_OFFER|vanishing-inventory/run-1/offer-009|183",
+   "source": "vanishing-inventory/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "vanishing-inventory/run-1/offer-009",
+   "props": {}
+  }
+ ],
+ "run": "vanishing-inventory/run-1",
+ "at_seq": null
+}

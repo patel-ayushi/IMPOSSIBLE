@@ -1,0 +1,2130 @@
+{
+ "nodes": [
+  {
+   "id": "impossible-deadline/ATLAS",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "ATLAS",
+    "color": "#22d3ee",
+    "id": "impossible-deadline/ATLAS",
+    "key": "ATLAS",
+    "name": "Atlas",
+    "objective": "Minimize delivery lateness and transportation cost",
+    "role": "Logistics",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/NOVA",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "NOVA",
+    "color": "#a78bfa",
+    "id": "impossible-deadline/NOVA",
+    "key": "NOVA",
+    "name": "Nova",
+    "objective": "Maintain material availability at acceptable cost",
+    "role": "Procurement",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/VAULT",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "VAULT",
+    "color": "#34d399",
+    "id": "impossible-deadline/VAULT",
+    "key": "VAULT",
+    "name": "Vault",
+    "objective": "Fulfil high-priority orders without exceeding physical stock",
+    "role": "Warehouse",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/LEDGER",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "LEDGER",
+    "color": "#fbbf24",
+    "id": "impossible-deadline/LEDGER",
+    "key": "LEDGER",
+    "name": "Ledger",
+    "objective": "Maximize feasible business value within budget",
+    "role": "Finance",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/PULSE",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "PULSE",
+    "color": "#f472b6",
+    "id": "impossible-deadline/PULSE",
+    "key": "PULSE",
+    "name": "Pulse",
+    "objective": "Preserve the most valuable service commitments",
+    "role": "Delivery",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/W1",
+   "label": "Warehouse",
+   "labels": [
+    "Warehouse"
+   ],
+   "props": {
+    "id": "impossible-deadline/W1",
+    "key": "W1",
+    "name": "Central Blood Bank",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/L-PLS-1",
+   "label": "InventoryLot",
+   "labels": [
+    "Resource",
+    "InventoryLot"
+   ],
+   "props": {
+    "id": "impossible-deadline/L-PLS-1",
+    "initial_qty": 60,
+    "key": "L-PLS-1",
+    "name": "Lot L-PLS-1",
+    "product": "PLS",
+    "qty": 60,
+    "sid": "impossible-deadline",
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "impossible-deadline/S-HEMA",
+   "label": "Supplier",
+   "labels": [
+    "Resource",
+    "Supplier"
+   ],
+   "props": {
+    "id": "impossible-deadline/S-HEMA",
+    "key": "S-HEMA",
+    "lead": 120,
+    "max_qty": 50,
+    "name": "HemaSource Express",
+    "pickup_minutes": 0,
+    "product": "PLS",
+    "sid": "impossible-deadline",
+    "unit_cost": 95,
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "impossible-deadline/S-PLASMANET",
+   "label": "Supplier",
+   "labels": [
+    "Resource",
+    "Supplier"
+   ],
+   "props": {
+    "id": "impossible-deadline/S-PLASMANET",
+    "key": "S-PLASMANET",
+    "lead": 210,
+    "max_qty": 80,
+    "name": "PlasmaNet",
+    "pickup_minutes": 0,
+    "product": "PLS",
+    "sid": "impossible-deadline",
+    "unit_cost": 35,
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "impossible-deadline/T1",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 80,
+    "home": "W1",
+    "id": "impossible-deadline/T1",
+    "key": "T1",
+    "name": "Reefer Alpha",
+    "refrigerated": true,
+    "sid": "impossible-deadline",
+    "trip_cost": 400
+   }
+  },
+  {
+   "id": "impossible-deadline/T2",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 40,
+    "home": "W1",
+    "id": "impossible-deadline/T2",
+    "key": "T2",
+    "name": "Reefer Beta",
+    "refrigerated": true,
+    "sid": "impossible-deadline",
+    "trip_cost": 300
+   }
+  },
+  {
+   "id": "impossible-deadline/O1",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "Regional Trauma Center",
+    "deferrable": false,
+    "due": 240,
+    "id": "impossible-deadline/O1",
+    "initial_due": 240,
+    "key": "O1",
+    "max_ext": 0,
+    "min_qty": -1,
+    "name": "O1 Regional Trauma Center",
+    "penalty_per_hour": 5000,
+    "priority": "critical",
+    "product": "PLS",
+    "qty": 75,
+    "sid": "impossible-deadline",
+    "unit_value": 1500
+   }
+  },
+  {
+   "id": "impossible-deadline/O2",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "Northside Clinic",
+    "deferrable": false,
+    "due": 300,
+    "id": "impossible-deadline/O2",
+    "initial_due": 300,
+    "key": "O2",
+    "max_ext": 60,
+    "min_qty": -1,
+    "name": "O2 Northside Clinic",
+    "penalty_per_hour": 400,
+    "priority": "high",
+    "product": "PLS",
+    "qty": 30,
+    "sid": "impossible-deadline",
+    "unit_value": 400
+   }
+  },
+  {
+   "id": "impossible-deadline/DW-O1",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 240,
+    "id": "impossible-deadline/DW-O1",
+    "key": "DW-O1",
+    "latest": 240,
+    "name": "Window O1",
+    "order": "O1",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/DW-O2",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 300,
+    "id": "impossible-deadline/DW-O2",
+    "key": "DW-O2",
+    "latest": 360,
+    "name": "Window O2",
+    "order": "O2",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/R-O1-A",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 150,
+    "id": "impossible-deadline/R-O1-A",
+    "key": "R-O1-A",
+    "label": "Trauma Corridor",
+    "minutes": 90,
+    "name": "Trauma Corridor",
+    "order": "O1",
+    "origin": "W1",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/R-O1-B",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 60,
+    "id": "impossible-deadline/R-O1-B",
+    "key": "R-O1-B",
+    "label": "Ring Road",
+    "minutes": 120,
+    "name": "Ring Road",
+    "order": "O1",
+    "origin": "W1",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/R-O2-A",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 80,
+    "id": "impossible-deadline/R-O2-A",
+    "key": "R-O2-A",
+    "label": "Northside Ave",
+    "minutes": 60,
+    "name": "Northside Ave",
+    "order": "O2",
+    "origin": "W1",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/budget",
+   "label": "Budget",
+   "labels": [
+    "Resource",
+    "Budget"
+   ],
+   "props": {
+    "approval_limit": 1500,
+    "ceiling": 3200,
+    "contingency": 300,
+    "horizon": 1440,
+    "id": "impossible-deadline/budget",
+    "initial_ceiling": 2600,
+    "key": "budget",
+    "name": "Budget",
+    "sid": "impossible-deadline"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c001",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O1",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 240,
+    "description": "Promise Regional Trauma Center 75 x O1 by 10:00",
+    "end": -1,
+    "evidence": "critical customer, contractual window 10:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c001",
+    "key": "c001",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O1",
+    "order": "O1",
+    "qty": 75,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c002",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O2",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 300,
+    "description": "Promise Northside Clinic 30 x O2 by 11:00",
+    "end": -1,
+    "evidence": "high customer, contractual window 11:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c002",
+    "key": "c002",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O2",
+    "order": "O2",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "25:NEGOTIATING",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c003",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O1:L-PLS-1",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 60 units of lot L-PLS-1 for O1",
+    "end": -1,
+    "evidence": "priority allocation; lot L-PLS-1 left with 0; SHORT 15 units",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c003",
+    "key": "c003",
+    "kind": "RESERVE",
+    "lot": "L-PLS-1",
+    "name": "RESERVE O1",
+    "order": "O1",
+    "qty": 60,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "25:NEGOTIATING",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c004",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "arrive": -1,
+    "ckey": "PROCURE:O2:S-PLASMANET",
+    "conditions": "supplier capacity; lead time",
+    "cost": 1050,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Buy 30 units from PlasmaNet for O2 ($1,050), ready 09:30",
+    "end": -1,
+    "evidence": "forecast shortfall 45 = demand 105 - stock 60; cheapest supplier",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c004",
+    "key": "c004",
+    "kind": "PROCURE",
+    "lot": "",
+    "name": "PROCURE O2",
+    "order": "O2",
+    "qty": 30,
+    "ready_at": 210,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "69:REJECTED"
+    ],
+    "supplier": "S-PLASMANET",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c005",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "arrive": -1,
+    "ckey": "PROCURE:O1:S-PLASMANET",
+    "conditions": "supplier capacity; lead time",
+    "cost": 525,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Buy 15 units from PlasmaNet for O1 ($525), ready 09:30",
+    "end": -1,
+    "evidence": "forecast shortfall 45 = demand 105 - stock 60; cheapest supplier",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c005",
+    "key": "c005",
+    "kind": "PROCURE",
+    "lot": "",
+    "name": "PROCURE O1",
+    "order": "O1",
+    "qty": 15,
+    "ready_at": 210,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "69:REJECTED"
+    ],
+    "supplier": "S-PLASMANET",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c006",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 120,
+    "ckey": "TRANSPORT:O1",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 460,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer Alpha carries 75 x O1 via Ring Road, departs 06:00, arrives 08:00",
+    "end": 240,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c006",
+    "key": "c006",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O1",
+    "order": "O1",
+    "qty": 75,
+    "ready_at": -1,
+    "route": "R-O1-B",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": 0,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c007",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 60,
+    "ckey": "TRANSPORT:O2",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 380,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer Beta carries 30 x O2 via Northside Ave, departs 06:00, arrives 07:00",
+    "end": 120,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "impossible-deadline/run-1/c007",
+    "key": "c007",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O2",
+    "order": "O2",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "R-O2-A",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": 0,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "25:NEGOTIATING",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "T2",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c008",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:PROCURE:O2:S-PLASMANET",
+    "conditions": "total funded <= authorized budget",
+    "cost": 1050,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $1,050 for procure O2",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "PROCURE:O2:S-PLASMANET",
+    "id": "impossible-deadline/run-1/c008",
+    "key": "c008",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O2",
+    "order": "O2",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c009",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:PROCURE:O1:S-PLASMANET",
+    "conditions": "total funded <= authorized budget",
+    "cost": 525,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $525 for procure O1",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "PROCURE:O1:S-PLASMANET",
+    "id": "impossible-deadline/run-1/c009",
+    "key": "c009",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O1",
+    "order": "O1",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c010",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O1",
+    "conditions": "total funded <= authorized budget",
+    "cost": 460,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $460 for transport O1",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O1",
+    "id": "impossible-deadline/run-1/c010",
+    "key": "c010",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O1",
+    "order": "O1",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c011",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O2",
+    "conditions": "total funded <= authorized budget",
+    "cost": 380,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $380 for transport O2",
+    "end": -1,
+    "evidence": "within per-request approval limit $1,500",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O2",
+    "id": "impossible-deadline/run-1/c011",
+    "key": "c011",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O2",
+    "order": "O2",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "69:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/x001",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": 210,
+    "claimed": 0,
+    "constraint": "lead_time:S-PLASMANET",
+    "created_seq": 14,
+    "detail": "Transport of O1 departs at 0 but PlasmaNet stock is ready at 210",
+    "detected_seq": 14,
+    "id": "impossible-deadline/run-1/x001",
+    "kind": "DEPENDENCY_TIMING",
+    "name": "DEPENDENCY_TIMING",
+    "resolved_seq": -1,
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "status": "OPEN"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/x002",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": 210,
+    "claimed": 0,
+    "constraint": "lead_time:S-PLASMANET",
+    "created_seq": 14,
+    "detail": "Transport of O2 departs at 0 but PlasmaNet stock is ready at 210",
+    "detected_seq": 14,
+    "id": "impossible-deadline/run-1/x002",
+    "kind": "DEPENDENCY_TIMING",
+    "name": "DEPENDENCY_TIMING",
+    "resolved_seq": -1,
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "status": "OPEN"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-001",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 25,
+    "description": "Allow rescheduling O2 (proposed: Reefer Beta at 06:00)",
+    "hold": true,
+    "id": "impossible-deadline/run-1/offer-001",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O2",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-002",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 25,
+    "description": "Allow rescheduling O1 (proposed: Reefer Alpha at 06:00)",
+    "hold": true,
+    "id": "impossible-deadline/run-1/offer-002",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O1",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-003",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 25,
+    "description": "Allow revising O1's purchase (15 units from PlasmaNet)",
+    "hold": true,
+    "id": "impossible-deadline/run-1/offer-003",
+    "kind": "fixsup",
+    "name": "fixsup",
+    "option": "fixsup:O1:S-PLASMANET",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-004",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 25,
+    "description": "Allow revising O2's purchase (30 units from PlasmaNet)",
+    "hold": true,
+    "id": "impossible-deadline/run-1/offer-004",
+    "kind": "fixsup",
+    "name": "fixsup",
+    "option": "fixsup:O2:S-PLASMANET",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-005",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "created_seq": 25,
+    "description": "Renegotiate O2 window +60 min (latest 12:00)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-005",
+    "kind": "ext",
+    "name": "ext",
+    "option": "ext:O2",
+    "rationale": "",
+    "reason": "customer authorized +60 min",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-006",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "created_seq": 25,
+    "description": "Allow re-allocating O1's reservation (60 units of L-PLS-1)",
+    "hold": true,
+    "id": "impossible-deadline/run-1/offer-006",
+    "kind": "fixres",
+    "name": "fixres",
+    "option": "fixres:O1:L-PLS-1",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-007",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "created_seq": 25,
+    "description": "Allocate O2 from lot L-PLS-1 at Central Blood Bank",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-007",
+    "kind": "lot",
+    "name": "lot",
+    "option": "lot:O2:L-PLS-1",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-008",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 40,
+    "description": "Ship O1 on Reefer Beta via Ring Road (120 min, $360)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-008",
+    "kind": "tr",
+    "name": "tr",
+    "option": "tr:O1:T2:R-O1-B",
+    "rationale": "",
+    "reason": "Reefer Beta holds 40 units; O1 needs at least 75",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "REJECTED"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-009",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 40,
+    "description": "Ship O1 on Reefer Beta via Trauma Corridor (90 min, $450)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-009",
+    "kind": "tr",
+    "name": "tr",
+    "option": "tr:O1:T2:R-O1-A",
+    "rationale": "",
+    "reason": "Reefer Beta holds 40 units; O1 needs at least 75",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "REJECTED"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-010",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 40,
+    "description": "Buy units for O1 from HemaSource Express ($95/u, ready 08:00)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-010",
+    "kind": "sup",
+    "name": "sup",
+    "option": "sup:O1:S-HEMA",
+    "rationale": "",
+    "reason": "supplier carries the product and has capacity",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-011",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 40,
+    "description": "Buy units for O2 from HemaSource Express ($95/u, ready 08:00)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-011",
+    "kind": "sup",
+    "name": "sup",
+    "option": "sup:O2:S-HEMA",
+    "rationale": "",
+    "reason": "supplier carries the product and has capacity",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-012",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 52,
+    "description": "Ship O2 on Reefer Alpha via Northside Ave (60 min, $480)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-012",
+    "kind": "tr",
+    "name": "tr",
+    "option": "tr:O2:T1:R-O2-A",
+    "rationale": "",
+    "reason": "capacity, cold-chain, base and window screens passed",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-013",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 52,
+    "description": "Ship O1 on Reefer Alpha via Trauma Corridor (90 min, $550)",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-013",
+    "kind": "tr",
+    "name": "tr",
+    "option": "tr:O1:T1:R-O1-A",
+    "rationale": "",
+    "reason": "capacity, cold-chain, base and window screens passed",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-014",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "created_seq": 62,
+    "description": "Release $300 contingency reserve",
+    "hold": false,
+    "id": "impossible-deadline/run-1/offer-014",
+    "kind": "cont",
+    "name": "cont",
+    "option": "cont",
+    "rationale": "",
+    "reason": "$300 reserve is pre-authorized",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "source": "policy",
+    "status": "INSUFFICIENT"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/decision",
+   "label": "Decision",
+   "labels": [
+    "Decision"
+   ],
+   "props": {
+    "created_seq": 69,
+    "explanation": "{\"outcome\": \"INFEASIBLE\", \"run\": \"impossible-deadline/run-1\", \"initial_conflicts\": [{\"kind\": \"DEPENDENCY_TIMING\", \"detail\": \"Transport of O1 departs at 0 but PlasmaNet stock is ready at 210\", \"resource\": \"PlasmaNet\", \"constraint\": \"PlasmaNet goods ready no earlier than 09:30\", \"status\": \"OPEN\"}, {\"kind\": \"DEPENDENCY_TIMING\", \"detail\": \"Transport of O2 departs at 0 but PlasmaNet stock is ready at 210\", \"resource\": \"PlasmaNet\", \"constraint\": \"PlasmaNet goods ready no earlier than 09:30\", \"status\": \"OPEN\"}], \"graph_evidence\": {\"cypher\": {\"conflict_evidence\": \"MATCH (x:Conflict {run: $run}) OPTIONAL MATCH (x)-[:CONFLICT_INVOLVES]->(c:Commitment)<-[:PROPOSAL_INCLUDES]-(:Proposal)<-[:AGENT_MADE_PROPOSAL]-(a:Agent) OPTIONAL MATCH (x)-[:CONFLICT_ON_RESOURCE]->(r) OPTIONAL MATCH (x)-[:VIOLATES]->(k:Constraint) RETURN x.id AS conflict, x.kind AS kind, x.detail AS detail, x.claimed AS claimed, x.available AS available, x.status AS status, coalesce(r.name, r.key) AS resource, k.description AS constraint, collect(DISTINCT {commitment: c.key, agent: a.code, description: c.description}) AS involved ORDER BY conflict\", \"dependents\": \"MATCH (x:Conflict {run: $run})-[:CONFLICT_INVOLVES]->(c:Commitment) MATCH p = (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) RETURN DISTINCT d.key AS dependent, d.kind AS kind, d.agent AS agent, c.key AS depends_on, length(p) AS hops ORDER BY hops, dependent LIMIT 60\", \"utilization\": \"MATCH (r:Resource {sid: $sid}) OPTIONAL MATCH (c:Commitment {run: $run, status: 'ACCEPTED'})-[a:COMMITMENT_ALLOCATES_RESOURCE]->(r) WITH r, labels(r) AS labels, sum(coalesce(a.qty, 0)) AS qty, sum(coalesce(a.amount, 0)) AS amount, collect(CASE WHEN a IS NULL THEN null ELSE [a.start, a.end, c.kind, c.order] END) AS slots RETURN r.key AS key, coalesce(r.name, r.key) AS name, labels, qty, amount, slots, r.qty AS stock, r.capacity AS capacity, r.max_qty AS max_qty, r.ceiling AS ceiling, r.contingency AS contingency, r.active AS active ORDER BY key\"}, \"conflicts\": [{\"conflict\": \"impossible-deadline/run-1/x001\", \"kind\": \"DEPENDENCY_TIMING\", \"detail\": \"Transport of O1 departs at 0 but PlasmaNet stock is ready at 210\", \"claimed\": 0, \"available\": 210, \"status\": \"OPEN\", \"resource\": \"PlasmaNet\", \"constraint\": \"PlasmaNet goods ready no earlier than 09:30\", \"involved\": [{\"agent\": \"NOVA\", \"commitment\": \"c005\", \"description\": \"Buy 15 units from PlasmaNet for O1 ($525), ready 09:30\"}, {\"agent\": \"ATLAS\", \"commitment\": \"c006\", \"description\": \"Reefer Alpha carries 75 x O1 via Ring Road, departs 06:00, arrives 08:00\"}]}, {\"conflict\": \"impossible-deadline/run-1/x002\", \"kind\": \"DEPENDENCY_TIMING\", \"detail\": \"Transport of O2 departs at 0 but PlasmaNet stock is ready at 210\", \"claimed\": 0, \"available\": 210, \"status\": \"OPEN\", \"resource\": \"PlasmaNet\", \"constraint\": \"PlasmaNet goods ready no earlier than 09:30\", \"involved\": [{\"agent\": \"NOVA\", \"commitment\": \"c004\", \"description\": \"Buy 30 units from PlasmaNet for O2 ($1,050), ready 09:30\"}, {\"agent\": \"ATLAS\", \"commitment\": \"c007\", \"description\": \"Reefer Beta carries 30 x O2 via Northside Ave, departs 06:00, arrives 07:00\"}]}], \"dependents\": [{\"dependent\": \"c001\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c006\", \"hops\": 1}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c007\", \"hops\": 1}, {\"dependent\": \"c006\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c005\", \"hops\": 1}, {\"dependent\": \"c007\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c004\", \"hops\": 1}, {\"dependent\": \"c001\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c005\", \"hops\": 2}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c004\", \"hops\": 2}]}, \"oversubscribed\": [], \"dependent_commitments\": [{\"dependent\": \"c001\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c006\", \"hops\": 1}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c007\", \"hops\": 1}, {\"dependent\": \"c006\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c005\", \"hops\": 1}, {\"dependent\": \"c007\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c004\", \"hops\": 1}, {\"dependent\": \"c001\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c005\", \"hops\": 2}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c004\", \"hops\": 2}], \"alternatives\": [{\"id\": \"impossible-deadline/run-1/offer-001\", \"agent\": \"ATLAS\", \"round\": 1, \"option\": \"fix:O2\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O2 (proposed: Reefer Beta at 06:00)\", \"status\": \"INSUFFICIENT\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-002\", \"agent\": \"ATLAS\", \"round\": 1, \"option\": \"fix:O1\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O1 (proposed: Reefer Alpha at 06:00)\", \"status\": \"INSUFFICIENT\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-003\", \"agent\": \"NOVA\", \"round\": 1, \"option\": \"fixsup:O1:S-PLASMANET\", \"kind\": \"fixsup\", \"description\": \"Allow revising O1's purchase (15 units from PlasmaNet)\", \"status\": \"INSUFFICIENT\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-004\", \"agent\": \"NOVA\", \"round\": 1, \"option\": \"fixsup:O2:S-PLASMANET\", \"kind\": \"fixsup\", \"description\": \"Allow revising O2's purchase (30 units from PlasmaNet)\", \"status\": \"INSUFFICIENT\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-005\", \"agent\": \"PULSE\", \"round\": 1, \"option\": \"ext:O2\", \"kind\": \"ext\", \"description\": \"Renegotiate O2 window +60 min (latest 12:00)\", \"status\": \"INSUFFICIENT\", \"reason\": \"customer authorized +60 min\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-006\", \"agent\": \"VAULT\", \"round\": 1, \"option\": \"fixres:O1:L-PLS-1\", \"kind\": \"fixres\", \"description\": \"Allow re-allocating O1's reservation (60 units of L-PLS-1)\", \"status\": \"INSUFFICIENT\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-007\", \"agent\": \"VAULT\", \"round\": 1, \"option\": \"lot:O2:L-PLS-1\", \"kind\": \"lot\", \"description\": \"Allocate O2 from lot L-PLS-1 at Central Blood Bank\", \"status\": \"INSUFFICIENT\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-008\", \"agent\": \"ATLAS\", \"round\": 2, \"option\": \"tr:O1:T2:R-O1-B\", \"kind\": \"tr\", \"description\": \"Ship O1 on Reefer Beta via Ring Road (120 min, $360)\", \"status\": \"REJECTED\", \"reason\": \"Reefer Beta holds 40 units; O1 needs at least 75\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-009\", \"agent\": \"ATLAS\", \"round\": 2, \"option\": \"tr:O1:T2:R-O1-A\", \"kind\": \"tr\", \"description\": \"Ship O1 on Reefer Beta via Trauma Corridor (90 min, $450)\", \"status\": \"REJECTED\", \"reason\": \"Reefer Beta holds 40 units; O1 needs at least 75\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-010\", \"agent\": \"NOVA\", \"round\": 2, \"option\": \"sup:O1:S-HEMA\", \"kind\": \"sup\", \"description\": \"Buy units for O1 from HemaSource Express ($95/u, ready 08:00)\", \"status\": \"INSUFFICIENT\", \"reason\": \"supplier carries the product and has capacity\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-011\", \"agent\": \"NOVA\", \"round\": 2, \"option\": \"sup:O2:S-HEMA\", \"kind\": \"sup\", \"description\": \"Buy units for O2 from HemaSource Express ($95/u, ready 08:00)\", \"status\": \"INSUFFICIENT\", \"reason\": \"supplier carries the product and has capacity\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-012\", \"agent\": \"ATLAS\", \"round\": 3, \"option\": \"tr:O2:T1:R-O2-A\", \"kind\": \"tr\", \"description\": \"Ship O2 on Reefer Alpha via Northside Ave (60 min, $480)\", \"status\": \"INSUFFICIENT\", \"reason\": \"capacity, cold-chain, base and window screens passed\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-013\", \"agent\": \"ATLAS\", \"round\": 3, \"option\": \"tr:O1:T1:R-O1-A\", \"kind\": \"tr\", \"description\": \"Ship O1 on Reefer Alpha via Trauma Corridor (90 min, $550)\", \"status\": \"INSUFFICIENT\", \"reason\": \"capacity, cold-chain, base and window screens passed\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"impossible-deadline/run-1/offer-014\", \"agent\": \"LEDGER\", \"round\": 4, \"option\": \"cont\", \"kind\": \"cont\", \"description\": \"Release $300 contingency reserve\", \"status\": \"INSUFFICIENT\", \"reason\": \"$300 reserve is pre-authorized\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}], \"concessions\": {}, \"headline\": \"Proven infeasible: Budget ceiling $2,600 (+$300 contingency); Policy: critical order O1 must be delivered in full (75 units); Regional Trauma Center (O1) must receive goods by 10:00; Lot L-PLS-1 holds 60 units; PlasmaNet goods ready no earlier than 09:30\", \"blocking\": [\"budget\", \"critical:O1\", \"deadline:O1\", \"inventory:L-PLS-1\", \"lead_time:S-PLASMANET\"], \"descriptions\": {\"budget\": \"Budget ceiling $2,600 (+$300 contingency)\", \"critical:O1\": \"Policy: critical order O1 must be delivered in full (75 units)\", \"deadline:O1\": \"Regional Trauma Center (O1) must receive goods by 10:00\", \"inventory:L-PLS-1\": \"Lot L-PLS-1 holds 60 units\", \"lead_time:S-PLASMANET\": \"PlasmaNet goods ready no earlier than 09:30\"}, \"irreducible_note\": \"Irreducible with respect to the modeled constraint groups (deletion filter); not claimed to be of minimum cardinality.\", \"repairs\": [{\"group\": \"budget\", \"feasible\": true, \"summary\": \"Feasible with a budget of at least $3,315 (authorized $2,900; +$415)\", \"required\": 3315, \"current\": 2900}, {\"group\": \"critical:O1\", \"feasible\": true, \"summary\": \"Feasible if 'Policy: critical order O1 must be delivered in full (75 units)' were relaxed\", \"required\": null, \"current\": null}, {\"group\": \"deadline:O1\", \"feasible\": true, \"summary\": \"Feasible if Regional Trauma Center accepts arrival at 11:00 (currently 10:00)\", \"required\": 300, \"current\": 240}, {\"group\": \"inventory:L-PLS-1\", \"feasible\": true, \"summary\": \"Feasible with more stock in L-PLS-1: the relaxed optimum uses 90 (has 60)\", \"required\": 90, \"current\": 60}, {\"group\": \"lead_time:S-PLASMANET\", \"feasible\": true, \"summary\": \"Feasible if 'PlasmaNet goods ready no earlier than 09:30' were relaxed\", \"required\": null, \"current\": null}], \"cost\": null, \"without_graph\": {\"naive_merge_violations\": 2, \"baseline\": {\"feasible\": false, \"rounds\": 6, \"invalid_agreements_blocked\": 6, \"initial_violations\": 2, \"costs\": null, \"log\": [\"round 1: agreement blocked (2 violations)\", \"ATLAS delays O1 until stock is ready (ok)\", \"round 2: agreement blocked (2 violations)\", \"ATLAS delays O2 until stock is ready (ok)\", \"round 3: agreement blocked (1 violations)\", \"round 4: agreement blocked (1 violations)\", \"round 5: agreement blocked (1 violations)\", \"round 6: agreement blocked (1 violations)\"], \"wall_ms\": 0.31}}}",
+    "id": "impossible-deadline/run-1/decision",
+    "name": "Decision",
+    "objective": -1,
+    "outcome": "INFEASIBLE",
+    "payload": "{\"outcome\": \"INFEASIBLE\", \"blocking\": [\"budget\", \"critical:O1\", \"deadline:O1\", \"inventory:L-PLS-1\", \"lead_time:S-PLASMANET\"], \"descriptions\": {\"budget\": \"Budget ceiling $2,600 (+$300 contingency)\", \"critical:O1\": \"Policy: critical order O1 must be delivered in full (75 units)\", \"deadline:O1\": \"Regional Trauma Center (O1) must receive goods by 10:00\", \"inventory:L-PLS-1\": \"Lot L-PLS-1 holds 60 units\", \"lead_time:S-PLASMANET\": \"PlasmaNet goods ready no earlier than 09:30\"}, \"irreducible\": true, \"repairs\": [{\"group\": \"budget\", \"feasible\": true, \"summary\": \"Feasible with a budget of at least $3,315 (authorized $2,900; +$415)\", \"required\": 3315, \"current\": 2900}, {\"group\": \"critical:O1\", \"feasible\": true, \"summary\": \"Feasible if 'Policy: critical order O1 must be delivered in full (75 units)' were relaxed\", \"required\": null, \"current\": null}, {\"group\": \"deadline:O1\", \"feasible\": true, \"summary\": \"Feasible if Regional Trauma Center accepts arrival at 11:00 (currently 10:00)\", \"required\": 300, \"current\": 240}, {\"group\": \"inventory:L-PLS-1\", \"feasible\": true, \"summary\": \"Feasible with more stock in L-PLS-1: the relaxed optimum uses 90 (has 60)\", \"required\": 90, \"current\": 60}, {\"group\": \"lead_time:S-PLASMANET\", \"feasible\": true, \"summary\": \"Feasible if 'PlasmaNet goods ready no earlier than 09:30' were relaxed\", \"required\": null, \"current\": null}], \"analysis_solves\": 20, \"rounds\": 4, \"scenario_version\": 1}",
+    "run": "impossible-deadline/run-1",
+    "sid": "impossible-deadline",
+    "spend": -1
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "impossible-deadline/ATLAS|MANAGES|impossible-deadline/T2|0",
+   "source": "impossible-deadline/ATLAS",
+   "type": "MANAGES",
+   "target": "impossible-deadline/T2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|MANAGES|impossible-deadline/T1|1",
+   "source": "impossible-deadline/ATLAS",
+   "type": "MANAGES",
+   "target": "impossible-deadline/T1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-013|2",
+   "source": "impossible-deadline/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-013",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-012|3",
+   "source": "impossible-deadline/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-012",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-009|4",
+   "source": "impossible-deadline/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-009",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-008|5",
+   "source": "impossible-deadline/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-008",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-002|6",
+   "source": "impossible-deadline/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-002",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/ATLAS|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-001|7",
+   "source": "impossible-deadline/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-001",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/NOVA|MANAGES|impossible-deadline/S-PLASMANET|8",
+   "source": "impossible-deadline/NOVA",
+   "type": "MANAGES",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/NOVA|MANAGES|impossible-deadline/S-HEMA|9",
+   "source": "impossible-deadline/NOVA",
+   "type": "MANAGES",
+   "target": "impossible-deadline/S-HEMA",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/NOVA|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-011|10",
+   "source": "impossible-deadline/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-011",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/NOVA|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-010|11",
+   "source": "impossible-deadline/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-010",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/NOVA|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-004|12",
+   "source": "impossible-deadline/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-004",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/NOVA|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-003|13",
+   "source": "impossible-deadline/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-003",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/VAULT|MANAGES|impossible-deadline/L-PLS-1|14",
+   "source": "impossible-deadline/VAULT",
+   "type": "MANAGES",
+   "target": "impossible-deadline/L-PLS-1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/VAULT|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-007|15",
+   "source": "impossible-deadline/VAULT",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-007",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/VAULT|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-006|16",
+   "source": "impossible-deadline/VAULT",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/LEDGER|MANAGES|impossible-deadline/budget|17",
+   "source": "impossible-deadline/LEDGER",
+   "type": "MANAGES",
+   "target": "impossible-deadline/budget",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/LEDGER|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-014|18",
+   "source": "impossible-deadline/LEDGER",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-014",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/PULSE|MANAGES|impossible-deadline/DW-O2|19",
+   "source": "impossible-deadline/PULSE",
+   "type": "MANAGES",
+   "target": "impossible-deadline/DW-O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/PULSE|MANAGES|impossible-deadline/DW-O1|20",
+   "source": "impossible-deadline/PULSE",
+   "type": "MANAGES",
+   "target": "impossible-deadline/DW-O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/PULSE|AGENT_MADE_OFFER|impossible-deadline/run-1/offer-005|21",
+   "source": "impossible-deadline/PULSE",
+   "type": "AGENT_MADE_OFFER",
+   "target": "impossible-deadline/run-1/offer-005",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/L-PLS-1|RESOURCE_LOCATED_AT|impossible-deadline/W1|22",
+   "source": "impossible-deadline/L-PLS-1",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/S-HEMA|DELIVERS_TO|impossible-deadline/W1|23",
+   "source": "impossible-deadline/S-HEMA",
+   "type": "DELIVERS_TO",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/S-PLASMANET|DELIVERS_TO|impossible-deadline/W1|24",
+   "source": "impossible-deadline/S-PLASMANET",
+   "type": "DELIVERS_TO",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/T1|RESOURCE_LOCATED_AT|impossible-deadline/W1|25",
+   "source": "impossible-deadline/T1",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/T2|RESOURCE_LOCATED_AT|impossible-deadline/W1|26",
+   "source": "impossible-deadline/T2",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/O1|HAS_WINDOW|impossible-deadline/DW-O1|27",
+   "source": "impossible-deadline/O1",
+   "type": "HAS_WINDOW",
+   "target": "impossible-deadline/DW-O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/O2|HAS_WINDOW|impossible-deadline/DW-O2|28",
+   "source": "impossible-deadline/O2",
+   "type": "HAS_WINDOW",
+   "target": "impossible-deadline/DW-O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/R-O1-A|ROUTE_FROM|impossible-deadline/W1|29",
+   "source": "impossible-deadline/R-O1-A",
+   "type": "ROUTE_FROM",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/R-O1-A|ROUTE_SERVES|impossible-deadline/O1|30",
+   "source": "impossible-deadline/R-O1-A",
+   "type": "ROUTE_SERVES",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/R-O1-B|ROUTE_FROM|impossible-deadline/W1|31",
+   "source": "impossible-deadline/R-O1-B",
+   "type": "ROUTE_FROM",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/R-O1-B|ROUTE_SERVES|impossible-deadline/O1|32",
+   "source": "impossible-deadline/R-O1-B",
+   "type": "ROUTE_SERVES",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/R-O2-A|ROUTE_FROM|impossible-deadline/W1|33",
+   "source": "impossible-deadline/R-O2-A",
+   "type": "ROUTE_FROM",
+   "target": "impossible-deadline/W1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/R-O2-A|ROUTE_SERVES|impossible-deadline/O2|34",
+   "source": "impossible-deadline/R-O2-A",
+   "type": "ROUTE_SERVES",
+   "target": "impossible-deadline/O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c001|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/DW-O1|35",
+   "source": "impossible-deadline/run-1/c001",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/DW-O1",
+   "props": {
+    "amount": 0,
+    "end": 240,
+    "qty": 75,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c001|FOR_ORDER|impossible-deadline/O1|36",
+   "source": "impossible-deadline/run-1/c001",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c001|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c006|37",
+   "source": "impossible-deadline/run-1/c001",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c006",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c002|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/DW-O2|38",
+   "source": "impossible-deadline/run-1/c002",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/DW-O2",
+   "props": {
+    "amount": 0,
+    "end": 300,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c002|FOR_ORDER|impossible-deadline/O2|39",
+   "source": "impossible-deadline/run-1/c002",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c002|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c007|40",
+   "source": "impossible-deadline/run-1/c002",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c007",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c003|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/L-PLS-1|41",
+   "source": "impossible-deadline/run-1/c003",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/L-PLS-1",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 60,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c003|FOR_ORDER|impossible-deadline/O1|42",
+   "source": "impossible-deadline/run-1/c003",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c004|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/S-PLASMANET|43",
+   "source": "impossible-deadline/run-1/c004",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c004|FOR_ORDER|impossible-deadline/O2|44",
+   "source": "impossible-deadline/run-1/c004",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c004|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c008|45",
+   "source": "impossible-deadline/run-1/c004",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c008",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c005|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/S-PLASMANET|46",
+   "source": "impossible-deadline/run-1/c005",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 15,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c005|FOR_ORDER|impossible-deadline/O1|47",
+   "source": "impossible-deadline/run-1/c005",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c005|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c009|48",
+   "source": "impossible-deadline/run-1/c005",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c009",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/T1|49",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/T1",
+   "props": {
+    "amount": 0,
+    "end": 240,
+    "qty": 75,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|FOR_ORDER|impossible-deadline/O1|50",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c010|51",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c010",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c005|52",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c005",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c003|53",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c003",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|USES_ROUTE|impossible-deadline/R-O1-B|54",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "USES_ROUTE",
+   "target": "impossible-deadline/R-O1-B",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c006|COMMITMENT_CONFLICTS_WITH|impossible-deadline/run-1/c005|55",
+   "source": "impossible-deadline/run-1/c006",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "impossible-deadline/run-1/c005",
+   "props": {
+    "conflict": "impossible-deadline/run-1/x001",
+    "kind": "DEPENDENCY_TIMING"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c007|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/T2|56",
+   "source": "impossible-deadline/run-1/c007",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/T2",
+   "props": {
+    "amount": 0,
+    "end": 120,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c007|FOR_ORDER|impossible-deadline/O2|57",
+   "source": "impossible-deadline/run-1/c007",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c007|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c011|58",
+   "source": "impossible-deadline/run-1/c007",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c011",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c007|COMMITMENT_DEPENDS_ON|impossible-deadline/run-1/c004|59",
+   "source": "impossible-deadline/run-1/c007",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "impossible-deadline/run-1/c004",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c007|USES_ROUTE|impossible-deadline/R-O2-A|60",
+   "source": "impossible-deadline/run-1/c007",
+   "type": "USES_ROUTE",
+   "target": "impossible-deadline/R-O2-A",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c007|COMMITMENT_CONFLICTS_WITH|impossible-deadline/run-1/c004|61",
+   "source": "impossible-deadline/run-1/c007",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "impossible-deadline/run-1/c004",
+   "props": {
+    "conflict": "impossible-deadline/run-1/x002",
+    "kind": "DEPENDENCY_TIMING"
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c008|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/budget|62",
+   "source": "impossible-deadline/run-1/c008",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/budget",
+   "props": {
+    "amount": 1050,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c008|FOR_ORDER|impossible-deadline/O2|63",
+   "source": "impossible-deadline/run-1/c008",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c009|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/budget|64",
+   "source": "impossible-deadline/run-1/c009",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/budget",
+   "props": {
+    "amount": 525,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c009|FOR_ORDER|impossible-deadline/O1|65",
+   "source": "impossible-deadline/run-1/c009",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c010|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/budget|66",
+   "source": "impossible-deadline/run-1/c010",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/budget",
+   "props": {
+    "amount": 460,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c010|FOR_ORDER|impossible-deadline/O1|67",
+   "source": "impossible-deadline/run-1/c010",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/c011|COMMITMENT_ALLOCATES_RESOURCE|impossible-deadline/budget|68",
+   "source": "impossible-deadline/run-1/c011",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "impossible-deadline/budget",
+   "props": {
+    "amount": 380,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "impossible-deadline/run-1/c011|FOR_ORDER|impossible-deadline/O2|69",
+   "source": "impossible-deadline/run-1/c011",
+   "type": "FOR_ORDER",
+   "target": "impossible-deadline/O2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/x001|CONFLICT_ON_RESOURCE|impossible-deadline/S-PLASMANET|70",
+   "source": "impossible-deadline/run-1/x001",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/x001|CONFLICT_INVOLVES|impossible-deadline/run-1/c005|71",
+   "source": "impossible-deadline/run-1/x001",
+   "type": "CONFLICT_INVOLVES",
+   "target": "impossible-deadline/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/x001|CONFLICT_INVOLVES|impossible-deadline/run-1/c006|72",
+   "source": "impossible-deadline/run-1/x001",
+   "type": "CONFLICT_INVOLVES",
+   "target": "impossible-deadline/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/x002|CONFLICT_ON_RESOURCE|impossible-deadline/S-PLASMANET|73",
+   "source": "impossible-deadline/run-1/x002",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/x002|CONFLICT_INVOLVES|impossible-deadline/run-1/c004|74",
+   "source": "impossible-deadline/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "impossible-deadline/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/x002|CONFLICT_INVOLVES|impossible-deadline/run-1/c007|75",
+   "source": "impossible-deadline/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "impossible-deadline/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-001|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c007|76",
+   "source": "impossible-deadline/run-1/offer-001",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-001|OFFER_USES_RESOURCE|impossible-deadline/T2|77",
+   "source": "impossible-deadline/run-1/offer-001",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/T2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-002|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c006|78",
+   "source": "impossible-deadline/run-1/offer-002",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-002|OFFER_USES_RESOURCE|impossible-deadline/T1|79",
+   "source": "impossible-deadline/run-1/offer-002",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/T1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-003|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c005|80",
+   "source": "impossible-deadline/run-1/offer-003",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-003|OFFER_USES_RESOURCE|impossible-deadline/S-PLASMANET|81",
+   "source": "impossible-deadline/run-1/offer-003",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-004|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c004|82",
+   "source": "impossible-deadline/run-1/offer-004",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-004|OFFER_USES_RESOURCE|impossible-deadline/S-PLASMANET|83",
+   "source": "impossible-deadline/run-1/offer-004",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/S-PLASMANET",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-005|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c002|84",
+   "source": "impossible-deadline/run-1/offer-005",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c002",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-006|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c003|85",
+   "source": "impossible-deadline/run-1/offer-006",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c003",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-006|OFFER_USES_RESOURCE|impossible-deadline/L-PLS-1|86",
+   "source": "impossible-deadline/run-1/offer-006",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/L-PLS-1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-007|OFFER_USES_RESOURCE|impossible-deadline/L-PLS-1|87",
+   "source": "impossible-deadline/run-1/offer-007",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/L-PLS-1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-008|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c006|88",
+   "source": "impossible-deadline/run-1/offer-008",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-008|OFFER_USES_RESOURCE|impossible-deadline/T2|89",
+   "source": "impossible-deadline/run-1/offer-008",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/T2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-009|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c006|90",
+   "source": "impossible-deadline/run-1/offer-009",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-009|OFFER_USES_RESOURCE|impossible-deadline/T2|91",
+   "source": "impossible-deadline/run-1/offer-009",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/T2",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-010|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c005|92",
+   "source": "impossible-deadline/run-1/offer-010",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-010|OFFER_USES_RESOURCE|impossible-deadline/S-HEMA|93",
+   "source": "impossible-deadline/run-1/offer-010",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/S-HEMA",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-011|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c004|94",
+   "source": "impossible-deadline/run-1/offer-011",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-011|OFFER_USES_RESOURCE|impossible-deadline/S-HEMA|95",
+   "source": "impossible-deadline/run-1/offer-011",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/S-HEMA",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-012|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c007|96",
+   "source": "impossible-deadline/run-1/offer-012",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-012|OFFER_USES_RESOURCE|impossible-deadline/T1|97",
+   "source": "impossible-deadline/run-1/offer-012",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/T1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-013|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c006|98",
+   "source": "impossible-deadline/run-1/offer-013",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-013|OFFER_USES_RESOURCE|impossible-deadline/T1|99",
+   "source": "impossible-deadline/run-1/offer-013",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/T1",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-014|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c011|100",
+   "source": "impossible-deadline/run-1/offer-014",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-014|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c010|101",
+   "source": "impossible-deadline/run-1/offer-014",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c010",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-014|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c009|102",
+   "source": "impossible-deadline/run-1/offer-014",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c009",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-014|OFFER_REVISES_COMMITMENT|impossible-deadline/run-1/c008|103",
+   "source": "impossible-deadline/run-1/offer-014",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "impossible-deadline/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/offer-014|OFFER_USES_RESOURCE|impossible-deadline/budget|104",
+   "source": "impossible-deadline/run-1/offer-014",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "impossible-deadline/budget",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-014|105",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-014",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-013|106",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-013",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-012|107",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-012",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-011|108",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-011",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-010|109",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-010",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-009|110",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-009",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-008|111",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-008",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-007|112",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-007",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-006|113",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-006",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-005|114",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-005",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-004|115",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-004",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-003|116",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-003",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-002|117",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-002",
+   "props": {}
+  },
+  {
+   "id": "impossible-deadline/run-1/decision|DECISION_REJECTS_OFFER|impossible-deadline/run-1/offer-001|118",
+   "source": "impossible-deadline/run-1/decision",
+   "type": "DECISION_REJECTS_OFFER",
+   "target": "impossible-deadline/run-1/offer-001",
+   "props": {}
+  }
+ ],
+ "run": "impossible-deadline/run-1",
+ "at_seq": null
+}

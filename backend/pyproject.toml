@@ -1,0 +1,29 @@
+[project]
+name = "impossible"
+version = "0.1.0"
+description = "IMPOSSIBLE - The Autonomous AI Negotiation Arena (backend)"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastapi>=0.165.0",
+    "langgraph>=1.2.24",
+    "ortools>=9.15.6755",
+    "pydantic>=2.14.4",
+    "relate-db>=1.3.0",
+    "sse-starlette>=3.7.1",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

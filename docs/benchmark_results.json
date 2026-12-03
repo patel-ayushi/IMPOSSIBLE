@@ -1,0 +1,532 @@
+{
+  "generated_at": "2026-11-29 22:42:09",
+  "repeats": 3,
+  "machine": "Darwin arm64 / Python 3.12.4",
+  "relate_version": "1.3.0",
+  "results": [
+    {
+      "scenario": "last-truck",
+      "label": "last-truck",
+      "impossible": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_conflicts_graph": 3,
+        "initial_violations": 3,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 11,
+        "counteroffers_rejected": 0,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1840,
+        "objective": 1840,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 137.2,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 11
+      },
+      "baseline": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_violations": 3,
+        "invalid_agreements_blocked": 2,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1840,
+        "objective": 1890,
+        "proven_infeasible": false,
+        "time_to_verified_decision_ms": 0.3,
+        "log": [
+          "round 1: agreement blocked (3 violations)",
+          "ATLAS delays O3 until stock is ready (ok)",
+          "NOVA moves pickup at PolarFoods (ok)",
+          "LEDGER releases contingency",
+          "round 2: agreement blocked (1 violations)",
+          "PULSE extends O3 window"
+        ]
+      },
+      "ablation_no_graph_scoping": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_conflicts_graph": 3,
+        "initial_violations": 3,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 11,
+        "counteroffers_rejected": 0,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1840,
+        "objective": 1840,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 127.6,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 11
+      },
+      "disruption": {
+        "chaos": "Reefer-01 breaks down",
+        "graph": {
+          "affected_commitments": 8,
+          "direct": 3,
+          "dependents": 5,
+          "orders": [
+            "O3",
+            "O2"
+          ],
+          "agents": [
+            "ATLAS",
+            "NOVA",
+            "PULSE"
+          ],
+          "ms": 1.74,
+          "returns_dependency_chain": true
+        },
+        "baseline_rescan": {
+          "commitments_examined": 16,
+          "violations_found": 3,
+          "ms": 0.06,
+          "returns_dependency_chain": false,
+          "orders": [
+            "O2",
+            "O3"
+          ]
+        }
+      },
+      "deterministic": true
+    },
+    {
+      "scenario": "vanishing-inventory",
+      "label": "vanishing-inventory",
+      "impossible": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_conflicts_graph": 2,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 11,
+        "counteroffers_rejected": 0,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1415,
+        "objective": 1415,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 118.7,
+        "agents_negotiating": [
+          "ATLAS",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 11
+      },
+      "baseline": {
+        "outcome": "NO_VALID_AGREEMENT",
+        "feasible": false,
+        "rounds": 6,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 6,
+        "unfulfilled_priority_orders": null,
+        "spend": null,
+        "objective": null,
+        "proven_infeasible": false,
+        "time_to_verified_decision_ms": 0.4,
+        "log": [
+          "ATLAS delays O3 until stock is ready (ok)",
+          "round 3: agreement blocked (2 violations)",
+          "PULSE extends O3 window",
+          "ATLAS reroutes O3 from W1 (ok)",
+          "round 4: agreement blocked (2 violations)",
+          "ATLAS reroutes O3 from W1 (ok)",
+          "ATLAS delays O3 until stock is ready (ok)",
+          "round 5: agreement blocked (1 violations)",
+          "ATLAS reroutes O3 from W1 (ok)",
+          "round 6: agreement blocked (2 violations)",
+          "ATLAS reroutes O3 from W1 (ok)",
+          "ATLAS delays O3 until stock is ready (ok)"
+        ]
+      },
+      "ablation_no_graph_scoping": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 3,
+        "initial_conflicts_graph": 2,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 19,
+        "counteroffers_rejected": 0,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1415,
+        "objective": 1415,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 142.4,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 19
+      },
+      "disruption": {
+        "chaos": "North DC cold-room failure (-45 insulin)",
+        "graph": {
+          "affected_commitments": 6,
+          "direct": 2,
+          "dependents": 4,
+          "orders": [
+            "O3",
+            "O1"
+          ],
+          "agents": [
+            "VAULT",
+            "PULSE",
+            "ATLAS"
+          ],
+          "ms": 1.44,
+          "returns_dependency_chain": true
+        },
+        "baseline_rescan": {
+          "commitments_examined": 18,
+          "violations_found": 1,
+          "ms": 0.06,
+          "returns_dependency_chain": false,
+          "orders": [
+            "O1",
+            "O3"
+          ]
+        }
+      },
+      "deterministic": true
+    },
+    {
+      "scenario": "impossible-deadline",
+      "label": "impossible-deadline",
+      "impossible": {
+        "outcome": "INFEASIBLE",
+        "feasible": false,
+        "rounds": 4,
+        "initial_conflicts_graph": 2,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 12,
+        "counteroffers_rejected": 2,
+        "unfulfilled_priority_orders": null,
+        "spend": null,
+        "objective": null,
+        "proven_infeasible": true,
+        "blocking": [
+          "budget",
+          "critical:O1",
+          "deadline:O1",
+          "inventory:L-PLS-1",
+          "lead_time:S-PLASMANET"
+        ],
+        "time_to_verified_decision_ms": 205.0,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 14
+      },
+      "baseline": {
+        "outcome": "NO_VALID_AGREEMENT",
+        "feasible": false,
+        "rounds": 6,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 6,
+        "unfulfilled_priority_orders": null,
+        "spend": null,
+        "objective": null,
+        "proven_infeasible": false,
+        "time_to_verified_decision_ms": 0.4,
+        "log": [
+          "round 1: agreement blocked (2 violations)",
+          "ATLAS delays O1 until stock is ready (ok)",
+          "round 2: agreement blocked (2 violations)",
+          "ATLAS delays O2 until stock is ready (ok)",
+          "round 3: agreement blocked (1 violations)",
+          "round 4: agreement blocked (1 violations)",
+          "round 5: agreement blocked (1 violations)",
+          "round 6: agreement blocked (1 violations)"
+        ]
+      },
+      "ablation_no_graph_scoping": {
+        "outcome": "INFEASIBLE",
+        "feasible": false,
+        "rounds": 3,
+        "initial_conflicts_graph": 2,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 12,
+        "counteroffers_rejected": 2,
+        "unfulfilled_priority_orders": null,
+        "spend": null,
+        "objective": null,
+        "proven_infeasible": true,
+        "blocking": [
+          "budget",
+          "critical:O1",
+          "deadline:O1",
+          "inventory:L-PLS-1",
+          "lead_time:S-PLASMANET"
+        ],
+        "time_to_verified_decision_ms": 166.7,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 14
+      },
+      "deterministic": true
+    },
+    {
+      "scenario": "impossible-deadline",
+      "label": "impossible-deadline + Board authorizes +$600 budget",
+      "impossible": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 4,
+        "initial_conflicts_graph": 2,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 12,
+        "counteroffers_rejected": 2,
+        "unfulfilled_priority_orders": 0,
+        "spend": 3315,
+        "objective": 3315,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 134.2,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 14
+      },
+      "baseline": {
+        "outcome": "NO_VALID_AGREEMENT",
+        "feasible": false,
+        "rounds": 6,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 6,
+        "unfulfilled_priority_orders": null,
+        "spend": null,
+        "objective": null,
+        "proven_infeasible": false,
+        "time_to_verified_decision_ms": 0.3,
+        "log": [
+          "round 1: agreement blocked (2 violations)",
+          "ATLAS delays O1 until stock is ready (ok)",
+          "round 2: agreement blocked (2 violations)",
+          "ATLAS delays O2 until stock is ready (ok)",
+          "round 3: agreement blocked (1 violations)",
+          "round 4: agreement blocked (1 violations)",
+          "round 5: agreement blocked (1 violations)",
+          "round 6: agreement blocked (1 violations)"
+        ]
+      },
+      "ablation_no_graph_scoping": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_conflicts_graph": 2,
+        "initial_violations": 2,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 10,
+        "counteroffers_rejected": 2,
+        "unfulfilled_priority_orders": 0,
+        "spend": 3315,
+        "objective": 3315,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 113.7,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 12
+      },
+      "deterministic": true
+    },
+    {
+      "scenario": "vanishing-inventory",
+      "label": "vanishing-inventory + North DC cold-room failure (-45 insulin)",
+      "impossible": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 4,
+        "initial_conflicts_graph": 7,
+        "initial_violations": 8,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 27,
+        "counteroffers_rejected": 1,
+        "unfulfilled_priority_orders": 0,
+        "spend": 2795,
+        "objective": 4895,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 325.1,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 28
+      },
+      "baseline": {
+        "outcome": "NO_VALID_AGREEMENT",
+        "feasible": false,
+        "rounds": 6,
+        "initial_violations": 8,
+        "invalid_agreements_blocked": 6,
+        "unfulfilled_priority_orders": null,
+        "spend": null,
+        "objective": null,
+        "proven_infeasible": false,
+        "time_to_verified_decision_ms": 0.6,
+        "log": [
+          "ATLAS reroutes O1 from W2 (ok)",
+          "ATLAS delays O1 until stock is ready (ok)",
+          "ATLAS reroutes O2 from W1 (ok)",
+          "ATLAS delays O2 until stock is ready (ok)",
+          "round 5: agreement blocked (4 violations)",
+          "ATLAS reroutes O1 from W2 (ok)",
+          "ATLAS reroutes O2 from W1 (ok)",
+          "round 6: agreement blocked (5 violations)",
+          "ATLAS reroutes O1 from W2 (ok)",
+          "ATLAS delays O1 until stock is ready (ok)",
+          "ATLAS reroutes O2 from W1 (ok)",
+          "ATLAS delays O2 until stock is ready (ok)"
+        ]
+      },
+      "ablation_no_graph_scoping": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 4,
+        "initial_conflicts_graph": 7,
+        "initial_violations": 8,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 27,
+        "counteroffers_rejected": 1,
+        "unfulfilled_priority_orders": 0,
+        "spend": 2795,
+        "objective": 4895,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 222.9,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 28
+      },
+      "deterministic": true
+    },
+    {
+      "scenario": "last-truck",
+      "label": "last-truck + Budget cut -$300",
+      "impossible": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_conflicts_graph": 3,
+        "initial_violations": 3,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 13,
+        "counteroffers_rejected": 0,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1790,
+        "objective": 1840,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 141.4,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 13
+      },
+      "baseline": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_violations": 3,
+        "invalid_agreements_blocked": 2,
+        "unfulfilled_priority_orders": 0,
+        "spend": 650,
+        "objective": 3350,
+        "proven_infeasible": false,
+        "time_to_verified_decision_ms": 0.3,
+        "log": [
+          "round 1: agreement blocked (3 violations)",
+          "ATLAS delays O3 until stock is ready (ok)",
+          "NOVA moves pickup at PolarFoods (ok)",
+          "LEDGER releases contingency",
+          "round 2: agreement blocked (2 violations)",
+          "PULSE extends O3 window",
+          "LEDGER refuses funding; O3 deferred"
+        ]
+      },
+      "ablation_no_graph_scoping": {
+        "outcome": "FEASIBLE",
+        "feasible": true,
+        "rounds": 2,
+        "initial_conflicts_graph": 3,
+        "initial_violations": 3,
+        "invalid_agreements_blocked": 1,
+        "counteroffers": 13,
+        "counteroffers_rejected": 0,
+        "unfulfilled_priority_orders": 0,
+        "spend": 1790,
+        "objective": 1840,
+        "proven_infeasible": false,
+        "blocking": null,
+        "time_to_verified_decision_ms": 133.6,
+        "agents_negotiating": [
+          "ATLAS",
+          "LEDGER",
+          "NOVA",
+          "PULSE",
+          "VAULT"
+        ],
+        "offers_total": 13
+      },
+      "deterministic": true
+    }
+  ]
+}

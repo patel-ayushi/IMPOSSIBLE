@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# node / build
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# relate stores are generated reproducibly (make demo / first API start)
+data/*.rl
+data/*.rl.*
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+
+# local Claude Code configuration (kept on disk, not published)
+.claude/
+CLAUDE.md

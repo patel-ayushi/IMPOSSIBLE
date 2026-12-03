@@ -1,0 +1,3462 @@
+{
+ "nodes": [
+  {
+   "id": "last-truck/ATLAS",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "ATLAS",
+    "color": "#22d3ee",
+    "id": "last-truck/ATLAS",
+    "key": "ATLAS",
+    "name": "Atlas",
+    "objective": "Minimize delivery lateness and transportation cost",
+    "role": "Logistics",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/NOVA",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "NOVA",
+    "color": "#a78bfa",
+    "id": "last-truck/NOVA",
+    "key": "NOVA",
+    "name": "Nova",
+    "objective": "Maintain material availability at acceptable cost",
+    "role": "Procurement",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/VAULT",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "VAULT",
+    "color": "#34d399",
+    "id": "last-truck/VAULT",
+    "key": "VAULT",
+    "name": "Vault",
+    "objective": "Fulfil high-priority orders without exceeding physical stock",
+    "role": "Warehouse",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/LEDGER",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "LEDGER",
+    "color": "#fbbf24",
+    "id": "last-truck/LEDGER",
+    "key": "LEDGER",
+    "name": "Ledger",
+    "objective": "Maximize feasible business value within budget",
+    "role": "Finance",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/PULSE",
+   "label": "Agent",
+   "labels": [
+    "Agent"
+   ],
+   "props": {
+    "code": "PULSE",
+    "color": "#f472b6",
+    "id": "last-truck/PULSE",
+    "key": "PULSE",
+    "name": "Pulse",
+    "objective": "Preserve the most valuable service commitments",
+    "role": "Delivery",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/W1",
+   "label": "Warehouse",
+   "labels": [
+    "Warehouse"
+   ],
+   "props": {
+    "id": "last-truck/W1",
+    "key": "W1",
+    "name": "Metro Cold Hub",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/L-VAX-1",
+   "label": "InventoryLot",
+   "labels": [
+    "Resource",
+    "InventoryLot"
+   ],
+   "props": {
+    "id": "last-truck/L-VAX-1",
+    "initial_qty": 50,
+    "key": "L-VAX-1",
+    "name": "Lot L-VAX-1",
+    "product": "VAX",
+    "qty": 50,
+    "sid": "last-truck",
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "last-truck/L-FRZ-1",
+   "label": "InventoryLot",
+   "labels": [
+    "Resource",
+    "InventoryLot"
+   ],
+   "props": {
+    "id": "last-truck/L-FRZ-1",
+    "initial_qty": 70,
+    "key": "L-FRZ-1",
+    "name": "Lot L-FRZ-1",
+    "product": "FRZ",
+    "qty": 70,
+    "sid": "last-truck",
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "last-truck/S-POLAR",
+   "label": "Supplier",
+   "labels": [
+    "Resource",
+    "Supplier"
+   ],
+   "props": {
+    "id": "last-truck/S-POLAR",
+    "key": "S-POLAR",
+    "lead": 180,
+    "max_qty": 100,
+    "name": "PolarFoods",
+    "pickup_minutes": 120,
+    "product": "FRZ",
+    "sid": "last-truck",
+    "unit_cost": 25,
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "last-truck/S-ARCTIC",
+   "label": "Supplier",
+   "labels": [
+    "Resource",
+    "Supplier"
+   ],
+   "props": {
+    "id": "last-truck/S-ARCTIC",
+    "key": "S-ARCTIC",
+    "lead": 150,
+    "max_qty": 40,
+    "name": "ArcticExpress",
+    "pickup_minutes": 0,
+    "product": "FRZ",
+    "sid": "last-truck",
+    "unit_cost": 60,
+    "warehouse": "W1"
+   }
+  },
+  {
+   "id": "last-truck/T1",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": false,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 80,
+    "home": "W1",
+    "id": "last-truck/T1",
+    "key": "T1",
+    "name": "Reefer-01",
+    "refrigerated": true,
+    "sid": "last-truck",
+    "trip_cost": 300
+   }
+  },
+  {
+   "id": "last-truck/T2",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 120,
+    "avail_to": 720,
+    "capacity": 45,
+    "home": "W1",
+    "id": "last-truck/T2",
+    "key": "T2",
+    "name": "Reefer-02",
+    "refrigerated": true,
+    "sid": "last-truck",
+    "trip_cost": 250
+   }
+  },
+  {
+   "id": "last-truck/T3",
+   "label": "Truck",
+   "labels": [
+    "Resource",
+    "Truck"
+   ],
+   "props": {
+    "active": true,
+    "avail_from": 0,
+    "avail_to": 720,
+    "capacity": 120,
+    "home": "W1",
+    "id": "last-truck/T3",
+    "key": "T3",
+    "name": "DryVan-07",
+    "refrigerated": false,
+    "sid": "last-truck",
+    "trip_cost": 150
+   }
+  },
+  {
+   "id": "last-truck/O1",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "St. Mary's Hospital",
+    "deferrable": false,
+    "due": 240,
+    "id": "last-truck/O1",
+    "initial_due": 240,
+    "key": "O1",
+    "max_ext": 0,
+    "min_qty": -1,
+    "name": "O1 St. Mary's Hospital",
+    "penalty_per_hour": 3000,
+    "priority": "critical",
+    "product": "VAX",
+    "qty": 40,
+    "sid": "last-truck",
+    "unit_value": 900
+   }
+  },
+  {
+   "id": "last-truck/O2",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "FreshMart Downtown",
+    "deferrable": false,
+    "due": 300,
+    "id": "last-truck/O2",
+    "initial_due": 300,
+    "key": "O2",
+    "max_ext": 120,
+    "min_qty": -1,
+    "name": "O2 FreshMart Downtown",
+    "penalty_per_hour": 500,
+    "priority": "high",
+    "product": "FRZ",
+    "qty": 60,
+    "sid": "last-truck",
+    "unit_value": 140
+   }
+  },
+  {
+   "id": "last-truck/O3",
+   "label": "CustomerOrder",
+   "labels": [
+    "CustomerOrder"
+   ],
+   "props": {
+    "customer": "Harbor Cafe Group",
+    "deferrable": true,
+    "due": 270,
+    "id": "last-truck/O3",
+    "initial_due": 270,
+    "key": "O3",
+    "max_ext": 180,
+    "min_qty": 15,
+    "name": "O3 Harbor Cafe Group",
+    "penalty_per_hour": 150,
+    "priority": "normal",
+    "product": "FRZ",
+    "qty": 30,
+    "sid": "last-truck",
+    "unit_value": 90
+   }
+  },
+  {
+   "id": "last-truck/DW-O1",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 240,
+    "id": "last-truck/DW-O1",
+    "key": "DW-O1",
+    "latest": 240,
+    "name": "Window O1",
+    "order": "O1",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/DW-O2",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 300,
+    "id": "last-truck/DW-O2",
+    "key": "DW-O2",
+    "latest": 420,
+    "name": "Window O2",
+    "order": "O2",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/DW-O3",
+   "label": "DeliveryWindow",
+   "labels": [
+    "Resource",
+    "DeliveryWindow"
+   ],
+   "props": {
+    "due": 270,
+    "id": "last-truck/DW-O3",
+    "key": "DW-O3",
+    "latest": 450,
+    "name": "Window O3",
+    "order": "O3",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/R-O1-A",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 80,
+    "id": "last-truck/R-O1-A",
+    "key": "R-O1-A",
+    "label": "I-90 Direct",
+    "minutes": 75,
+    "name": "I-90 Direct",
+    "order": "O1",
+    "origin": "W1",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/R-O1-B",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 40,
+    "id": "last-truck/R-O1-B",
+    "key": "R-O1-B",
+    "label": "Riverside",
+    "minutes": 95,
+    "name": "Riverside",
+    "order": "O1",
+    "origin": "W1",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/R-O2-A",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 60,
+    "id": "last-truck/R-O2-A",
+    "key": "R-O2-A",
+    "label": "Downtown Loop",
+    "minutes": 60,
+    "name": "Downtown Loop",
+    "order": "O2",
+    "origin": "W1",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/R-O3-A",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 90,
+    "id": "last-truck/R-O3-A",
+    "key": "R-O3-A",
+    "label": "Harbor Expressway",
+    "minutes": 50,
+    "name": "Harbor Expressway",
+    "order": "O3",
+    "origin": "W1",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/R-O3-B",
+   "label": "Route",
+   "labels": [
+    "Route"
+   ],
+   "props": {
+    "cost": 30,
+    "id": "last-truck/R-O3-B",
+    "key": "R-O3-B",
+    "label": "Coastal Road",
+    "minutes": 80,
+    "name": "Coastal Road",
+    "order": "O3",
+    "origin": "W1",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/budget",
+   "label": "Budget",
+   "labels": [
+    "Resource",
+    "Budget"
+   ],
+   "props": {
+    "approval_limit": 600,
+    "ceiling": 1700,
+    "contingency": 400,
+    "horizon": 1440,
+    "id": "last-truck/budget",
+    "initial_ceiling": 1700,
+    "key": "budget",
+    "name": "Budget",
+    "sid": "last-truck"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c001",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O1",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 240,
+    "description": "Promise St. Mary's Hospital 40 x O1 by 10:00",
+    "end": -1,
+    "evidence": "critical customer, contractual window 10:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c001",
+    "key": "c001",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O1",
+    "order": "O1",
+    "qty": 40,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c002",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O2",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 300,
+    "description": "Promise FreshMart Downtown 60 x O2 by 11:00",
+    "end": -1,
+    "evidence": "high customer, contractual window 11:00",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c002",
+    "key": "c002",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O2",
+    "order": "O2",
+    "qty": 60,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "26:NEGOTIATING",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c003",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "arrive": -1,
+    "ckey": "PROMISE:O3",
+    "conditions": "transport arrives before deliver_by; quantity fully sourced",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": 270,
+    "description": "Promise Harbor Cafe Group 30 x O3 by 10:30",
+    "end": -1,
+    "evidence": "normal customer, contractual window 10:30",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c003",
+    "key": "c003",
+    "kind": "PROMISE",
+    "lot": "",
+    "name": "PROMISE O3",
+    "order": "O3",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "26:NEGOTIATING",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c004",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O1:L-VAX-1",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 40 units of lot L-VAX-1 for O1",
+    "end": -1,
+    "evidence": "priority allocation; lot L-VAX-1 left with 10",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c004",
+    "key": "c004",
+    "kind": "RESERVE",
+    "lot": "L-VAX-1",
+    "name": "RESERVE O1",
+    "order": "O1",
+    "qty": 40,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c005",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O2:L-FRZ-1",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 60 units of lot L-FRZ-1 for O2",
+    "end": -1,
+    "evidence": "priority allocation; lot L-FRZ-1 left with 10",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c005",
+    "key": "c005",
+    "kind": "RESERVE",
+    "lot": "L-FRZ-1",
+    "name": "RESERVE O2",
+    "order": "O2",
+    "qty": 60,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "26:NEGOTIATING",
+     "57:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c006",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O3:L-FRZ-1",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reserve 10 units of lot L-FRZ-1 for O3",
+    "end": -1,
+    "evidence": "priority allocation; lot L-FRZ-1 left with 0; SHORT 20 units",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c006",
+    "key": "c006",
+    "kind": "RESERVE",
+    "lot": "L-FRZ-1",
+    "name": "RESERVE O3",
+    "order": "O3",
+    "qty": 10,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "26:NEGOTIATING",
+     "57:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c007",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "arrive": -1,
+    "ckey": "PICKUP:S-POLAR",
+    "conditions": "truck exclusive; arrive after goods are ready",
+    "cost": 300,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer-01 collects 20 units at PolarFoods 08:00-10:00",
+    "end": 240,
+    "evidence": "largest compatible truck for consolidated pickup (80 units)",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c007",
+    "key": "c007",
+    "kind": "PICKUP",
+    "lot": "",
+    "name": "PICKUP S-POLAR",
+    "order": "",
+    "qty": 20,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": 120,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "26:NEGOTIATING",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "S-POLAR",
+    "truck": "T1",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c008",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "arrive": -1,
+    "ckey": "PROCURE:O3:S-POLAR",
+    "conditions": "supplier capacity; lead time",
+    "cost": 500,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Buy 20 units from PolarFoods for O3 ($500), ready 10:00",
+    "end": -1,
+    "evidence": "forecast shortfall 20 = demand 90 - stock 70; cheapest supplier",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c008",
+    "key": "c008",
+    "kind": "PROCURE",
+    "lot": "",
+    "name": "PROCURE O3",
+    "order": "O3",
+    "qty": 20,
+    "ready_at": 240,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "26:NEGOTIATING",
+     "57:REJECTED"
+    ],
+    "supplier": "S-POLAR",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c009",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 215,
+    "ckey": "TRANSPORT:O1",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 290,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer-02 carries 40 x O1 via Riverside, departs 08:00, arrives 09:35",
+    "end": 310,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c009",
+    "key": "c009",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O1",
+    "order": "O1",
+    "qty": 40,
+    "ready_at": -1,
+    "route": "R-O1-B",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": 120,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T2",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c010",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 60,
+    "ckey": "TRANSPORT:O2",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 360,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer-01 carries 60 x O2 via Downtown Loop, departs 06:00, arrives 07:00",
+    "end": 120,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c010",
+    "key": "c010",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O2",
+    "order": "O2",
+    "qty": 60,
+    "ready_at": -1,
+    "route": "R-O2-A",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": 0,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "26:NEGOTIATING",
+     "57:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 200,
+    "ckey": "TRANSPORT:O3",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 330,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Reefer-01 carries 30 x O3 via Coastal Road, departs 08:00, arrives 09:20",
+    "end": 280,
+    "evidence": "least-late then cheapest compatible truck; assumes stock is on the dock",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c011",
+    "key": "c011",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O3",
+    "order": "O3",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "R-O3-B",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": 120,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "26:NEGOTIATING",
+     "57:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c012",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:PICKUP:S-POLAR",
+    "conditions": "total funded <= authorized budget",
+    "cost": 300,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $300 for pickup S-POLAR",
+    "end": -1,
+    "evidence": "within per-request approval limit $600",
+    "ext_authorized": false,
+    "funds": "PICKUP:S-POLAR",
+    "id": "last-truck/run-1/c012",
+    "key": "c012",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND",
+    "order": "",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c013",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:PROCURE:O3:S-POLAR",
+    "conditions": "total funded <= authorized budget",
+    "cost": 500,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $500 for procure O3",
+    "end": -1,
+    "evidence": "within per-request approval limit $600",
+    "ext_authorized": false,
+    "funds": "PROCURE:O3:S-POLAR",
+    "id": "last-truck/run-1/c013",
+    "key": "c013",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O3",
+    "order": "O3",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "57:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c014",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O1",
+    "conditions": "total funded <= authorized budget",
+    "cost": 290,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $290 for transport O1",
+    "end": -1,
+    "evidence": "within per-request approval limit $600",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O1",
+    "id": "last-truck/run-1/c014",
+    "key": "c014",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O1",
+    "order": "O1",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c015",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O2",
+    "conditions": "total funded <= authorized budget",
+    "cost": 360,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $360 for transport O2",
+    "end": -1,
+    "evidence": "within per-request approval limit $600",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O2",
+    "id": "last-truck/run-1/c015",
+    "key": "c015",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O2",
+    "order": "O2",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c016",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O3",
+    "conditions": "total funded <= authorized budget",
+    "cost": 330,
+    "created_seq": 11,
+    "deliver_by": -1,
+    "description": "Fund $330 for transport O3",
+    "end": -1,
+    "evidence": "within per-request approval limit $600",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O3",
+    "id": "last-truck/run-1/c016",
+    "key": "c016",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O3",
+    "order": "O3",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "REJECTED",
+    "status_log": [
+     "11:DRAFT",
+     "11:PROPOSED",
+     "14:CONFLICTED",
+     "57:REJECTED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/x001",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": -1,
+    "claimed": -1,
+    "constraint": "exclusivity:T1",
+    "created_seq": 14,
+    "detail": "Reefer-01 is claimed twice: NOVA PICKUP 120-240 overlaps ATLAS TRANSPORT 120-280 (minutes)",
+    "detected_seq": 14,
+    "id": "last-truck/run-1/x001",
+    "kind": "TRUCK_DOUBLE_BOOKED",
+    "name": "TRUCK_DOUBLE_BOOKED",
+    "resolution": "verified agreement committed",
+    "resolved_seq": 57,
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "status": "RESOLVED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/x002",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": 1700,
+    "claimed": 1780,
+    "constraint": "budget",
+    "created_seq": 14,
+    "detail": "Funded spend $1780 exceeds authorized budget $1700",
+    "detected_seq": 14,
+    "id": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED",
+    "name": "BUDGET_EXCEEDED",
+    "resolution": "verified agreement committed",
+    "resolved_seq": 57,
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "status": "RESOLVED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/x003",
+   "label": "Conflict",
+   "labels": [
+    "Conflict"
+   ],
+   "props": {
+    "available": 240,
+    "claimed": 120,
+    "constraint": "lead_time:S-POLAR",
+    "created_seq": 14,
+    "detail": "Transport of O3 departs at 120 but PolarFoods stock is ready at 240",
+    "detected_seq": 14,
+    "id": "last-truck/run-1/x003",
+    "kind": "DEPENDENCY_TIMING",
+    "name": "DEPENDENCY_TIMING",
+    "resolution": "verified agreement committed",
+    "resolved_seq": 57,
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "status": "RESOLVED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-001",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 26,
+    "description": "Allow rescheduling O3 (proposed: Reefer-01 at 08:00)",
+    "hold": true,
+    "id": "last-truck/run-1/offer-001",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O3",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-002",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 26,
+    "description": "Allow rescheduling O2 (proposed: Reefer-01 at 06:00)",
+    "hold": true,
+    "id": "last-truck/run-1/offer-002",
+    "kind": "fix",
+    "name": "fix",
+    "option": "fix:O2",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-003",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "created_seq": 26,
+    "description": "Release $400 contingency reserve",
+    "hold": false,
+    "id": "last-truck/run-1/offer-003",
+    "kind": "cont",
+    "name": "cont",
+    "option": "cont",
+    "rationale": "",
+    "reason": "$400 reserve is pre-authorized",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-004",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 26,
+    "description": "Allow re-planning the PolarFoods pickup (proposed: Reefer-01 08:00-10:00)",
+    "hold": true,
+    "id": "last-truck/run-1/offer-004",
+    "kind": "fixpick",
+    "name": "fixpick",
+    "option": "fixpick:S-POLAR",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-005",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 26,
+    "description": "Allow revising O3's purchase (20 units from PolarFoods)",
+    "hold": true,
+    "id": "last-truck/run-1/offer-005",
+    "kind": "fixsup",
+    "name": "fixsup",
+    "option": "fixsup:O3:S-POLAR",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-006",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "created_seq": 26,
+    "description": "Renegotiate O3 window +180 min (latest 13:30)",
+    "hold": false,
+    "id": "last-truck/run-1/offer-006",
+    "kind": "ext",
+    "name": "ext",
+    "option": "ext:O3",
+    "rationale": "",
+    "reason": "customer authorized +180 min",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-007",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "PULSE",
+    "created_seq": 26,
+    "description": "Renegotiate O2 window +120 min (latest 13:00)",
+    "hold": false,
+    "id": "last-truck/run-1/offer-007",
+    "kind": "ext",
+    "name": "ext",
+    "option": "ext:O2",
+    "rationale": "",
+    "reason": "customer authorized +120 min",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "UNUSED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-008",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "created_seq": 26,
+    "description": "Allow re-allocating O3's reservation (10 units of L-FRZ-1)",
+    "hold": true,
+    "id": "last-truck/run-1/offer-008",
+    "kind": "fixres",
+    "name": "fixres",
+    "option": "fixres:O3:L-FRZ-1",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-009",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "created_seq": 26,
+    "description": "Allow re-allocating O2's reservation (60 units of L-FRZ-1)",
+    "hold": true,
+    "id": "last-truck/run-1/offer-009",
+    "kind": "fixres",
+    "name": "fixres",
+    "option": "fixres:O2:L-FRZ-1",
+    "rationale": "",
+    "reason": "hold released",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-010",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "created_seq": 45,
+    "description": "Ship O3 on Reefer-01 via Harbor Expressway (50 min, $390)",
+    "hold": false,
+    "id": "last-truck/run-1/offer-010",
+    "kind": "tr",
+    "name": "tr",
+    "option": "tr:O3:T1:R-O3-A",
+    "rationale": "",
+    "reason": "capacity, cold-chain, base and window screens passed",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/offer-011",
+   "label": "CounterOffer",
+   "labels": [
+    "CounterOffer"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "created_seq": 45,
+    "description": "Buy units for O2 from PolarFoods ($25/u, ready 09:00)",
+    "hold": false,
+    "id": "last-truck/run-1/offer-011",
+    "kind": "sup",
+    "name": "sup",
+    "option": "sup:O2:S-POLAR",
+    "rationale": "",
+    "reason": "supplier carries the product and has capacity",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "source": "policy",
+    "status": "USED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c017",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 300,
+    "ckey": "TRANSPORT:O2",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 360,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Reefer-01 carries 60 x O2 via Downtown Loop, departs 10:00, arrives 11:00",
+    "end": 360,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c017",
+    "key": "c017",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O2",
+    "order": "O2",
+    "qty": 60,
+    "ready_at": -1,
+    "route": "R-O2-A",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": 240,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 2
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "ATLAS",
+    "arrive": 50,
+    "ckey": "TRANSPORT:O3",
+    "conditions": "truck exclusive for the round trip; stock ready before departure",
+    "cost": 390,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Reefer-01 carries 30 x O3 via Harbor Expressway, departs 06:00, arrives 06:50",
+    "end": 100,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c018",
+    "key": "c018",
+    "kind": "TRANSPORT",
+    "lot": "",
+    "name": "TRANSPORT O3",
+    "order": "O3",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "R-O3-A",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": 0,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "T1",
+    "version": 2
+   }
+  },
+  {
+   "id": "last-truck/run-1/c019",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O2:L-FRZ-1",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Reserve 40 units of lot L-FRZ-1 for O2",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c019",
+    "key": "c019",
+    "kind": "RESERVE",
+    "lot": "L-FRZ-1",
+    "name": "RESERVE O2",
+    "order": "O2",
+    "qty": 40,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 2
+   }
+  },
+  {
+   "id": "last-truck/run-1/c020",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "VAULT",
+    "arrive": -1,
+    "ckey": "RESERVE:O3:L-FRZ-1",
+    "conditions": "physical stock never negative",
+    "cost": 0,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Reserve 30 units of lot L-FRZ-1 for O3",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c020",
+    "key": "c020",
+    "kind": "RESERVE",
+    "lot": "L-FRZ-1",
+    "name": "RESERVE O3",
+    "order": "O3",
+    "qty": 30,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 2
+   }
+  },
+  {
+   "id": "last-truck/run-1/c021",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "NOVA",
+    "arrive": -1,
+    "ckey": "PROCURE:O2:S-POLAR",
+    "conditions": "supplier capacity; lead time",
+    "cost": 500,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Buy 20 units from PolarFoods for O2 ($500), ready 10:00",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "",
+    "id": "last-truck/run-1/c021",
+    "key": "c021",
+    "kind": "PROCURE",
+    "lot": "",
+    "name": "PROCURE O2",
+    "order": "O2",
+    "qty": 20,
+    "ready_at": 240,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "S-POLAR",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/c022",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:TRANSPORT:O3",
+    "conditions": "total funded <= authorized budget",
+    "cost": 390,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Fund $390 for transport O3",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "TRANSPORT:O3",
+    "id": "last-truck/run-1/c022",
+    "key": "c022",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O3",
+    "order": "O3",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 2
+   }
+  },
+  {
+   "id": "last-truck/run-1/c023",
+   "label": "Commitment",
+   "labels": [
+    "Commitment"
+   ],
+   "props": {
+    "agent": "LEDGER",
+    "arrive": -1,
+    "ckey": "FUND:PROCURE:O2:S-POLAR",
+    "conditions": "total funded <= authorized budget",
+    "cost": 500,
+    "created_seq": 57,
+    "deliver_by": -1,
+    "description": "Fund $500 for procure O2",
+    "end": -1,
+    "evidence": "",
+    "ext_authorized": false,
+    "funds": "PROCURE:O2:S-POLAR",
+    "id": "last-truck/run-1/c023",
+    "key": "c023",
+    "kind": "FUND",
+    "lot": "",
+    "name": "FUND O2",
+    "order": "O2",
+    "qty": 0,
+    "ready_at": -1,
+    "route": "",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "start": -1,
+    "status": "SUPERSEDED",
+    "status_log": [
+     "57:DRAFT",
+     "57:PROPOSED",
+     "57:ACCEPTED",
+     "137:SUPERSEDED"
+    ],
+    "supplier": "",
+    "truck": "",
+    "version": 1
+   }
+  },
+  {
+   "id": "last-truck/run-1/decision",
+   "label": "Decision",
+   "labels": [
+    "Decision"
+   ],
+   "props": {
+    "contingency": true,
+    "created_seq": 57,
+    "explanation": "{\"outcome\": \"FEASIBLE\", \"run\": \"last-truck/run-1\", \"initial_conflicts\": [{\"kind\": \"TRUCK_DOUBLE_BOOKED\", \"detail\": \"Reefer-01 is claimed twice: NOVA PICKUP 120-240 overlaps ATLAS TRANSPORT 120-280 (minutes)\", \"resource\": \"Reefer-01\", \"constraint\": \"Reefer-01 can perform one trip at a time\", \"status\": \"RESOLVED\"}, {\"kind\": \"BUDGET_EXCEEDED\", \"detail\": \"Funded spend $1780 exceeds authorized budget $1700\", \"resource\": \"Budget\", \"constraint\": \"Budget ceiling $1,700 (+$400 contingency)\", \"status\": \"RESOLVED\"}, {\"kind\": \"DEPENDENCY_TIMING\", \"detail\": \"Transport of O3 departs at 120 but PolarFoods stock is ready at 240\", \"resource\": \"PolarFoods\", \"constraint\": \"PolarFoods goods ready no earlier than 09:00\", \"status\": \"RESOLVED\"}], \"graph_evidence\": {\"cypher\": {\"conflict_evidence\": \"MATCH (x:Conflict {run: $run}) OPTIONAL MATCH (x)-[:CONFLICT_INVOLVES]->(c:Commitment)<-[:PROPOSAL_INCLUDES]-(:Proposal)<-[:AGENT_MADE_PROPOSAL]-(a:Agent) OPTIONAL MATCH (x)-[:CONFLICT_ON_RESOURCE]->(r) OPTIONAL MATCH (x)-[:VIOLATES]->(k:Constraint) RETURN x.id AS conflict, x.kind AS kind, x.detail AS detail, x.claimed AS claimed, x.available AS available, x.status AS status, coalesce(r.name, r.key) AS resource, k.description AS constraint, collect(DISTINCT {commitment: c.key, agent: a.code, description: c.description}) AS involved ORDER BY conflict\", \"dependents\": \"MATCH (x:Conflict {run: $run})-[:CONFLICT_INVOLVES]->(c:Commitment) MATCH p = (d:Commitment {run: $run})-[:COMMITMENT_DEPENDS_ON*1..4]->(c) RETURN DISTINCT d.key AS dependent, d.kind AS kind, d.agent AS agent, c.key AS depends_on, length(p) AS hops ORDER BY hops, dependent LIMIT 60\", \"utilization\": \"MATCH (r:Resource {sid: $sid}) OPTIONAL MATCH (c:Commitment {run: $run, status: 'ACCEPTED'})-[a:COMMITMENT_ALLOCATES_RESOURCE]->(r) WITH r, labels(r) AS labels, sum(coalesce(a.qty, 0)) AS qty, sum(coalesce(a.amount, 0)) AS amount, collect(CASE WHEN a IS NULL THEN null ELSE [a.start, a.end, c.kind, c.order] END) AS slots RETURN r.key AS key, coalesce(r.name, r.key) AS name, labels, qty, amount, slots, r.qty AS stock, r.capacity AS capacity, r.max_qty AS max_qty, r.ceiling AS ceiling, r.contingency AS contingency, r.active AS active ORDER BY key\"}, \"conflicts\": [{\"conflict\": \"last-truck/run-1/x001\", \"kind\": \"TRUCK_DOUBLE_BOOKED\", \"detail\": \"Reefer-01 is claimed twice: NOVA PICKUP 120-240 overlaps ATLAS TRANSPORT 120-280 (minutes)\", \"claimed\": -1, \"available\": -1, \"status\": \"RESOLVED\", \"resource\": \"Reefer-01\", \"constraint\": \"Reefer-01 can perform one trip at a time\", \"involved\": [{\"agent\": \"ATLAS\", \"commitment\": \"c011\", \"description\": \"Reefer-01 carries 30 x O3 via Coastal Road, departs 08:00, arrives 09:20\"}, {\"agent\": \"NOVA\", \"commitment\": \"c007\", \"description\": \"Reefer-01 collects 20 units at PolarFoods 08:00-10:00\"}]}, {\"conflict\": \"last-truck/run-1/x002\", \"kind\": \"BUDGET_EXCEEDED\", \"detail\": \"Funded spend $1780 exceeds authorized budget $1700\", \"claimed\": 1780, \"available\": 1700, \"status\": \"RESOLVED\", \"resource\": \"Budget\", \"constraint\": \"Budget ceiling $1,700 (+$400 contingency)\", \"involved\": [{\"agent\": \"LEDGER\", \"commitment\": \"c012\", \"description\": \"Fund $300 for pickup S-POLAR\"}, {\"agent\": \"LEDGER\", \"commitment\": \"c013\", \"description\": \"Fund $500 for procure O3\"}, {\"agent\": \"LEDGER\", \"commitment\": \"c014\", \"description\": \"Fund $290 for transport O1\"}, {\"agent\": \"LEDGER\", \"commitment\": \"c015\", \"description\": \"Fund $360 for transport O2\"}, {\"agent\": \"LEDGER\", \"commitment\": \"c016\", \"description\": \"Fund $330 for transport O3\"}]}, {\"conflict\": \"last-truck/run-1/x003\", \"kind\": \"DEPENDENCY_TIMING\", \"detail\": \"Transport of O3 departs at 120 but PolarFoods stock is ready at 240\", \"claimed\": 120, \"available\": 240, \"status\": \"RESOLVED\", \"resource\": \"PolarFoods\", \"constraint\": \"PolarFoods goods ready no earlier than 09:00\", \"involved\": [{\"agent\": \"NOVA\", \"commitment\": \"c007\", \"description\": \"Reefer-01 collects 20 units at PolarFoods 08:00-10:00\"}, {\"agent\": \"NOVA\", \"commitment\": \"c008\", \"description\": \"Buy 20 units from PolarFoods for O3 ($500), ready 10:00\"}, {\"agent\": \"ATLAS\", \"commitment\": \"c011\", \"description\": \"Reefer-01 carries 30 x O3 via Coastal Road, departs 08:00, arrives 09:20\"}]}], \"dependents\": [{\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c011\", \"hops\": 1}, {\"dependent\": \"c007\", \"kind\": \"PICKUP\", \"agent\": \"NOVA\", \"depends_on\": \"c012\", \"hops\": 1}, {\"dependent\": \"c008\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c007\", \"hops\": 1}, {\"dependent\": \"c008\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c013\", \"hops\": 1}, {\"dependent\": \"c009\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c014\", \"hops\": 1}, {\"dependent\": \"c010\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c015\", \"hops\": 1}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c016\", \"hops\": 1}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c017\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c015\", \"hops\": 1}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c016\", \"hops\": 1}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c021\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c007\", \"hops\": 1}, {\"dependent\": \"c001\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c014\", \"hops\": 2}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c015\", \"hops\": 2}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c016\", \"hops\": 2}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c008\", \"hops\": 2}, {\"dependent\": \"c008\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c012\", \"hops\": 2}, {\"dependent\": \"c010\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c013\", \"hops\": 2}, {\"dependent\": \"c017\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c013\", \"hops\": 2}, {\"dependent\": \"c021\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c012\", \"hops\": 2}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c007\", \"hops\": 3}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c007\", \"hops\": 3}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c013\", \"hops\": 3}, {\"dependent\": \"c010\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c017\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c012\", \"hops\": 4}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c012\", \"hops\": 4}]}, \"oversubscribed\": [{\"resource\": \"Reefer-01\", \"kind\": \"TRUCK_DOUBLE_BOOKED\", \"claimed\": -1, \"available\": -1, \"detail\": \"Reefer-01 is claimed twice: NOVA PICKUP 120-240 overlaps ATLAS TRANSPORT 120-280 (minutes)\"}, {\"resource\": \"Budget\", \"kind\": \"BUDGET_EXCEEDED\", \"claimed\": 1780, \"available\": 1700, \"detail\": \"Funded spend $1780 exceeds authorized budget $1700\"}], \"dependent_commitments\": [{\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c011\", \"hops\": 1}, {\"dependent\": \"c007\", \"kind\": \"PICKUP\", \"agent\": \"NOVA\", \"depends_on\": \"c012\", \"hops\": 1}, {\"dependent\": \"c008\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c007\", \"hops\": 1}, {\"dependent\": \"c008\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c013\", \"hops\": 1}, {\"dependent\": \"c009\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c014\", \"hops\": 1}, {\"dependent\": \"c010\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c015\", \"hops\": 1}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c016\", \"hops\": 1}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c017\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c015\", \"hops\": 1}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c016\", \"hops\": 1}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c008\", \"hops\": 1}, {\"dependent\": \"c021\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c007\", \"hops\": 1}, {\"dependent\": \"c001\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c014\", \"hops\": 2}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c015\", \"hops\": 2}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c016\", \"hops\": 2}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c008\", \"hops\": 2}, {\"dependent\": \"c008\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c012\", \"hops\": 2}, {\"dependent\": \"c010\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c013\", \"hops\": 2}, {\"dependent\": \"c017\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c007\", \"hops\": 2}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c013\", \"hops\": 2}, {\"dependent\": \"c021\", \"kind\": \"PROCURE\", \"agent\": \"NOVA\", \"depends_on\": \"c012\", \"hops\": 2}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c007\", \"hops\": 3}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c007\", \"hops\": 3}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c013\", \"hops\": 3}, {\"dependent\": \"c010\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c011\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c017\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c018\", \"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"depends_on\": \"c012\", \"hops\": 3}, {\"dependent\": \"c002\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c012\", \"hops\": 4}, {\"dependent\": \"c003\", \"kind\": \"PROMISE\", \"agent\": \"PULSE\", \"depends_on\": \"c012\", \"hops\": 4}], \"alternatives\": [{\"id\": \"last-truck/run-1/offer-001\", \"agent\": \"ATLAS\", \"round\": 1, \"option\": \"fix:O3\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O3 (proposed: Reefer-01 at 08:00)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-002\", \"agent\": \"ATLAS\", \"round\": 1, \"option\": \"fix:O2\", \"kind\": \"fix\", \"description\": \"Allow rescheduling O2 (proposed: Reefer-01 at 06:00)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-003\", \"agent\": \"LEDGER\", \"round\": 1, \"option\": \"cont\", \"kind\": \"cont\", \"description\": \"Release $400 contingency reserve\", \"status\": \"USED\", \"reason\": \"$400 reserve is pre-authorized\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-004\", \"agent\": \"NOVA\", \"round\": 1, \"option\": \"fixpick:S-POLAR\", \"kind\": \"fixpick\", \"description\": \"Allow re-planning the PolarFoods pickup (proposed: Reefer-01 08:00-10:00)\", \"status\": \"UNUSED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"last-truck/run-1/offer-005\", \"agent\": \"NOVA\", \"round\": 1, \"option\": \"fixsup:O3:S-POLAR\", \"kind\": \"fixsup\", \"description\": \"Allow revising O3's purchase (20 units from PolarFoods)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-006\", \"agent\": \"PULSE\", \"round\": 1, \"option\": \"ext:O3\", \"kind\": \"ext\", \"description\": \"Renegotiate O3 window +180 min (latest 13:30)\", \"status\": \"UNUSED\", \"reason\": \"customer authorized +180 min\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"last-truck/run-1/offer-007\", \"agent\": \"PULSE\", \"round\": 1, \"option\": \"ext:O2\", \"kind\": \"ext\", \"description\": \"Renegotiate O2 window +120 min (latest 13:00)\", \"status\": \"UNUSED\", \"reason\": \"customer authorized +120 min\", \"rationale\": \"\", \"source\": \"policy\", \"used\": false}, {\"id\": \"last-truck/run-1/offer-008\", \"agent\": \"VAULT\", \"round\": 1, \"option\": \"fixres:O3:L-FRZ-1\", \"kind\": \"fixres\", \"description\": \"Allow re-allocating O3's reservation (10 units of L-FRZ-1)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-009\", \"agent\": \"VAULT\", \"round\": 1, \"option\": \"fixres:O2:L-FRZ-1\", \"kind\": \"fixres\", \"description\": \"Allow re-allocating O2's reservation (60 units of L-FRZ-1)\", \"status\": \"USED\", \"reason\": \"hold released\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-010\", \"agent\": \"ATLAS\", \"round\": 2, \"option\": \"tr:O3:T1:R-O3-A\", \"kind\": \"tr\", \"description\": \"Ship O3 on Reefer-01 via Harbor Expressway (50 min, $390)\", \"status\": \"USED\", \"reason\": \"capacity, cold-chain, base and window screens passed\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}, {\"id\": \"last-truck/run-1/offer-011\", \"agent\": \"NOVA\", \"round\": 2, \"option\": \"sup:O2:S-POLAR\", \"kind\": \"sup\", \"description\": \"Buy units for O2 from PolarFoods ($25/u, ready 09:00)\", \"status\": \"USED\", \"reason\": \"supplier carries the product and has capacity\", \"rationale\": \"\", \"source\": \"policy\", \"used\": true}], \"concessions\": {\"ATLAS\": [\"Allow rescheduling O3 (proposed: Reefer-01 at 08:00)\", \"Allow rescheduling O2 (proposed: Reefer-01 at 06:00)\", \"Ship O3 on Reefer-01 via Harbor Expressway (50 min, $390)\"], \"LEDGER\": [\"Release $400 contingency reserve\"], \"NOVA\": [\"Allow revising O3's purchase (20 units from PolarFoods)\", \"Buy units for O2 from PolarFoods ($25/u, ready 09:00)\"], \"VAULT\": [\"Allow re-allocating O3's reservation (10 units of L-FRZ-1)\", \"Allow re-allocating O2's reservation (60 units of L-FRZ-1)\"]}, \"headline\": \"Verified agreement: 3 of 3 orders delivered, spend $1,840, 2 negotiation round(s)\", \"why_feasible\": [\"Lot L-FRZ-1: 70 reserved of 70 in stock\", \"Lot L-VAX-1: 40 reserved of 50 in stock\", \"PolarFoods: 20 ordered of 100 available\", \"Reefer-01: transport O3 06:00-07:40, pickup  08:00-10:00, transport O2 10:00-12:00 (no overlap)\", \"Reefer-02: transport O1 08:00-11:10 (no overlap)\", \"Budget: $1,840 funded of $2,100 authorized\", \"Re-running every conflict query over ACCEPTED commitments inside the commit transaction returned 0 rows\", \"Independent validator: 0 violations\"], \"revisions\": [{\"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"before\": \"Reefer-01 carries 60 x O2 via Downtown Loop, departs 06:00, arrives 07:00\", \"after\": \"Reefer-01 carries 60 x O2 via Downtown Loop, departs 10:00, arrives 11:00\"}, {\"kind\": \"TRANSPORT\", \"agent\": \"ATLAS\", \"before\": \"Reefer-01 carries 30 x O3 via Coastal Road, departs 08:00, arrives 09:20\", \"after\": \"Reefer-01 carries 30 x O3 via Harbor Expressway, departs 06:00, arrives 06:50\"}, {\"kind\": \"RESERVE\", \"agent\": \"VAULT\", \"before\": \"Reserve 60 units of lot L-FRZ-1 for O2\", \"after\": \"Reserve 40 units of lot L-FRZ-1 for O2\"}, {\"kind\": \"RESERVE\", \"agent\": \"VAULT\", \"before\": \"Reserve 10 units of lot L-FRZ-1 for O3\", \"after\": \"Reserve 30 units of lot L-FRZ-1 for O3\"}, {\"kind\": \"FUND\", \"agent\": \"LEDGER\", \"before\": \"Fund $330 for transport O3\", \"after\": \"Fund $390 for transport O3\"}], \"cost\": {\"transport\": 1340, \"procurement\": 500, \"spend\": 1840, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1840, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 130, \"demanded_units\": 130, \"proposal_objective_if_it_were_valid\": 1780, \"global_optimum_objective\": 1840, \"price_of_negotiation\": 0}, \"plan\": {\"deliveries\": [{\"order\": \"O1\", \"customer\": \"St. Mary's Hospital\", \"priority\": \"critical\", \"fulfilled\": true, \"qty\": 40, \"of\": 40, \"truck\": \"T2\", \"truck_name\": \"Reefer-02\", \"route\": \"R-O1-B\", \"route_label\": \"Riverside\", \"depart\": 120, \"arrive\": 215, \"due\": 240, \"late\": 0, \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:35\", \"due_clock\": \"10:00\"}, {\"order\": \"O2\", \"customer\": \"FreshMart Downtown\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 60, \"of\": 60, \"truck\": \"T1\", \"truck_name\": \"Reefer-01\", \"route\": \"R-O2-A\", \"route_label\": \"Downtown Loop\", \"depart\": 240, \"arrive\": 300, \"due\": 300, \"late\": 0, \"depart_clock\": \"10:00\", \"arrive_clock\": \"11:00\", \"due_clock\": \"11:00\"}, {\"order\": \"O3\", \"customer\": \"Harbor Cafe Group\", \"priority\": \"normal\", \"fulfilled\": true, \"qty\": 30, \"of\": 30, \"truck\": \"T1\", \"truck_name\": \"Reefer-01\", \"route\": \"R-O3-A\", \"route_label\": \"Harbor Expressway\", \"depart\": 0, \"arrive\": 50, \"due\": 270, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"due_clock\": \"10:30\"}], \"allocations\": [{\"order\": \"O1\", \"lot\": \"L-VAX-1\", \"qty\": 40}, {\"order\": \"O2\", \"lot\": \"L-FRZ-1\", \"qty\": 40}, {\"order\": \"O3\", \"lot\": \"L-FRZ-1\", \"qty\": 30}], \"purchases\": [{\"order\": \"O2\", \"supplier\": \"S-POLAR\", \"qty\": 20, \"ready_at\": 240}], \"pickups\": [{\"supplier\": \"S-POLAR\", \"truck\": \"T1\", \"start\": 120, \"end\": 240}], \"authorizations\": {\"extension\": {}, \"partial\": {}, \"defer\": {}, \"contingency\": true}}, \"tradeoffs\": [\"LEDGER released contingency budget\"], \"before_after\": {\"orders\": [{\"order\": \"O1\", \"customer\": \"St. Mary's Hospital\", \"due\": \"10:00\", \"before\": {\"fulfilled\": true, \"qty\": 40, \"truck_name\": \"Reefer-02\", \"route_label\": \"Riverside\", \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:35\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 40, \"truck_name\": \"Reefer-02\", \"route_label\": \"Riverside\", \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:35\", \"late\": 0}, \"changed\": []}, {\"order\": \"O2\", \"customer\": \"FreshMart Downtown\", \"due\": \"11:00\", \"before\": {\"fulfilled\": true, \"qty\": 60, \"truck_name\": \"Reefer-01\", \"route_label\": \"Downtown Loop\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 60, \"truck_name\": \"Reefer-01\", \"route_label\": \"Downtown Loop\", \"depart_clock\": \"10:00\", \"arrive_clock\": \"11:00\", \"late\": 0}, \"changed\": [\"depart_clock\", \"arrive_clock\"]}, {\"order\": \"O3\", \"customer\": \"Harbor Cafe Group\", \"due\": \"10:30\", \"before\": {\"fulfilled\": true, \"qty\": 30, \"truck_name\": \"Reefer-01\", \"route_label\": \"Coastal Road\", \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:20\", \"late\": 0}, \"after\": {\"fulfilled\": true, \"qty\": 30, \"truck_name\": \"Reefer-01\", \"route_label\": \"Harbor Expressway\", \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"late\": 0}, \"changed\": [\"route_label\", \"depart_clock\", \"arrive_clock\"]}], \"before_costs\": {\"transport\": 1280, \"procurement\": 500, \"spend\": 1780, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1780, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 130, \"demanded_units\": 130}, \"after_costs\": {\"transport\": 1340, \"procurement\": 500, \"spend\": 1840, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1840, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 130, \"demanded_units\": 130}, \"before_violations\": 3, \"after_violations\": 0, \"before_purchases\": [{\"order\": \"O3\", \"supplier\": \"S-POLAR\", \"qty\": 20, \"ready_at\": 240}], \"after_purchases\": [{\"order\": \"O2\", \"supplier\": \"S-POLAR\", \"qty\": 20, \"ready_at\": 240}], \"before_pickups\": [{\"supplier\": \"S-POLAR\", \"truck\": \"T1\", \"start\": 120, \"end\": 240}], \"after_pickups\": [{\"supplier\": \"S-POLAR\", \"truck\": \"T1\", \"start\": 120, \"end\": 240}]}, \"without_graph\": {\"naive_merge_violations\": 3, \"baseline\": {\"feasible\": true, \"rounds\": 2, \"invalid_agreements_blocked\": 2, \"initial_violations\": 3, \"costs\": {\"transport\": 1340, \"procurement\": 500, \"spend\": 1840, \"lateness_penalty\": 50, \"unmet_value\": 0, \"objective\": 1890, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 130, \"demanded_units\": 130}, \"log\": [\"round 1: agreement blocked (3 violations)\", \"ATLAS delays O3 until stock is ready (ok)\", \"NOVA moves pickup at PolarFoods (ok)\", \"LEDGER releases contingency\", \"round 2: agreement blocked (1 violations)\", \"PULSE extends O3 window\"], \"wall_ms\": 0.38}}}",
+    "id": "last-truck/run-1/decision",
+    "name": "Decision",
+    "objective": 1840,
+    "outcome": "FEASIBLE",
+    "payload": "{\"outcome\": \"FEASIBLE\", \"costs\": {\"transport\": 1340, \"procurement\": 500, \"spend\": 1840, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1840, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 130, \"demanded_units\": 130}, \"plan\": {\"deliveries\": [{\"order\": \"O1\", \"customer\": \"St. Mary's Hospital\", \"priority\": \"critical\", \"fulfilled\": true, \"qty\": 40, \"of\": 40, \"truck\": \"T2\", \"truck_name\": \"Reefer-02\", \"route\": \"R-O1-B\", \"route_label\": \"Riverside\", \"depart\": 120, \"arrive\": 215, \"due\": 240, \"late\": 0, \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:35\", \"due_clock\": \"10:00\"}, {\"order\": \"O2\", \"customer\": \"FreshMart Downtown\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 60, \"of\": 60, \"truck\": \"T1\", \"truck_name\": \"Reefer-01\", \"route\": \"R-O2-A\", \"route_label\": \"Downtown Loop\", \"depart\": 240, \"arrive\": 300, \"due\": 300, \"late\": 0, \"depart_clock\": \"10:00\", \"arrive_clock\": \"11:00\", \"due_clock\": \"11:00\"}, {\"order\": \"O3\", \"customer\": \"Harbor Cafe Group\", \"priority\": \"normal\", \"fulfilled\": true, \"qty\": 30, \"of\": 30, \"truck\": \"T1\", \"truck_name\": \"Reefer-01\", \"route\": \"R-O3-A\", \"route_label\": \"Harbor Expressway\", \"depart\": 0, \"arrive\": 50, \"due\": 270, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"06:50\", \"due_clock\": \"10:30\"}], \"allocations\": [{\"order\": \"O1\", \"lot\": \"L-VAX-1\", \"qty\": 40}, {\"order\": \"O2\", \"lot\": \"L-FRZ-1\", \"qty\": 40}, {\"order\": \"O3\", \"lot\": \"L-FRZ-1\", \"qty\": 30}], \"purchases\": [{\"order\": \"O2\", \"supplier\": \"S-POLAR\", \"qty\": 20, \"ready_at\": 240}], \"pickups\": [{\"supplier\": \"S-POLAR\", \"truck\": \"T1\", \"start\": 120, \"end\": 240}], \"authorizations\": {\"extension\": {}, \"partial\": {}, \"defer\": {}, \"contingency\": true}}, \"proposal_plan\": {\"deliveries\": [{\"order\": \"O1\", \"customer\": \"St. Mary's Hospital\", \"priority\": \"critical\", \"fulfilled\": true, \"qty\": 40, \"of\": 40, \"truck\": \"T2\", \"truck_name\": \"Reefer-02\", \"route\": \"R-O1-B\", \"route_label\": \"Riverside\", \"depart\": 120, \"arrive\": 215, \"due\": 240, \"late\": 0, \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:35\", \"due_clock\": \"10:00\"}, {\"order\": \"O2\", \"customer\": \"FreshMart Downtown\", \"priority\": \"high\", \"fulfilled\": true, \"qty\": 60, \"of\": 60, \"truck\": \"T1\", \"truck_name\": \"Reefer-01\", \"route\": \"R-O2-A\", \"route_label\": \"Downtown Loop\", \"depart\": 0, \"arrive\": 60, \"due\": 300, \"late\": 0, \"depart_clock\": \"06:00\", \"arrive_clock\": \"07:00\", \"due_clock\": \"11:00\"}, {\"order\": \"O3\", \"customer\": \"Harbor Cafe Group\", \"priority\": \"normal\", \"fulfilled\": true, \"qty\": 30, \"of\": 30, \"truck\": \"T1\", \"truck_name\": \"Reefer-01\", \"route\": \"R-O3-B\", \"route_label\": \"Coastal Road\", \"depart\": 120, \"arrive\": 200, \"due\": 270, \"late\": 0, \"depart_clock\": \"08:00\", \"arrive_clock\": \"09:20\", \"due_clock\": \"10:30\"}], \"allocations\": [{\"order\": \"O1\", \"lot\": \"L-VAX-1\", \"qty\": 40}, {\"order\": \"O2\", \"lot\": \"L-FRZ-1\", \"qty\": 60}, {\"order\": \"O3\", \"lot\": \"L-FRZ-1\", \"qty\": 10}], \"purchases\": [{\"order\": \"O3\", \"supplier\": \"S-POLAR\", \"qty\": 20, \"ready_at\": 240}], \"pickups\": [{\"supplier\": \"S-POLAR\", \"truck\": \"T1\", \"start\": 120, \"end\": 240}], \"authorizations\": {\"extension\": {}, \"partial\": {}, \"defer\": {}, \"contingency\": false}}, \"proposal_costs\": {\"transport\": 1280, \"procurement\": 500, \"spend\": 1780, \"lateness_penalty\": 0, \"unmet_value\": 0, \"objective\": 1780, \"unfulfilled_priority_orders\": 0, \"delivered_units\": 130, \"demanded_units\": 130}, \"used_options\": [\"cont\", \"fix:O2\", \"fix:O3\", \"fixres:O2:L-FRZ-1\", \"fixres:O3:L-FRZ-1\", \"fixsup:O3:S-POLAR\", \"lot:O1:L-VAX-1\", \"lot:O2:L-FRZ-1\", \"lot:O3:L-FRZ-1\", \"pick:S-POLAR:T1\", \"sup:O2:S-POLAR\", \"tr:O1:T2:R-O1-B\", \"tr:O2:T1:R-O2-A\", \"tr:O3:T1:R-O3-A\"], \"contingency\": true, \"rounds\": 2, \"scenario_version\": 1}",
+    "run": "last-truck/run-1",
+    "sid": "last-truck",
+    "spend": 1840
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "last-truck/ATLAS|MANAGES|last-truck/T3|0",
+   "source": "last-truck/ATLAS",
+   "type": "MANAGES",
+   "target": "last-truck/T3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/ATLAS|MANAGES|last-truck/T2|1",
+   "source": "last-truck/ATLAS",
+   "type": "MANAGES",
+   "target": "last-truck/T2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/ATLAS|MANAGES|last-truck/T1|2",
+   "source": "last-truck/ATLAS",
+   "type": "MANAGES",
+   "target": "last-truck/T1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/ATLAS|AGENT_MADE_OFFER|last-truck/run-1/offer-010|3",
+   "source": "last-truck/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-010",
+   "props": {}
+  },
+  {
+   "id": "last-truck/ATLAS|AGENT_MADE_OFFER|last-truck/run-1/offer-002|4",
+   "source": "last-truck/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-002",
+   "props": {}
+  },
+  {
+   "id": "last-truck/ATLAS|AGENT_MADE_OFFER|last-truck/run-1/offer-001|5",
+   "source": "last-truck/ATLAS",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-001",
+   "props": {}
+  },
+  {
+   "id": "last-truck/NOVA|MANAGES|last-truck/S-ARCTIC|6",
+   "source": "last-truck/NOVA",
+   "type": "MANAGES",
+   "target": "last-truck/S-ARCTIC",
+   "props": {}
+  },
+  {
+   "id": "last-truck/NOVA|MANAGES|last-truck/S-POLAR|7",
+   "source": "last-truck/NOVA",
+   "type": "MANAGES",
+   "target": "last-truck/S-POLAR",
+   "props": {}
+  },
+  {
+   "id": "last-truck/NOVA|AGENT_MADE_OFFER|last-truck/run-1/offer-011|8",
+   "source": "last-truck/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/NOVA|AGENT_MADE_OFFER|last-truck/run-1/offer-005|9",
+   "source": "last-truck/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-005",
+   "props": {}
+  },
+  {
+   "id": "last-truck/NOVA|AGENT_MADE_OFFER|last-truck/run-1/offer-004|10",
+   "source": "last-truck/NOVA",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-004",
+   "props": {}
+  },
+  {
+   "id": "last-truck/VAULT|MANAGES|last-truck/L-FRZ-1|11",
+   "source": "last-truck/VAULT",
+   "type": "MANAGES",
+   "target": "last-truck/L-FRZ-1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/VAULT|MANAGES|last-truck/L-VAX-1|12",
+   "source": "last-truck/VAULT",
+   "type": "MANAGES",
+   "target": "last-truck/L-VAX-1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/VAULT|AGENT_MADE_OFFER|last-truck/run-1/offer-009|13",
+   "source": "last-truck/VAULT",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-009",
+   "props": {}
+  },
+  {
+   "id": "last-truck/VAULT|AGENT_MADE_OFFER|last-truck/run-1/offer-008|14",
+   "source": "last-truck/VAULT",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-008",
+   "props": {}
+  },
+  {
+   "id": "last-truck/LEDGER|MANAGES|last-truck/budget|15",
+   "source": "last-truck/LEDGER",
+   "type": "MANAGES",
+   "target": "last-truck/budget",
+   "props": {}
+  },
+  {
+   "id": "last-truck/LEDGER|AGENT_MADE_OFFER|last-truck/run-1/offer-003|16",
+   "source": "last-truck/LEDGER",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-003",
+   "props": {}
+  },
+  {
+   "id": "last-truck/PULSE|MANAGES|last-truck/DW-O3|17",
+   "source": "last-truck/PULSE",
+   "type": "MANAGES",
+   "target": "last-truck/DW-O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/PULSE|MANAGES|last-truck/DW-O2|18",
+   "source": "last-truck/PULSE",
+   "type": "MANAGES",
+   "target": "last-truck/DW-O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/PULSE|MANAGES|last-truck/DW-O1|19",
+   "source": "last-truck/PULSE",
+   "type": "MANAGES",
+   "target": "last-truck/DW-O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/PULSE|AGENT_MADE_OFFER|last-truck/run-1/offer-007|20",
+   "source": "last-truck/PULSE",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/PULSE|AGENT_MADE_OFFER|last-truck/run-1/offer-006|21",
+   "source": "last-truck/PULSE",
+   "type": "AGENT_MADE_OFFER",
+   "target": "last-truck/run-1/offer-006",
+   "props": {}
+  },
+  {
+   "id": "last-truck/L-VAX-1|RESOURCE_LOCATED_AT|last-truck/W1|22",
+   "source": "last-truck/L-VAX-1",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/L-FRZ-1|RESOURCE_LOCATED_AT|last-truck/W1|23",
+   "source": "last-truck/L-FRZ-1",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/S-POLAR|DELIVERS_TO|last-truck/W1|24",
+   "source": "last-truck/S-POLAR",
+   "type": "DELIVERS_TO",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/S-ARCTIC|DELIVERS_TO|last-truck/W1|25",
+   "source": "last-truck/S-ARCTIC",
+   "type": "DELIVERS_TO",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/T1|RESOURCE_LOCATED_AT|last-truck/W1|26",
+   "source": "last-truck/T1",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/T2|RESOURCE_LOCATED_AT|last-truck/W1|27",
+   "source": "last-truck/T2",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/T3|RESOURCE_LOCATED_AT|last-truck/W1|28",
+   "source": "last-truck/T3",
+   "type": "RESOURCE_LOCATED_AT",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/O1|HAS_WINDOW|last-truck/DW-O1|29",
+   "source": "last-truck/O1",
+   "type": "HAS_WINDOW",
+   "target": "last-truck/DW-O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/O2|HAS_WINDOW|last-truck/DW-O2|30",
+   "source": "last-truck/O2",
+   "type": "HAS_WINDOW",
+   "target": "last-truck/DW-O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/O3|HAS_WINDOW|last-truck/DW-O3|31",
+   "source": "last-truck/O3",
+   "type": "HAS_WINDOW",
+   "target": "last-truck/DW-O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O1-A|ROUTE_FROM|last-truck/W1|32",
+   "source": "last-truck/R-O1-A",
+   "type": "ROUTE_FROM",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O1-A|ROUTE_SERVES|last-truck/O1|33",
+   "source": "last-truck/R-O1-A",
+   "type": "ROUTE_SERVES",
+   "target": "last-truck/O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O1-B|ROUTE_FROM|last-truck/W1|34",
+   "source": "last-truck/R-O1-B",
+   "type": "ROUTE_FROM",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O1-B|ROUTE_SERVES|last-truck/O1|35",
+   "source": "last-truck/R-O1-B",
+   "type": "ROUTE_SERVES",
+   "target": "last-truck/O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O2-A|ROUTE_FROM|last-truck/W1|36",
+   "source": "last-truck/R-O2-A",
+   "type": "ROUTE_FROM",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O2-A|ROUTE_SERVES|last-truck/O2|37",
+   "source": "last-truck/R-O2-A",
+   "type": "ROUTE_SERVES",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O3-A|ROUTE_FROM|last-truck/W1|38",
+   "source": "last-truck/R-O3-A",
+   "type": "ROUTE_FROM",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O3-A|ROUTE_SERVES|last-truck/O3|39",
+   "source": "last-truck/R-O3-A",
+   "type": "ROUTE_SERVES",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O3-B|ROUTE_FROM|last-truck/W1|40",
+   "source": "last-truck/R-O3-B",
+   "type": "ROUTE_FROM",
+   "target": "last-truck/W1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/R-O3-B|ROUTE_SERVES|last-truck/O3|41",
+   "source": "last-truck/R-O3-B",
+   "type": "ROUTE_SERVES",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c001|COMMITMENT_ALLOCATES_RESOURCE|last-truck/DW-O1|42",
+   "source": "last-truck/run-1/c001",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/DW-O1",
+   "props": {
+    "amount": 0,
+    "end": 240,
+    "qty": 40,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c001|FOR_ORDER|last-truck/O1|43",
+   "source": "last-truck/run-1/c001",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c001|COMMITMENT_DEPENDS_ON|last-truck/run-1/c009|44",
+   "source": "last-truck/run-1/c001",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c009",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c002|COMMITMENT_ALLOCATES_RESOURCE|last-truck/DW-O2|45",
+   "source": "last-truck/run-1/c002",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/DW-O2",
+   "props": {
+    "amount": 0,
+    "end": 300,
+    "qty": 60,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c002|FOR_ORDER|last-truck/O2|46",
+   "source": "last-truck/run-1/c002",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c002|COMMITMENT_DEPENDS_ON|last-truck/run-1/c017|47",
+   "source": "last-truck/run-1/c002",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c017",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c002|COMMITMENT_DEPENDS_ON|last-truck/run-1/c010|48",
+   "source": "last-truck/run-1/c002",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c010",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c003|COMMITMENT_ALLOCATES_RESOURCE|last-truck/DW-O3|49",
+   "source": "last-truck/run-1/c003",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/DW-O3",
+   "props": {
+    "amount": 0,
+    "end": 270,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c003|FOR_ORDER|last-truck/O3|50",
+   "source": "last-truck/run-1/c003",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c003|COMMITMENT_DEPENDS_ON|last-truck/run-1/c018|51",
+   "source": "last-truck/run-1/c003",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c018",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c003|COMMITMENT_DEPENDS_ON|last-truck/run-1/c011|52",
+   "source": "last-truck/run-1/c003",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c011",
+   "props": {
+    "reason": "delivery needs transport"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c004|COMMITMENT_ALLOCATES_RESOURCE|last-truck/L-VAX-1|53",
+   "source": "last-truck/run-1/c004",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/L-VAX-1",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 40,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c004|FOR_ORDER|last-truck/O1|54",
+   "source": "last-truck/run-1/c004",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c005|COMMITMENT_ALLOCATES_RESOURCE|last-truck/L-FRZ-1|55",
+   "source": "last-truck/run-1/c005",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/L-FRZ-1",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 60,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c005|FOR_ORDER|last-truck/O2|56",
+   "source": "last-truck/run-1/c005",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c006|COMMITMENT_ALLOCATES_RESOURCE|last-truck/L-FRZ-1|57",
+   "source": "last-truck/run-1/c006",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/L-FRZ-1",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 10,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c006|FOR_ORDER|last-truck/O3|58",
+   "source": "last-truck/run-1/c006",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c007|COMMITMENT_ALLOCATES_RESOURCE|last-truck/T1|59",
+   "source": "last-truck/run-1/c007",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {
+    "amount": 0,
+    "end": 240,
+    "qty": 20,
+    "start": 120
+   }
+  },
+  {
+   "id": "last-truck/run-1/c007|PICKS_UP_FROM|last-truck/S-POLAR|60",
+   "source": "last-truck/run-1/c007",
+   "type": "PICKS_UP_FROM",
+   "target": "last-truck/S-POLAR",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c007|COMMITMENT_DEPENDS_ON|last-truck/run-1/c012|61",
+   "source": "last-truck/run-1/c007",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c012",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c007|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c011|62",
+   "source": "last-truck/run-1/c007",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c011",
+   "props": {
+    "conflict": "last-truck/run-1/x001",
+    "kind": "TRUCK_DOUBLE_BOOKED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c008|COMMITMENT_ALLOCATES_RESOURCE|last-truck/S-POLAR|63",
+   "source": "last-truck/run-1/c008",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/S-POLAR",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 20,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c008|FOR_ORDER|last-truck/O3|64",
+   "source": "last-truck/run-1/c008",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c008|COMMITMENT_DEPENDS_ON|last-truck/run-1/c013|65",
+   "source": "last-truck/run-1/c008",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c013",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c008|COMMITMENT_DEPENDS_ON|last-truck/run-1/c007|66",
+   "source": "last-truck/run-1/c008",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c007",
+   "props": {
+    "reason": "purchase needs pickup"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c008|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c007|67",
+   "source": "last-truck/run-1/c008",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c007",
+   "props": {
+    "conflict": "last-truck/run-1/x003",
+    "kind": "DEPENDENCY_TIMING"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c009|COMMITMENT_ALLOCATES_RESOURCE|last-truck/T2|68",
+   "source": "last-truck/run-1/c009",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/T2",
+   "props": {
+    "amount": 0,
+    "end": 310,
+    "qty": 40,
+    "start": 120
+   }
+  },
+  {
+   "id": "last-truck/run-1/c009|FOR_ORDER|last-truck/O1|69",
+   "source": "last-truck/run-1/c009",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c009|COMMITMENT_DEPENDS_ON|last-truck/run-1/c014|70",
+   "source": "last-truck/run-1/c009",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c014",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c009|COMMITMENT_DEPENDS_ON|last-truck/run-1/c004|71",
+   "source": "last-truck/run-1/c009",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c004",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c009|USES_ROUTE|last-truck/R-O1-B|72",
+   "source": "last-truck/run-1/c009",
+   "type": "USES_ROUTE",
+   "target": "last-truck/R-O1-B",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c010|COMMITMENT_ALLOCATES_RESOURCE|last-truck/T1|73",
+   "source": "last-truck/run-1/c010",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {
+    "amount": 0,
+    "end": 120,
+    "qty": 60,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c010|FOR_ORDER|last-truck/O2|74",
+   "source": "last-truck/run-1/c010",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c010|COMMITMENT_DEPENDS_ON|last-truck/run-1/c021|75",
+   "source": "last-truck/run-1/c010",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c021",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c010|COMMITMENT_DEPENDS_ON|last-truck/run-1/c019|76",
+   "source": "last-truck/run-1/c010",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c019",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c010|COMMITMENT_DEPENDS_ON|last-truck/run-1/c015|77",
+   "source": "last-truck/run-1/c010",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c015",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c010|COMMITMENT_DEPENDS_ON|last-truck/run-1/c005|78",
+   "source": "last-truck/run-1/c010",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c005",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c010|USES_ROUTE|last-truck/R-O2-A|79",
+   "source": "last-truck/run-1/c010",
+   "type": "USES_ROUTE",
+   "target": "last-truck/R-O2-A",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_ALLOCATES_RESOURCE|last-truck/T1|80",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {
+    "amount": 0,
+    "end": 280,
+    "qty": 30,
+    "start": 120
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|FOR_ORDER|last-truck/O3|81",
+   "source": "last-truck/run-1/c011",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_DEPENDS_ON|last-truck/run-1/c022|82",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c022",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_DEPENDS_ON|last-truck/run-1/c020|83",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c020",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_DEPENDS_ON|last-truck/run-1/c016|84",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c016",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_DEPENDS_ON|last-truck/run-1/c008|85",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c008",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_DEPENDS_ON|last-truck/run-1/c006|86",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c006",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|USES_ROUTE|last-truck/R-O3-B|87",
+   "source": "last-truck/run-1/c011",
+   "type": "USES_ROUTE",
+   "target": "last-truck/R-O3-B",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c007|88",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c007",
+   "props": {
+    "conflict": "last-truck/run-1/x003",
+    "kind": "DEPENDENCY_TIMING"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c011|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c008|89",
+   "source": "last-truck/run-1/c011",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c008",
+   "props": {
+    "conflict": "last-truck/run-1/x003",
+    "kind": "DEPENDENCY_TIMING"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c012|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|90",
+   "source": "last-truck/run-1/c012",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 300,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c013|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|91",
+   "source": "last-truck/run-1/c013",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 500,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c013|FOR_ORDER|last-truck/O3|92",
+   "source": "last-truck/run-1/c013",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c013|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c012|93",
+   "source": "last-truck/run-1/c013",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c012",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c014|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|94",
+   "source": "last-truck/run-1/c014",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 290,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c014|FOR_ORDER|last-truck/O1|95",
+   "source": "last-truck/run-1/c014",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c014|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c012|96",
+   "source": "last-truck/run-1/c014",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c012",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c014|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c013|97",
+   "source": "last-truck/run-1/c014",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c013",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c015|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|98",
+   "source": "last-truck/run-1/c015",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 360,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c015|FOR_ORDER|last-truck/O2|99",
+   "source": "last-truck/run-1/c015",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c015|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c012|100",
+   "source": "last-truck/run-1/c015",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c012",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c015|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c013|101",
+   "source": "last-truck/run-1/c015",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c013",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c015|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c014|102",
+   "source": "last-truck/run-1/c015",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c014",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c016|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|103",
+   "source": "last-truck/run-1/c016",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 330,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c016|FOR_ORDER|last-truck/O3|104",
+   "source": "last-truck/run-1/c016",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c016|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c012|105",
+   "source": "last-truck/run-1/c016",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c012",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c016|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c013|106",
+   "source": "last-truck/run-1/c016",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c013",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c016|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c014|107",
+   "source": "last-truck/run-1/c016",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c014",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c016|COMMITMENT_CONFLICTS_WITH|last-truck/run-1/c015|108",
+   "source": "last-truck/run-1/c016",
+   "type": "COMMITMENT_CONFLICTS_WITH",
+   "target": "last-truck/run-1/c015",
+   "props": {
+    "conflict": "last-truck/run-1/x002",
+    "kind": "BUDGET_EXCEEDED"
+   }
+  },
+  {
+   "id": "last-truck/run-1/x001|CONFLICT_ON_RESOURCE|last-truck/T1|109",
+   "source": "last-truck/run-1/x001",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x001|CONFLICT_INVOLVES|last-truck/run-1/c011|110",
+   "source": "last-truck/run-1/x001",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x001|CONFLICT_INVOLVES|last-truck/run-1/c007|111",
+   "source": "last-truck/run-1/x001",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x002|CONFLICT_ON_RESOURCE|last-truck/budget|112",
+   "source": "last-truck/run-1/x002",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x002|CONFLICT_INVOLVES|last-truck/run-1/c012|113",
+   "source": "last-truck/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x002|CONFLICT_INVOLVES|last-truck/run-1/c013|114",
+   "source": "last-truck/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c013",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x002|CONFLICT_INVOLVES|last-truck/run-1/c014|115",
+   "source": "last-truck/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c014",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x002|CONFLICT_INVOLVES|last-truck/run-1/c015|116",
+   "source": "last-truck/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c015",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x002|CONFLICT_INVOLVES|last-truck/run-1/c016|117",
+   "source": "last-truck/run-1/x002",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c016",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x003|CONFLICT_ON_RESOURCE|last-truck/S-POLAR|118",
+   "source": "last-truck/run-1/x003",
+   "type": "CONFLICT_ON_RESOURCE",
+   "target": "last-truck/S-POLAR",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x003|CONFLICT_INVOLVES|last-truck/run-1/c007|119",
+   "source": "last-truck/run-1/x003",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x003|CONFLICT_INVOLVES|last-truck/run-1/c008|120",
+   "source": "last-truck/run-1/x003",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/x003|CONFLICT_INVOLVES|last-truck/run-1/c011|121",
+   "source": "last-truck/run-1/x003",
+   "type": "CONFLICT_INVOLVES",
+   "target": "last-truck/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-001|OFFER_REVISES_COMMITMENT|last-truck/run-1/c011|122",
+   "source": "last-truck/run-1/offer-001",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-001|OFFER_USES_RESOURCE|last-truck/T1|123",
+   "source": "last-truck/run-1/offer-001",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-002|OFFER_REVISES_COMMITMENT|last-truck/run-1/c010|124",
+   "source": "last-truck/run-1/offer-002",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c010",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-002|OFFER_USES_RESOURCE|last-truck/T1|125",
+   "source": "last-truck/run-1/offer-002",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-003|OFFER_REVISES_COMMITMENT|last-truck/run-1/c016|126",
+   "source": "last-truck/run-1/offer-003",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c016",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-003|OFFER_REVISES_COMMITMENT|last-truck/run-1/c015|127",
+   "source": "last-truck/run-1/offer-003",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c015",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-003|OFFER_REVISES_COMMITMENT|last-truck/run-1/c014|128",
+   "source": "last-truck/run-1/offer-003",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c014",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-003|OFFER_REVISES_COMMITMENT|last-truck/run-1/c013|129",
+   "source": "last-truck/run-1/offer-003",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c013",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-003|OFFER_REVISES_COMMITMENT|last-truck/run-1/c012|130",
+   "source": "last-truck/run-1/offer-003",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-003|OFFER_USES_RESOURCE|last-truck/budget|131",
+   "source": "last-truck/run-1/offer-003",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-004|OFFER_REVISES_COMMITMENT|last-truck/run-1/c007|132",
+   "source": "last-truck/run-1/offer-004",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-004|OFFER_USES_RESOURCE|last-truck/S-POLAR|133",
+   "source": "last-truck/run-1/offer-004",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/S-POLAR",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-004|OFFER_USES_RESOURCE|last-truck/T1|134",
+   "source": "last-truck/run-1/offer-004",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-005|OFFER_REVISES_COMMITMENT|last-truck/run-1/c008|135",
+   "source": "last-truck/run-1/offer-005",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c008",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-005|OFFER_REVISES_COMMITMENT|last-truck/run-1/c007|136",
+   "source": "last-truck/run-1/offer-005",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-005|OFFER_USES_RESOURCE|last-truck/S-POLAR|137",
+   "source": "last-truck/run-1/offer-005",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/S-POLAR",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-006|OFFER_REVISES_COMMITMENT|last-truck/run-1/c003|138",
+   "source": "last-truck/run-1/offer-006",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c003",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-007|OFFER_REVISES_COMMITMENT|last-truck/run-1/c002|139",
+   "source": "last-truck/run-1/offer-007",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c002",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-008|OFFER_REVISES_COMMITMENT|last-truck/run-1/c006|140",
+   "source": "last-truck/run-1/offer-008",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-008|OFFER_USES_RESOURCE|last-truck/L-FRZ-1|141",
+   "source": "last-truck/run-1/offer-008",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/L-FRZ-1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-009|OFFER_REVISES_COMMITMENT|last-truck/run-1/c005|142",
+   "source": "last-truck/run-1/offer-009",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-009|OFFER_USES_RESOURCE|last-truck/L-FRZ-1|143",
+   "source": "last-truck/run-1/offer-009",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/L-FRZ-1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-010|OFFER_REVISES_COMMITMENT|last-truck/run-1/c011|144",
+   "source": "last-truck/run-1/offer-010",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-010|OFFER_USES_RESOURCE|last-truck/T1|145",
+   "source": "last-truck/run-1/offer-010",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-011|OFFER_REVISES_COMMITMENT|last-truck/run-1/c007|146",
+   "source": "last-truck/run-1/offer-011",
+   "type": "OFFER_REVISES_COMMITMENT",
+   "target": "last-truck/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/offer-011|OFFER_USES_RESOURCE|last-truck/S-POLAR|147",
+   "source": "last-truck/run-1/offer-011",
+   "type": "OFFER_USES_RESOURCE",
+   "target": "last-truck/S-POLAR",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c017|COMMITMENT_ALLOCATES_RESOURCE|last-truck/T1|148",
+   "source": "last-truck/run-1/c017",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {
+    "amount": 0,
+    "end": 360,
+    "qty": 60,
+    "start": 240
+   }
+  },
+  {
+   "id": "last-truck/run-1/c017|COMMITMENT_SUPERSEDES|last-truck/run-1/c010|149",
+   "source": "last-truck/run-1/c017",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "last-truck/run-1/c010",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c017|FOR_ORDER|last-truck/O2|150",
+   "source": "last-truck/run-1/c017",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c017|COMMITMENT_DEPENDS_ON|last-truck/run-1/c015|151",
+   "source": "last-truck/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c015",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c017|COMMITMENT_DEPENDS_ON|last-truck/run-1/c021|152",
+   "source": "last-truck/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c021",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c017|COMMITMENT_DEPENDS_ON|last-truck/run-1/c019|153",
+   "source": "last-truck/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c019",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c017|COMMITMENT_DEPENDS_ON|last-truck/run-1/c005|154",
+   "source": "last-truck/run-1/c017",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c005",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c017|USES_ROUTE|last-truck/R-O2-A|155",
+   "source": "last-truck/run-1/c017",
+   "type": "USES_ROUTE",
+   "target": "last-truck/R-O2-A",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_ALLOCATES_RESOURCE|last-truck/T1|156",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/T1",
+   "props": {
+    "amount": 0,
+    "end": 100,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_SUPERSEDES|last-truck/run-1/c011|157",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "last-truck/run-1/c011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c018|FOR_ORDER|last-truck/O3|158",
+   "source": "last-truck/run-1/c018",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_DEPENDS_ON|last-truck/run-1/c022|159",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c022",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_DEPENDS_ON|last-truck/run-1/c016|160",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c016",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_DEPENDS_ON|last-truck/run-1/c020|161",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c020",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_DEPENDS_ON|last-truck/run-1/c008|162",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c008",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018|COMMITMENT_DEPENDS_ON|last-truck/run-1/c006|163",
+   "source": "last-truck/run-1/c018",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c006",
+   "props": {
+    "reason": "transport needs stock"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c018|USES_ROUTE|last-truck/R-O3-A|164",
+   "source": "last-truck/run-1/c018",
+   "type": "USES_ROUTE",
+   "target": "last-truck/R-O3-A",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c019|COMMITMENT_ALLOCATES_RESOURCE|last-truck/L-FRZ-1|165",
+   "source": "last-truck/run-1/c019",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/L-FRZ-1",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 40,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c019|COMMITMENT_SUPERSEDES|last-truck/run-1/c005|166",
+   "source": "last-truck/run-1/c019",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "last-truck/run-1/c005",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c019|FOR_ORDER|last-truck/O2|167",
+   "source": "last-truck/run-1/c019",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c020|COMMITMENT_ALLOCATES_RESOURCE|last-truck/L-FRZ-1|168",
+   "source": "last-truck/run-1/c020",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/L-FRZ-1",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 30,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c020|COMMITMENT_SUPERSEDES|last-truck/run-1/c006|169",
+   "source": "last-truck/run-1/c020",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "last-truck/run-1/c006",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c020|FOR_ORDER|last-truck/O3|170",
+   "source": "last-truck/run-1/c020",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c021|COMMITMENT_ALLOCATES_RESOURCE|last-truck/S-POLAR|171",
+   "source": "last-truck/run-1/c021",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/S-POLAR",
+   "props": {
+    "amount": 0,
+    "end": 0,
+    "qty": 20,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c021|FOR_ORDER|last-truck/O2|172",
+   "source": "last-truck/run-1/c021",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c021|COMMITMENT_DEPENDS_ON|last-truck/run-1/c023|173",
+   "source": "last-truck/run-1/c021",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c023",
+   "props": {
+    "reason": "spend needs funding"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c021|COMMITMENT_DEPENDS_ON|last-truck/run-1/c007|174",
+   "source": "last-truck/run-1/c021",
+   "type": "COMMITMENT_DEPENDS_ON",
+   "target": "last-truck/run-1/c007",
+   "props": {
+    "reason": "purchase needs pickup"
+   }
+  },
+  {
+   "id": "last-truck/run-1/c022|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|175",
+   "source": "last-truck/run-1/c022",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 390,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c022|COMMITMENT_SUPERSEDES|last-truck/run-1/c016|176",
+   "source": "last-truck/run-1/c022",
+   "type": "COMMITMENT_SUPERSEDES",
+   "target": "last-truck/run-1/c016",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c022|FOR_ORDER|last-truck/O3|177",
+   "source": "last-truck/run-1/c022",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O3",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/c023|COMMITMENT_ALLOCATES_RESOURCE|last-truck/budget|178",
+   "source": "last-truck/run-1/c023",
+   "type": "COMMITMENT_ALLOCATES_RESOURCE",
+   "target": "last-truck/budget",
+   "props": {
+    "amount": 500,
+    "end": 0,
+    "qty": 0,
+    "start": 0
+   }
+  },
+  {
+   "id": "last-truck/run-1/c023|FOR_ORDER|last-truck/O2|179",
+   "source": "last-truck/run-1/c023",
+   "type": "FOR_ORDER",
+   "target": "last-truck/O2",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c023|180",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c023",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c022|181",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c022",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c021|182",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c021",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c020|183",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c020",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c019|184",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c019",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c018|185",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c018",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c017|186",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c017",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c015|187",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c015",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c014|188",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c014",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c012|189",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c012",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c009|190",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c009",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c007|191",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c007",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c004|192",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c004",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c003|193",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c003",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c002|194",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c002",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_SELECTS|last-truck/run-1/c001|195",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_SELECTS",
+   "target": "last-truck/run-1/c001",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-010|196",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-010",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-011|197",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-011",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-005|198",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-005",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-008|199",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-008",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-009|200",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-009",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-001|201",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-001",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-002|202",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-002",
+   "props": {}
+  },
+  {
+   "id": "last-truck/run-1/decision|DECISION_ACCEPTS_OFFER|last-truck/run-1/offer-003|203",
+   "source": "last-truck/run-1/decision",
+   "type": "DECISION_ACCEPTS_OFFER",
+   "target": "last-truck/run-1/offer-003",
+   "props": {}
+  }
+ ],
+ "run": "last-truck/run-1",
+ "at_seq": null
+}
