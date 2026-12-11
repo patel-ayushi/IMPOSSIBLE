@@ -125,13 +125,13 @@ The suite covers persistence across restart, the FULFILLED lifecycle, single-agr
 
 ## 11. Optional LLM assistance Negotiation (Not Required)
 
-> **Optional LLM-assisted negotiation:** IMPOSSIBLE supports an optional Anthropic-powered negotiation mode for users who wish to experiment with LLM-assisted decision-making. This feature requires a separately configured API key and is not required to run or evaluate the application.
->
-> All three scenarios, graph-based conflict detection, autonomous negotiation, constraint validation, disruption recovery, and replay work using the default **policy-driven mode**, without paid API access.
->
-> The optional LLM integration has been tested with mocked API responses but has **not been validated against the live Anthropic API**.
->
-> The LLM can suggest and explain negotiation choices, but all proposed agreements are independently checked by a deterministic constraint solver and validator. The LLM cannot bypass these constraints
+**Optional LLM-assisted negotiation:** IMPOSSIBLE supports an optional Anthropic-powered negotiation mode for users who wish to experiment with LLM-assisted decision-making. This feature requires a separately configured API key and is not required to run or evaluate the application.
+
+All three scenarios, graph-based conflict detection, autonomous negotiation, constraint validation, disruption recovery, and replay work using the default **policy-driven mode**, without paid API access.
+
+The optional LLM integration has been tested with mocked API responses but has **not been validated against the live Anthropic API**.
+
+The LLM can suggest and explain negotiation choices, but all proposed agreements are independently checked by a deterministic constraint solver and validator. The LLM cannot bypass these constraints
 
 ## 12. What works without paid keys
 
