@@ -123,9 +123,15 @@ make bench        # head-to-head benchmark -> docs/benchmark_results.json
 
 The suite covers persistence across restart, the FULFILLED lifecycle, single-agreement integrity, interrupted-run recovery, injection-safe parameters, Cypher-vs-validator agreement, dependency paths, thread affinity and serialized writes, stale-version and invariant rollbacks, lifecycle transitions, 36 randomized solver/validator property cases, irreducibility of infeasible cores, LLM output containment, bounded rounds, no repeated offers, crash safety (no half-commits), chaos recovery, ordered events and API input validation.
 
-## 11. Optional LLM assistance
+## 11. Optional LLM assistance Negotiation (Not Required)
 
-**Provider:** Anthropic. **Model:** `claude-opus-5-5` by default (override with `IMPOSSIBLE_LLM_MODEL`). **Where judges enter their key:** export `ANTHROPIC_API_KEY` (or put it in a `.env` you source) before `make dev`. Then choose **LLM-assisted** in the mode selector (it stays disabled without a key). Calls are capped by `IMPOSSIBLE_LLM_MAX_CALLS` (default 40 per run) and `IMPOSSIBLE_LLM_MAX_TOKENS`. Claude (default `claude-opus-5-5`, configurable) chooses which of an agent's graph-derived candidate concessions to offer and writes the rationale, using structured outputs. It also summarizes the final graph evidence, clearly labelled as such. Its output is validated: unknown option ids are dropped, counts are capped, calls are budgeted, and refusals or errors fall back to the deterministic policy, with a visible `LLM_FALLBACK` event. The LLM never writes Cypher, never changes state, and is never the mathematical source of truth. A Claude Code subscription does not imply API access. This mode is optional, and it was **not exercised against the live API during development** (no key was used). It is covered by mocked tests.
+> **Optional LLM-assisted negotiation:** IMPOSSIBLE supports an optional Anthropic-powered negotiation mode for users who wish to experiment with LLM-assisted decision-making. This feature requires a separately configured API key and is not required to run or evaluate the application.
+>
+> All three scenarios, graph-based conflict detection, autonomous negotiation, constraint validation, disruption recovery, and replay work using the default **policy-driven mode**, without paid API access.
+>
+> The optional LLM integration has been tested with mocked API responses but has **not been validated against the live Anthropic API**.
+>
+> The LLM can suggest and explain negotiation choices, but all proposed agreements are independently checked by a deterministic constraint solver and validator. The LLM cannot bypass these constraints
 
 ## 12. What works without paid keys
 
